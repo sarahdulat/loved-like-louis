@@ -1,0 +1,35 @@
+:root {
+  color-scheme: light;
+  --ink: #24332c;
+  --muted: #617168;
+  --cream: #fbf7ef;
+  --paper: #fffdf8;
+  --sage: #dce8dc;
+  --leaf: #496c58;
+  --line: #dce2da;
+  font-family: Georgia, 'Times New Roman', serif;
+  background: var(--cream);
+  color: var(--ink);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background:
+    radial-gradient(circle at top left, rgb(220 232 220 / 72%), transparent 32rem),
+    var(--cream);
+}
+
+a {
+  color: inherit;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
