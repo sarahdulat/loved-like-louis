@@ -1,0 +1,35 @@
+<template>
+  <SiteInfoPage title="Accessibility">
+    <p>
+      We want everyone to be able to read the stories on Loved Like Louis and find ways to
+      support the people featured here.
+    </p>
+
+    <section>
+      <h2>Using this site</h2>
+      <p>
+        The layout adapts to smaller screens. Pages use headings to organize content, and links
+        have a visible focus outline when you move through them with a keyboard. Images that
+        convey information can include a text description.
+      </p>
+    </section>
+
+    <section>
+      <h2>What this statement covers</h2>
+      <p>
+        This statement covers the Loved Like Louis website. Independent websites linked from
+        our stories may offer a different accessibility experience. We have not completed a
+        formal accessibility audit of Loved Like Louis.
+      </p>
+    </section>
+  </SiteInfoPage>
+</template>
+
+<script lang="ts">
+export default defineNuxtComponent({
+  name: 'AccessibilityPage',
+  head() {
+    return { title: 'Accessibility | Loved Like Louis' }
+  },
+})
+</script>

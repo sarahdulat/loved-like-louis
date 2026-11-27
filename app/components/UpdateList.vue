@@ -52,27 +52,26 @@ export default defineComponent({
 
 li {
   display: grid;
-  grid-template-columns: 10rem 1fr;
-  gap: 2rem;
-  padding: 1.75rem 0;
+  grid-template-columns: 8rem 1fr;
+  gap: var(--space-4);
+  padding: var(--space-4) 0;
   border-bottom: 1px solid var(--line);
 }
 
 time,
 .category {
   color: var(--leaf);
-  font: 700 0.75rem/1.4 system-ui, sans-serif;
+  font: 700 var(--text-small)/1.4 var(--sans);
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
 .category {
-  margin: 0 0 0.35rem;
+  margin: 0 0 var(--space-1);
 }
 
 h3 {
   margin: 0;
-  font-size: 1.35rem;
 }
 
 h3 a {
@@ -85,15 +84,14 @@ h3 a:hover {
 }
 
 li div > p:last-child {
-  margin-bottom: 0;
+  margin: var(--space-2) 0 0;
   color: var(--muted);
-  line-height: 1.6;
 }
 
 @media (max-width: 620px) {
   li {
     grid-template-columns: 1fr;
-    gap: 0.6rem;
+    gap: var(--space-2);
   }
 }
 </style>

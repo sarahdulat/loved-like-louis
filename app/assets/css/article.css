@@ -1,0 +1,38 @@
+.article-shell {
+  width: min(44rem, calc(100% - 2rem));
+  margin-inline: auto;
+  padding-block: var(--section-space) var(--space-7);
+  overflow-wrap: break-word;
+}
+
+.back {
+  color: var(--leaf);
+  font-size: var(--text-small);
+  font-weight: 700;
+}
+
+article { margin-top: var(--space-5); }
+.eyebrow {
+  margin: 0 0 var(--space-2);
+  color: var(--leaf);
+  font-size: var(--text-small);
+  font-weight: 700;
+  letter-spacing: 0.045em;
+  text-transform: uppercase;
+}
+
+h1 { margin: 0; }
+.description { margin: var(--space-3) 0 0; color: var(--muted); font-size: var(--text-lead); }
+.hero-image { display: block; width: 100%; height: auto; margin-top: var(--space-5); border-radius: var(--radius); }
+.body { margin-top: var(--space-5); }
+.body :deep(h2), .body :deep(h3) { margin: var(--space-5) 0 var(--space-2); }
+.body :deep(p) { margin-block: 0 var(--space-4); }
+.body :deep(a) { color: var(--leaf); }
+.body :deep(img) { max-width: 100%; height: auto; }
+.body :deep(blockquote) {
+  margin: var(--space-5) 0;
+  padding-left: var(--space-4);
+  border-left: 3px solid var(--leaf);
+  color: var(--muted);
+  font-style: italic;
+}

@@ -1,67 +1,71 @@
 <template>
   <header class="header">
-    <NuxtLink class="brand" to="/" aria-label="Loved Like Louis home">
-      <span class="mark" aria-hidden="true">L</span>
-      <span>Loved Like Louis</span>
-    </NuxtLink>
-    <nav aria-label="Main navigation">
-      <a href="#stories">Stories</a>
-      <a href="#updates">Updates</a>
-    </nav>
+    <div class="site-width bar">
+      <NuxtLink class="brand" :class="{ 'brand--overlap': overlapHero }" to="/" aria-label="Loved Like Louis home">
+        <BrandWordmark />
+      </NuxtLink>
+      <nav aria-label="Main navigation">
+        <NuxtLink v-for="item in navigation" :key="item.path" :to="item.path" custom v-slot="{ href, navigate }">
+          <a :href="href ?? undefined" :aria-current="currentState(item.path)" @click="navigate">
+            {{ item.label }}
+          </a>
+        </NuxtLink>
+      </nav>
+    </div>
   </header>
 </template>
 
 <script lang="ts">
 export default defineComponent({
   name: 'SiteHeader',
+  props: {
+    overlapHero: Boolean,
+  },
+  data() {
+    return {
+      navigation: [
+        { path: '/', label: 'Home' },
+        { path: '/about', label: 'About' },
+        { path: '/nominate', label: 'Nominate a story' },
+      ],
+    }
+  },
+  computed: {
+    currentPath(): string {
+      return this.$route.path.replace(/\/+$/, '') || '/'
+    },
+  },
+  methods: {
+    currentState(path: string): 'page' | 'location' | undefined {
+      if (this.currentPath === path) return 'page'
+      if (path === '/nominate' && this.currentPath.startsWith('/nominate/')) return 'location'
+      return undefined
+    },
+  },
 })
 </script>
 
 <style scoped>
-.header {
-  width: min(1120px, calc(100% - 2rem));
-  margin: 0 auto;
-  padding: 1.25rem 0;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
+.header { background: var(--paper); position: relative; z-index: 1; }
+.bar { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; min-height: 5.5rem; padding-block: 0.875rem 0.25rem; }
+.brand { display: block; flex: none; width: var(--wordmark-width); text-decoration: none; }
+nav { margin-left: auto; display: flex; align-items: baseline; gap: var(--space-4); flex-wrap: wrap; }
+nav a { position: relative; text-transform: uppercase; font-size: var(--text-small); font-weight: 700; text-decoration: none; }
+nav a:is(:hover, :focus-visible, [aria-current])::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  bottom: -0.12em;
+  height: 0.16em;
+  background: var(--coral-hover);
+  pointer-events: none;
 }
-
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 0.7rem;
-  color: var(--ink);
-  text-decoration: none;
-  font-weight: 700;
-  letter-spacing: -0.02em;
+nav a[aria-current]::after { background: var(--coral); }
+@media (min-width: 761px) {
+  .brand--overlap, .brand--overlap + nav { transform: translateY(1.25rem); }
 }
-
-.mark {
-  width: 2.35rem;
-  aspect-ratio: 1;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  background: var(--leaf);
-  color: white;
-  font-style: italic;
-}
-
-nav {
-  display: flex;
-  gap: 1.25rem;
-}
-
-nav a {
-  color: var(--muted);
-  text-decoration: none;
-  font-family: system-ui, sans-serif;
-  font-size: 0.9rem;
-}
-
-nav a:hover {
-  color: var(--leaf);
+@media (max-width: 650px) {
+  .bar { display: grid; justify-items: center; justify-content: center; gap: 0.625rem; padding-block: 0.625rem 0.75rem; }
+  nav { margin: 0; justify-content: center; gap: var(--space-3); }
 }
 </style>

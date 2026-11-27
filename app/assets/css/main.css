@@ -1,35 +1,70 @@
+@font-face {
+  font-family: 'DM Sans';
+  src: url('../fonts/dm-sans.woff2') format('woff2');
+  font-weight: 400 750;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Fraunces';
+  src: url('../fonts/fraunces.woff2') format('woff2');
+  font-weight: 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Betania Patmos';
+  src: url('../fonts/betania-patmos.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+
 :root {
   color-scheme: light;
-  --ink: #24332c;
-  --muted: #617168;
-  --cream: #fbf7ef;
-  --paper: #fffdf8;
-  --sage: #dce8dc;
-  --leaf: #496c58;
-  --line: #dce2da;
-  font-family: Georgia, 'Times New Roman', serif;
-  background: var(--cream);
+  --ink: #2c3942;
+  --cream: #fff9f0;
+  --paper: #fff;
+  --sun: #f0be59;
+  --blue: #87b6c5;
+  --coral: #d58d7e;
+  --coral-hover: color-mix(in srgb, var(--coral) 75%, white);
+  --pink: #e6b8ab;
+  --muted: #4b5b65;
+  --leaf: #2d5665;
+  --line: #bbced3;
+  --sage: #e6f1f3;
+  --sans: 'DM Sans', system-ui, sans-serif;
+  --text-title: clamp(1.875rem, 3.5vw, 2.5rem);
+  --text-heading: clamp(1.375rem, 2.2vw, 1.75rem);
+  --text-subheading: clamp(1.25rem, 2vw, 1.5rem);
+  --text-lead: clamp(1rem, 1.6vw, 1.125rem);
+  --text-small: 0.875rem;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --section-space: clamp(1.5rem, 3.5vw, 3rem);
+  --wordmark-width: clamp(10rem, 23vw, 14.5rem);
+  --radius: 0.875rem;
+  font-family: var(--sans);
   color: var(--ink);
+  background: var(--paper);
 }
 
-* {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  min-width: 320px;
-  background:
-    radial-gradient(circle at top left, rgb(220 232 220 / 72%), transparent 32rem),
-    var(--cream);
-}
-
-a {
-  color: inherit;
-}
-
-button,
-input,
-textarea {
-  font: inherit;
+* { box-sizing: border-box; }
+body { margin: 0; font-size: 1rem; line-height: 1.5; }
+a { color: inherit; }
+button, input, textarea { font: inherit; }
+:focus-visible { outline: 2px solid var(--leaf); outline-offset: 4px; }
+h1, h2, h3 { font-family: 'Fraunces', Georgia, serif; font-weight: 600; line-height: 1.15; }
+h1 { font-size: var(--text-title); }
+h2 { font-size: var(--text-heading); }
+h3 { font-size: var(--text-subheading); }
+.site-width {
+  --gutter: clamp(1rem, 4vw, 2rem);
+  width: min(60rem, calc(100% - 2 * var(--gutter)));
+  margin-inline: auto;
 }

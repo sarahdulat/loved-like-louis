@@ -3,6 +3,14 @@ export default defineNuxtConfig({
   devtools: { enabled: true },
   modules: ['@nuxt/content'],
   css: ['~/assets/css/main.css'],
+  runtimeConfig: {
+    public: {
+      nominationEndpoint: 'https://formspree.io/f/maeoznzl',
+    },
+  },
+  routeRules: {
+    '/nominate/success': { prerender: true },
+  },
   nitro: {
     prerender: {
       crawlLinks: true,

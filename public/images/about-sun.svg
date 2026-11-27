@@ -1,0 +1,35 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="487.207" height="497.904" viewBox="0 0 487.207 497.904" fill="none" xmlns="http://www.w3.org/2000/svg">
+<style>
+  @media (prefers-reduced-motion: no-preference) {
+    .rays {
+      transform-origin: 251px 247.106px;
+      animation: sway 8s ease-in-out infinite;
+    }
+  }
+
+  @keyframes sway {
+    25% { transform: rotate(2deg) scale(0.98); }
+    75% { transform: rotate(-2deg) scale(0.98); }
+  }
+</style>
+<g id="Sun">
+<circle id="Ellipse 2" cx="251" cy="247.106" r="97" fill="#F0BE59"/>
+<g class="rays">
+<line id="Line 5" x1="292.908" y1="134.248" x2="339.311" y2="0.65625" stroke-width="4" stroke="#F0BE59"/>
+<line id="Line 15" x1="158.111" y1="497.248" x2="204.515" y2="363.656" stroke-width="4" stroke="#F0BE59"/>
+<line id="Line 12" x1="172.173" y1="143.574" x2="87.0388" y2="30.6479" stroke-width="4" stroke="#F0BE59"/>
+<line id="Line 6" x1="352.53" y1="152.021" x2="425.634" y2="83.6457" stroke-width="4" stroke="#F0BE59"/>
+<line id="Line 16" x1="87.6338" y1="408.021" x2="160.737" y2="339.646" stroke-width="4" stroke="#F0BE59"/>
+<line id="Line 13" x1="133.775" y1="194.421" x2="43.1507" y2="151.917" stroke-width="4" stroke="#F0BE59"/>
+<line id="Line 9" x1="348.053" y1="316.406" x2="433.155" y2="369.102" stroke-width="4" stroke="#F0BE59"/>
+<line id="Line 7" x1="359.194" y1="215.174" x2="462.201" y2="170.273" stroke-width="4" stroke="#F0BE59"/>
+<line id="Line 17" x1="21.2008" y1="339.174" x2="124.208" y2="294.273" stroke-width="4" stroke="#F0BE59"/>
+<line id="Line 11" x1="217.799" y1="123.697" x2="190.062" y2="14.8062" stroke-width="4" stroke="#F0BE59"/>
+<line id="Line 18" x1="249" y1="483.457" x2="249.788" y2="371.093" stroke-width="4" stroke="#F0BE59"/>
+<line id="Line 19" x1="262.001" y1="121.406" x2="265.001" y2="29.2474" stroke-width="4" stroke="#F0BE59"/>
+<line id="Line 8" x1="362.457" y1="256.66" x2="487.103" y2="263.109" stroke-width="4" stroke="#F0BE59"/>
+<line id="Line 14" x1="0.103342" y1="245.109" x2="124.75" y2="251.558" stroke-width="4" stroke="#F0BE59"/>
+<line id="Line 10" x1="294.747" y1="363.133" x2="355.519" y2="472.151" stroke-width="4" stroke="#F0BE59"/>
+</g>
+</g>
+</svg>

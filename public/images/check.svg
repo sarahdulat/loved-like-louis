@@ -1,0 +1,13 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="TIP ICON">
+<circle id="Ellipse 6" cx="24" cy="24" r="24" fill="#87B6C5" fill-opacity="0.6"/>
+<g id="check">
+<mask id="mask0_0_13" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="8" y="8" width="32" height="32">
+<rect id="Bounding box" x="8" y="8" width="32" height="32" fill="#D9D9D9"/>
+</mask>
+<g mask="url(#mask0_0_13)">
+<path id="check_2" d="M20.7333 32L13.1333 24.4L15.0333 22.5L20.7333 28.2L32.9667 15.9667L34.8667 17.8667L20.7333 32Z" fill="#2C3942"/>
+</g>
+</g>
+</g>
+</svg>
