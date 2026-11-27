@@ -10,20 +10,13 @@
         </div>
       </section>
 
-      <section class="site-width section" aria-labelledby="fit-title">
-        <h2 id="fit-title" class="section-label">Could your story be a fit?</h2>
-        <div class="cards">
-          <OutreachCard v-for="card in cards" :key="card.title" v-bind="card" />
-        </div>
+      <section class="site-width section" aria-labelledby="process-title">
+        <h2 id="process-title" class="section-label process-title">How the spotlight works</h2>
+        <SpotlightSteps :steps="steps" />
       </section>
 
-      <div class="spotlight">
+      <div class="scope-band">
         <div class="site-width section">
-          <section aria-labelledby="process-title">
-            <h2 id="process-title" class="section-label process-title">How the spotlight works</h2>
-            <SpotlightSteps :steps="steps" />
-          </section>
-
           <section class="scope" aria-labelledby="scope-title">
             <h2 id="scope-title">What Loved Like Louis does and doesn’t do</h2>
             <div class="scope-columns">
@@ -112,8 +105,6 @@
 </template>
 
 <script lang="ts">
-import { spotlightCriteria } from '~/utils/spotlight-criteria'
-
 export default defineNuxtComponent({
   name: 'NominatePage',
   head() {
@@ -127,18 +118,6 @@ export default defineNuxtComponent({
       sending: false,
       submitted: false,
       submissionError: '',
-      cards: [
-        spotlightCriteria,
-        {
-          title: 'What we’ll look for',
-          icon: 'nomination-checklist.svg',
-          items: [
-            'A clear connection to the work and the people it supports',
-            'Enough information for us to understand and review it',
-            'Direct ways for visitors to learn more or offer support',
-          ],
-        },
-      ],
       steps: [
         { title: 'Tell us about the work' },
         { title: 'We review it and get in touch' },
@@ -210,15 +189,14 @@ export default defineNuxtComponent({
 </script>
 
 <style scoped>
-.hero, .spotlight { background: var(--cream); }
+.hero, .scope-band { background: var(--cream); }
 .hero, .section { padding-block: var(--section-space); }
 .hero, .process-title { text-align: center; }
 h1, h2, h3 { margin: 0; }
 .section-label { margin: 0 0 var(--space-3); font: 700 1rem/1.25 var(--sans); letter-spacing: 0.045em; text-transform: uppercase; }
 .hero .section-label { font-size: var(--text-small); margin-bottom: var(--space-2); }
 .lead { max-width: 60ch; margin: var(--space-3) auto 0; font-size: var(--text-lead); }
-.cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5); }
-.scope { margin-top: var(--section-space); padding: var(--space-5); background: var(--sage); border-radius: var(--radius); }
+.scope { padding: var(--space-5); background: var(--sage); border-radius: var(--radius); }
 .scope-columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5); margin-top: var(--space-4); }
 .scope-columns > div + div { border-inline-start: 1px solid var(--line); padding-inline-start: var(--space-5); }
 .scope h3 { font: 700 var(--text-small)/1.4 var(--sans); text-transform: uppercase; }
@@ -255,7 +233,7 @@ input[type="radio"] { accent-color: var(--leaf); width: 1rem; height: 1rem; flex
 button { min-height: 2.75rem; padding: var(--space-2) var(--space-4); border: 0; border-radius: var(--space-2); background: var(--sun); color: var(--ink); font-size: var(--text-small); font-weight: 700; text-transform: uppercase; }
 button:disabled { opacity: 0.7; }
 @media (max-width: 760px) {
-  .cards, .scope-columns, .form-fields { grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
+  .scope-columns, .form-fields { grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
   .scope-columns > div + div { border-inline-start: 0; border-top: 1px solid var(--line); padding: var(--space-4) 0 0; }
 }
 </style>

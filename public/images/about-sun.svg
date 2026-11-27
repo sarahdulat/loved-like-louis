@@ -1,35 +1,51 @@
-<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="487.207" height="497.904" viewBox="0 0 487.207 497.904" fill="none" xmlns="http://www.w3.org/2000/svg">
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="487.207" height="517.904" viewBox="0 -10 487.207 517.904" fill="none" xmlns="http://www.w3.org/2000/svg">
 <style>
   @media (prefers-reduced-motion: no-preference) {
-    .rays {
-      transform-origin: 251px 247.106px;
-      animation: sway 8s ease-in-out infinite;
+    .rays line {
+      transform-origin: var(--anchor);
+      animation: bounce-rays 2s ease-in-out var(--delay) infinite alternate;
     }
   }
 
-  @keyframes sway {
-    25% { transform: rotate(2deg) scale(0.98); }
-    75% { transform: rotate(-2deg) scale(0.98); }
+  /* Shear and scale around each inner endpoint to move its tip vertically. */
+  @keyframes bounce-rays {
+    from { transform: matrix(1, calc(0 - var(--shear)), 0, calc(1 - var(--stretch)), 0, 0); }
+    to { transform: matrix(1, var(--shear), 0, calc(1 + var(--stretch)), 0, 0); }
   }
 </style>
 <g id="Sun">
 <circle id="Ellipse 2" cx="251" cy="247.106" r="97" fill="#F0BE59"/>
-<g class="rays">
-<line id="Line 5" x1="292.908" y1="134.248" x2="339.311" y2="0.65625" stroke-width="4" stroke="#F0BE59"/>
-<line id="Line 15" x1="158.111" y1="497.248" x2="204.515" y2="363.656" stroke-width="4" stroke="#F0BE59"/>
-<line id="Line 12" x1="172.173" y1="143.574" x2="87.0388" y2="30.6479" stroke-width="4" stroke="#F0BE59"/>
-<line id="Line 6" x1="352.53" y1="152.021" x2="425.634" y2="83.6457" stroke-width="4" stroke="#F0BE59"/>
-<line id="Line 16" x1="87.6338" y1="408.021" x2="160.737" y2="339.646" stroke-width="4" stroke="#F0BE59"/>
-<line id="Line 13" x1="133.775" y1="194.421" x2="43.1507" y2="151.917" stroke-width="4" stroke="#F0BE59"/>
-<line id="Line 9" x1="348.053" y1="316.406" x2="433.155" y2="369.102" stroke-width="4" stroke="#F0BE59"/>
-<line id="Line 7" x1="359.194" y1="215.174" x2="462.201" y2="170.273" stroke-width="4" stroke="#F0BE59"/>
-<line id="Line 17" x1="21.2008" y1="339.174" x2="124.208" y2="294.273" stroke-width="4" stroke="#F0BE59"/>
-<line id="Line 11" x1="217.799" y1="123.697" x2="190.062" y2="14.8062" stroke-width="4" stroke="#F0BE59"/>
-<line id="Line 18" x1="249" y1="483.457" x2="249.788" y2="371.093" stroke-width="4" stroke="#F0BE59"/>
-<line id="Line 19" x1="262.001" y1="121.406" x2="265.001" y2="29.2474" stroke-width="4" stroke="#F0BE59"/>
-<line id="Line 8" x1="362.457" y1="256.66" x2="487.103" y2="263.109" stroke-width="4" stroke="#F0BE59"/>
-<line id="Line 14" x1="0.103342" y1="245.109" x2="124.75" y2="251.558" stroke-width="4" stroke="#F0BE59"/>
-<line id="Line 10" x1="294.747" y1="363.133" x2="355.519" y2="472.151" stroke-width="4" stroke="#F0BE59"/>
+<g class="rays" stroke="#F0BE59" stroke-width="4">
+<line x1="292.908" y1="134.248" x2="339.311" y2="0.65625"
+      style="--anchor: 292.908px 134.248px; --shear: 0.018561; --stretch: -0.053437; --delay: -0.00s"/>
+<line x1="204.515" y1="363.656" x2="158.111" y2="497.248"
+      style="--anchor: 204.515px 363.656px; --shear: -0.018561; --stretch: 0.053436; --delay: -3.10s"/>
+<line x1="172.173" y1="143.574" x2="87.0388" y2="30.6479"
+      style="--anchor: 172.173px 143.574px; --shear: -0.034053; --stretch: -0.045170; --delay: -2.17s"/>
+<line x1="352.53" y1="152.021" x2="425.634" y2="83.6457"
+      style="--anchor: 352.53px 152.021px; --shear: 0.058370; --stretch: -0.054594; --delay: -0.31s"/>
+<line x1="160.737" y1="339.646" x2="87.6338" y2="408.021"
+      style="--anchor: 160.737px 339.646px; --shear: -0.058370; --stretch: 0.054595; --delay: -3.41s"/>
+<line x1="133.775" y1="194.421" x2="43.1507" y2="151.917"
+      style="--anchor: 133.775px 194.421px; --shear: -0.072359; --stretch: -0.033938; --delay: -2.48s"/>
+<line x1="348.053" y1="316.406" x2="433.155" y2="369.102"
+      style="--anchor: 348.053px 316.406px; --shear: 0.067951; --stretch: 0.042076; --delay: -1.24s"/>
+<line x1="359.194" y1="215.174" x2="462.201" y2="170.273"
+      style="--anchor: 359.194px 215.174px; --shear: 0.065264; --stretch: -0.028449; --delay: -0.62s"/>
+<line x1="124.208" y1="294.273" x2="21.2008" y2="339.174"
+      style="--anchor: 124.208px 294.273px; --shear: -0.065264; --stretch: 0.028449; --delay: -3.72s"/>
+<line x1="217.799" y1="123.697" x2="190.062" y2="14.8062"
+      style="--anchor: 217.799px 123.697px; --shear: -0.017574; --stretch: -0.068992; --delay: -1.86s"/>
+<line x1="249.788" y1="371.093" x2="249" y2="483.457"
+      style="--anchor: 249.788px 371.093px; --shear: -0.000499; --stretch: 0.071194; --delay: -0.03s"/>
+<line x1="262.001" y1="121.406" x2="265.001" y2="29.2474"
+      style="--anchor: 262.001px 121.406px; --shear: 0.002823; --stretch: -0.086715; --delay: -0.34s"/>
+<line x1="362.457" y1="256.66" x2="487.103" y2="263.109"
+      style="--anchor: 362.457px 256.66px; --shear: 0.064010; --stretch: 0.003312; --delay: -0.93s"/>
+<line x1="124.75" y1="251.558" x2="0.103342" y2="245.109"
+      style="--anchor: 124.75px 251.558px; --shear: -0.064010; --stretch: -0.003312; --delay: -2.79s"/>
+<line x1="294.747" y1="363.133" x2="355.519" y2="472.151"
+      style="--anchor: 294.747px 363.133px; --shear: 0.031209; --stretch: 0.055985; --delay: -1.55s"/>
 </g>
 </g>
 </svg>
