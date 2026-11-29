@@ -5,7 +5,7 @@
       <section class="our-story" aria-labelledby="our-story-title">
         <div class="site-width story-layout">
           <div class="portrait">
-            <img :src="baseURL + 'images/louis-original.jpg'" alt="A mother holding Louis by the sea" fetchpriority="high">
+            <img :src="baseURL + 'images/louis-original.jpg'" alt="A woman holding a child by the sea" fetchpriority="high">
           </div>
           <div class="copy">
             <p class="section-label">Our story</p>

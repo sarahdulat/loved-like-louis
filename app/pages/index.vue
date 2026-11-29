@@ -66,7 +66,7 @@
       <section id="about" class="site-width about">
         <div class="about-panel">
           <div class="portrait">
-            <img :src="baseURL + 'images/louis-original.jpg'" alt="A mother holding Louis by the sea" loading="lazy">
+            <img :src="baseURL + 'images/louis-original.jpg'" alt="A woman holding a child by the sea" loading="lazy">
           </div>
           <div>
             <p class="about-label">Why Loved Like Louis exists</p>
