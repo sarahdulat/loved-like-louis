@@ -46,26 +46,79 @@ export default defineComponent({
 </script>
 
 <style scoped>
-.header { background: var(--paper); position: relative; z-index: 1; }
-.bar { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; min-height: 5.5rem; padding-block: 0.875rem 0.25rem; }
-.brand { display: block; flex: none; width: var(--wordmark-width); text-decoration: none; }
-nav { margin-left: auto; display: flex; align-items: baseline; gap: var(--space-4); flex-wrap: wrap; }
-nav a { position: relative; text-transform: uppercase; font-size: var(--text-small); font-weight: 700; text-decoration: none; }
+.header {
+  background: var(--paper);
+  position: relative;
+  z-index: 1;
+}
+
+.bar {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 5.5rem;
+  padding-block: 0.875rem 0.25rem;
+}
+
+.brand {
+  display: block;
+  flex: none;
+  width: var(--wordmark-width);
+  text-decoration: none;
+}
+
+nav {
+  margin-left: auto;
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+}
+
+nav a {
+  position: relative;
+  text-transform: uppercase;
+  font-size: var(--text-small);
+  font-weight: 700;
+  text-decoration: none;
+}
+
 nav a:is(:hover, :focus-visible, [aria-current])::after {
   content: '';
   position: absolute;
   inset-inline: 0;
   bottom: -0.12em;
   height: 0.16em;
-  background: var(--coral-hover);
+  background: var(--coral-light);
   pointer-events: none;
 }
-nav a[aria-current]::after { background: var(--coral); }
-@media (min-width: 761px) {
-  .brand--overlap, .brand--overlap + nav { transform: translateY(1.25rem); }
+
+nav a[aria-current]::after {
+  background: var(--coral);
 }
+
+@media (min-width: 761px) {
+
+  .brand--overlap,
+  .brand--overlap+nav {
+    transform: translateY(1.25rem);
+  }
+}
+
 @media (max-width: 650px) {
-  .bar { display: grid; justify-items: center; justify-content: center; gap: 0.625rem; padding-block: 0.625rem 0.75rem; }
-  nav { margin: 0; justify-content: center; gap: var(--space-3); }
+  .bar {
+    display: grid;
+    justify-items: center;
+    justify-content: center;
+    gap: 0.625rem;
+    padding-block: 0.625rem 0.75rem;
+  }
+
+  nav {
+    margin: 0;
+    justify-content: center;
+    gap: var(--space-3);
+  }
 }
 </style>

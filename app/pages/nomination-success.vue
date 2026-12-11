@@ -145,7 +145,7 @@ section p {
 }
 
 .story-button:hover {
-  background: #e8b24a;
+  background: var(--sun-hover);
 }
 
 .another-nomination {
@@ -167,7 +167,7 @@ section p {
 }
 
 .another-nomination:hover span {
-  text-decoration-color: var(--coral-hover);
+  text-decoration-color: var(--coral-light);
 }
 
 .another-nomination img {

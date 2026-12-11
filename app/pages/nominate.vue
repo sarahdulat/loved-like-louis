@@ -237,7 +237,7 @@ h3 {
 
 .scope {
   padding: var(--space-5);
-  background: var(--sage);
+  background: var(--blue-light);
   border-radius: var(--radius);
 }
 
@@ -295,7 +295,7 @@ h3 {
 }
 
 .required-mark {
-  color: #a52b2b;
+  color: var(--coral);
   font-weight: 750;
 }
 
@@ -355,7 +355,7 @@ textarea {
   min-height: 2.75rem;
   margin-top: var(--space-1);
   padding: var(--space-2) var(--space-3);
-  border: 1px solid var(--blue);
+  border: 1px solid var(--blue-border);
   border-radius: var(--space-2);
   background: var(--paper);
   color: var(--ink);
@@ -374,7 +374,7 @@ textarea {
 }
 
 input[type="radio"] {
-  accent-color: var(--leaf);
+  accent-color: var(--blue-darker);
   width: 1rem;
   height: 1rem;
   flex: none;

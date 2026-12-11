@@ -21,18 +21,20 @@
 
 :root {
   color-scheme: light;
-  --ink: #2c3942;
-  --cream: #fff9f0;
+  --ink: #2C3942;
+  --muted: color-mix(in srgb, var(--ink) 20%, --cream);
+  --cream: #FFF9F0;
   --paper: #fff;
-  --sun: #f0be59;
-  --blue: #87b6c5;
-  --coral: #d58d7e;
-  --coral-hover: color-mix(in srgb, var(--coral) 75%, white);
-  --pink: #e6b8ab;
-  --muted: #4b5b65;
-  --leaf: #2d5665;
-  --line: #bbced3;
-  --sage: #e6f1f3;
+  --sun: #FFBF1E;
+  --sun-hover: color-mix(in srgb, var(--sun) 75%, var(--ink));;
+  --blue: #A9CCD7;
+  --blue-border: color-mix(in srgb, var(--blue) 60%, var(--ink));
+  --blue-light: color-mix(in srgb, var(--blue) 50%, var(--paper));
+  --blue-darker: color-mix(in srgb, var(--blue) 25%, var(--ink));
+  --line: color-mix(in srgb, var(--blue), var(--blue-border));
+  --coral: #F26F61;
+  --coral-light: color-mix(in srgb, var(--coral) 75%, var(--cream));
+  --success: #396753;
   --sans: 'DM Sans', system-ui, sans-serif;
   --text-title: clamp(1.875rem, 3.5vw, 2.5rem);
   --text-heading: clamp(1.375rem, 2.2vw, 1.75rem);
@@ -58,7 +60,7 @@
 body { margin: 0; font-size: 1rem; line-height: 1.5; }
 a { color: inherit; }
 button, input, textarea { font: inherit; }
-:focus-visible { outline: 2px solid var(--leaf); outline-offset: 4px; }
+:focus-visible { outline: 2px solid var(--blue-darker); outline-offset: 4px; }
 h1, h2, h3 { font-family: 'Fraunces', Georgia, serif; font-weight: 600; line-height: 1.15; }
 h1 { font-size: var(--text-title); }
 h2 { font-size: var(--text-heading); }

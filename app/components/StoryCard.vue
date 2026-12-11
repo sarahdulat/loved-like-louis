@@ -57,7 +57,7 @@ export default defineComponent({
 .image-wrap {
   aspect-ratio: 4 / 3;
   overflow: hidden;
-  background: var(--sage);
+  background: var(--blue-light);
 }
 
 img {
@@ -77,7 +77,7 @@ img {
 
 .eyebrow {
   margin: 0 0 0.65rem;
-  color: var(--leaf);
+  color: var(--blue-darker);
   font: 700 0.72rem/1.2 system-ui, sans-serif;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -88,13 +88,13 @@ h3 {
   font-size: clamp(1.35rem, 2vw, 1.75rem);
 }
 
-.content > p:not(.eyebrow) {
+.content>p:not(.eyebrow) {
   color: var(--muted);
   line-height: 1.65;
 }
 
 a {
-  color: var(--leaf);
+  color: var(--blue-darker);
   font-family: system-ui, sans-serif;
   font-size: 0.9rem;
   font-weight: 700;

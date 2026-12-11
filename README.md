@@ -41,6 +41,15 @@ Write the story here using Markdown.
 
 Images belong in `public/images`. The example above would use `public/images/sunday-with-louis.jpg`.
 
+Set `featured: true` to prioritize a story in the homepage spotlight. If several stories are featured, the most recent takes precedence. The spotlight can also display these optional Markdown fields:
+
+| Field | What to enter |
+| --- | --- |
+| `location` | The initiative’s location |
+| `fundraisingFocus` | A short description of what the initiative is raising funds for |
+| `donationUrl` | The initiative’s full donation link |
+| `volunteerUrl` | The full link to an active volunteer opportunity or sign-up page |
+
 ## Add an update
 
 Create a Markdown file in `content/updates`:

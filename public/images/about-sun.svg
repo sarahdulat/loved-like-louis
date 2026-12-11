@@ -14,8 +14,8 @@
   }
 </style>
 <g id="Sun">
-<circle id="Ellipse 2" cx="251" cy="247.106" r="97" fill="#F0BE59"/>
-<g class="rays" stroke="#F0BE59" stroke-width="4">
+<circle id="Ellipse 2" cx="251" cy="247.106" r="97" fill="#ffbf1f"/>
+<g class="rays" stroke="#ffbf1f" stroke-width="4">
 <line x1="292.908" y1="134.248" x2="339.311" y2="0.65625"
       style="--anchor: 292.908px 134.248px; --shear: 0.018561; --stretch: -0.053437; --delay: -0.00s"/>
 <line x1="204.515" y1="363.656" x2="158.111" y2="497.248"

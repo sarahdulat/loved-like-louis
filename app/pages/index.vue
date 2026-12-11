@@ -4,44 +4,38 @@
     <main id="main-content">
       <section class="hero">
         <div class="site-width">
-          <h1>Every child deserves to be loved like Louis.</h1>
-          <p>Loved Like Louis shares one grassroots story at a time, helping more people discover meaningful work for
-            children and families, and support them directly.</p>
+          <h2>Every child deserves to be loved like Louis.</h2>
+          <p>We share the work of people caring for children and families in their communities and make it easier to
+            support them directly.</p>
           <div class="hero-actions">
             <!-- <NuxtLink class="button" to="/nominate">Nominate a story</NuxtLink> -->
-            <a class="text-link" href="nominate">
+            <!-- <a class="text-link" href="nominate">
               <span>Learn how it works</span><img :src="baseURL + 'images/arrow.svg'" alt="">
-            </a>
+            </a> -->
           </div>
         </div>
       </section>
 
-      <section class="site-width story" aria-labelledby="story-heading">
-        <h2 id="story-heading" class="section-label">One story at a time</h2>
-        <div class="story-feature">
-          <div class="story-art">
-            <img v-if="featured?.image" :src="assetURL(featured.image)" :alt="featured.imageAlt || ''">
-            <img v-else class="story-illustration" :src="baseURL + 'images/story-illustration.svg'" alt="">
-          </div>
-          <div class="story-copy">
-            <template v-if="featured">
-              <h3>{{ featured.title }}</h3>
-              <p>{{ featured.description }}</p>
-              <NuxtLink class="button" :to="featured.path">Read the story</NuxtLink>
-            </template>
-            <template v-else>
-              <h3>Help us find the first story.</h3>
-              <p>We’re looking for people and small grassroots initiatives already caring for children and families in
-                their communities. Know someone whose work deserves more attention?</p>
-              <NuxtLink class="button" to="/nominate">Nominate a story</NuxtLink>
-            </template>
-          </div>
-        </div>
+      <FeaturedStory v-if="featured" :story="featured" heading-id="story-heading">
         <ul v-if="moreStories.length" class="more-stories">
           <li v-for="item in moreStories" :key="item.path">
             <NuxtLink :to="item.path">{{ item.title }}</NuxtLink>
           </li>
         </ul>
+      </FeaturedStory>
+      <section v-else class="site-width story" aria-labelledby="story-heading">
+        <h2 id="story-heading" class="section-label">One story at a time</h2>
+        <div class="story-feature">
+          <div class="story-art">
+            <img class="story-illustration" :src="baseURL + 'images/story-illustration.svg'" alt="">
+          </div>
+          <div class="story-copy">
+            <h3>Help us find the first story.</h3>
+            <p>We’re looking for people and small grassroots initiatives already caring for children and families in
+              their communities. Know someone whose work deserves more attention?</p>
+            <NuxtLink class="button" to="/nominate">Nominate a story</NuxtLink>
+          </div>
+        </div>
       </section>
 
       <section id="how-it-works" class="outreach" aria-labelledby="outreach-heading">
@@ -91,9 +85,9 @@
 
 <script lang="ts">
 import type { Collections } from '@nuxt/content'
+import type { FeaturedStoryData } from '~/components/FeaturedStory.vue'
 import { spotlightCriteria } from '~/utils/spotlight-criteria'
 
-type Story = Pick<Collections['stories'], 'path' | 'title' | 'description' | 'image' | 'imageAlt'>
 type Update = Pick<Collections['updates'], 'path' | 'title' | 'description' | 'date' | 'category'>
 
 export default defineNuxtComponent({
@@ -101,7 +95,8 @@ export default defineNuxtComponent({
   async asyncData() {
     const [stories, updates] = await Promise.all([
       queryCollection('stories').where('path', '<>', '/stories/welcome')
-        .order('featured', 'DESC').order('date', 'DESC').select('path', 'title', 'description', 'image', 'imageAlt').all(),
+        .order('featured', 'DESC').order('date', 'DESC')
+        .select('path', 'title', 'description', 'image', 'imageAlt', 'location', 'fundraisingFocus', 'donationUrl', 'volunteerUrl').all(),
       queryCollection('updates').where('path', '<>', '/updates/first-update')
         .order('date', 'DESC').select('path', 'title', 'description', 'date', 'category').all(),
     ])
@@ -110,7 +105,7 @@ export default defineNuxtComponent({
   data() {
     return {
       baseURL: useRuntimeConfig().app.baseURL,
-      stories: [] as Story[],
+      stories: [] as FeaturedStoryData[],
       updates: [] as Update[],
       cards: [
         spotlightCriteria,
@@ -127,13 +122,8 @@ export default defineNuxtComponent({
     }
   },
   computed: {
-    featured(): Story | undefined { return this.stories[0] },
-    moreStories(): Story[] { return this.stories.slice(1) },
-  },
-  methods: {
-    assetURL(path: string): string {
-      return path.startsWith('/') && !path.startsWith('//') ? this.baseURL + path.slice(1) : path
-    },
+    featured(): FeaturedStoryData | undefined { return this.stories[0] },
+    moreStories(): FeaturedStoryData[] { return this.stories.slice(1) },
   },
 })
 </script>
@@ -141,7 +131,6 @@ export default defineNuxtComponent({
 <style scoped>
 .hero {
   background: var(--cream);
-  text-align: center;
   padding-block: clamp(1.5rem, 3vw, 2rem);
 }
 
@@ -152,15 +141,13 @@ h1 {
 
 .hero p {
   max-width: 60ch;
-  margin: var(--space-3) auto 0;
+  margin: var(--space-3) 0;
   font-size: var(--text-lead);
 }
 
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
-  align-items: center;
   gap: var(--space-2) var(--space-5);
   margin-top: var(--space-4);
 }
@@ -185,7 +172,7 @@ h1 {
 }
 
 .button:hover {
-  background: #e8b24a;
+  background: var(--sun-hover);
 }
 
 .text-link {
@@ -201,7 +188,7 @@ h1 {
 }
 
 .text-link:hover span {
-  text-decoration-color: var(--coral-hover);
+  text-decoration-color: var(--coral-light);
 }
 
 .text-link img {
@@ -285,7 +272,7 @@ h1 {
   align-items: center;
   gap: var(--space-5);
   padding: var(--space-5);
-  background: var(--pink);
+  background: var(--coral-light);
   border-radius: var(--radius);
 }
 

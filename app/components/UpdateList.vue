@@ -4,7 +4,9 @@
       <time v-if="update.date" :datetime="update.date">{{ formatDate(update.date) }}</time>
       <div>
         <p v-if="update.category" class="category">{{ update.category }}</p>
-        <h3><NuxtLink :to="update.path">{{ update.title }}</NuxtLink></h3>
+        <h3>
+          <NuxtLink :to="update.path">{{ update.title }}</NuxtLink>
+        </h3>
         <p>{{ update.description }}</p>
       </div>
     </li>
@@ -60,7 +62,7 @@ li {
 
 time,
 .category {
-  color: var(--leaf);
+  color: var(--blue-darker);
   font: 700 var(--text-small)/1.4 var(--sans);
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -80,10 +82,10 @@ h3 a {
 }
 
 h3 a:hover {
-  color: var(--leaf);
+  color: var(--blue-darker);
 }
 
-li div > p:last-child {
+li div>p:last-child {
   margin: var(--space-2) 0 0;
   color: var(--muted);
 }

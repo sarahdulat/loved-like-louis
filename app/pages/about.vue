@@ -5,14 +5,19 @@
       <section class="our-story" aria-labelledby="our-story-title">
         <div class="site-width story-layout">
           <div class="portrait">
-            <img :src="baseURL + 'images/louis-original.jpg'" alt="A woman holding a child by the sea" fetchpriority="high">
+            <img :src="baseURL + 'images/louis-original.jpg'" alt="A woman holding a child by the sea"
+              fetchpriority="high">
           </div>
           <div class="copy">
             <p class="section-label">Our story</p>
             <h1 id="our-story-title">A mother’s wish for every child</h1>
-            <p>When I held my newborn son Louis, I wished every child could feel as loved and cared for as he did. I knew I couldn’t reach every child myself, but I could help more people find those who are already showing up for children in their communities.</p>
-            <p>Many of these efforts are small, personal, and deeply rooted in place. They may not have a polished website or a large communications team, but their work deserves to be understood and supported.</p>
-            <p>Loved Like Louis was created to give that work room to be seen. We share one story at a time and connect visitors to direct ways to learn more, give, share or contribute their time.</p>
+            <p>When I held my newborn son Louis, I wished every child could feel as loved and cared for as he did. I
+              knew I couldn’t reach every child myself, but I could help more people find those who are already showing
+              up for children in their communities.</p>
+            <p>Many of these efforts are small, personal, and deeply rooted in place. They may not have a polished
+              website or a large communications team, but their work deserves to be understood and supported.</p>
+            <p>Loved Like Louis was created to give that work room to be seen. We share one story at a time and connect
+              visitors to direct ways to learn more, give, share or contribute their time.</p>
           </div>
         </div>
       </section>
@@ -21,7 +26,8 @@
         <div class="section-intro">
           <p class="section-label">What we do</p>
           <h2 id="process-title">Share meaningful work. Make it easier to help.</h2>
-          <p class="lead">Loved Like Louis finds people caring for children and families, tells their stories with care, and connects visitors to direct ways of supporting them.</p>
+          <p class="lead">Loved Like Louis finds people caring for children and families, tells their stories with care,
+            and connects visitors to direct ways of supporting them.</p>
         </div>
         <SpotlightSteps :steps="steps" />
       </section>
@@ -31,8 +37,10 @@
           <div class="copy">
             <p class="section-label">Why one story at a time?</p>
             <h2 id="attention-title">Attention can be a form of support.</h2>
-            <p>An endless list of causes can make it difficult to know where to begin. Loved Like Louis slows the experience down and gives one story room to be understood.</p>
-            <p>Each spotlight offers a focused introduction and clear ways to help. When the next story takes its place, the earlier story remains available for anyone who wants to return to it.</p>
+            <p>An endless list of causes can make it difficult to know where to begin. Loved Like Louis slows the
+              experience down and gives one story room to be understood.</p>
+            <p>Each spotlight offers a focused introduction and clear ways to help. When the next story takes its place,
+              the earlier story remains available for anyone who wants to return to it.</p>
           </div>
           <img class="sun" :src="baseURL + 'images/about-sun.svg'" alt="" loading="lazy">
         </div>
@@ -83,11 +91,36 @@ export default defineNuxtComponent({
 </script>
 
 <style scoped>
-.our-story { background: var(--cream); }
-.our-story, .process, .attention, .spotlight { padding-block: var(--section-space); }
-.story-layout, .attention-layout { display: grid; align-items: center; gap: var(--space-6); }
-.story-layout { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: start; }
-.portrait { position: relative; align-self: stretch; overflow: hidden; border-radius: var(--radius); }
+.our-story {
+  background: var(--cream);
+}
+
+.our-story,
+.process,
+.attention,
+.spotlight {
+  padding-block: var(--section-space);
+}
+
+.story-layout,
+.attention-layout {
+  display: grid;
+  align-items: center;
+  gap: var(--space-6);
+}
+
+.story-layout {
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  align-items: start;
+}
+
+.portrait {
+  position: relative;
+  align-self: stretch;
+  overflow: hidden;
+  border-radius: var(--radius);
+}
+
 .portrait img {
   position: absolute;
   inset: 0;
@@ -98,23 +131,105 @@ export default defineNuxtComponent({
   transform: scale(2.65);
   transform-origin: 50% 63%;
 }
-.section-label { margin: 0 0 var(--space-2); font-size: var(--text-small); font-weight: 700; letter-spacing: 0.045em; text-transform: uppercase; }
-h1, h2, h3 { margin: 0; }
-.copy > p:not(.section-label) { margin: var(--space-3) 0 0; }
-.section-intro, .spotlight-panel { text-align: center; }
-.lead { margin: var(--space-3) auto 0; max-width: 60ch; font-size: var(--text-lead); }
-.attention { background: var(--sage); }
-.attention-layout { grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr); }
-.sun { display: block; max-width: min(100%, 15rem); height: auto; justify-self: center; }
-.spotlight-panel { background: var(--pink); padding: var(--space-6) var(--space-5); border-radius: var(--radius); }
-.nominate-link { display: inline-flex; align-items: center; gap: var(--space-2); min-height: 2.75rem; margin-top: var(--space-3); font-size: var(--text-small); font-weight: 700; text-decoration: none; text-transform: uppercase; }
-.nominate-link span { text-decoration: underline; text-decoration-color: var(--coral); text-underline-offset: 0.24em; text-decoration-thickness: 0.15em; }
-.nominate-link:hover span { text-decoration-color: var(--coral-hover); }
-.nominate-link img { width: 1.15em; height: auto; }
+
+.section-label {
+  margin: 0 0 var(--space-2);
+  font-size: var(--text-small);
+  font-weight: 700;
+  letter-spacing: 0.045em;
+  text-transform: uppercase;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+}
+
+.copy>p:not(.section-label) {
+  margin: var(--space-3) 0 0;
+}
+
+.section-intro,
+.spotlight-panel {
+  text-align: center;
+}
+
+.lead {
+  margin: var(--space-3) auto 0;
+  max-width: 60ch;
+  font-size: var(--text-lead);
+}
+
+.attention {
+  background: var(--blue-light);
+}
+
+.attention-layout {
+  grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr);
+}
+
+.sun {
+  display: block;
+  max-width: min(100%, 15rem);
+  height: auto;
+  justify-self: center;
+}
+
+.spotlight-panel {
+  background: var(--coral-light);
+  padding: var(--space-6) var(--space-5);
+  border-radius: var(--radius);
+}
+
+.nominate-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 2.75rem;
+  margin-top: var(--space-3);
+  font-size: var(--text-small);
+  font-weight: 700;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.nominate-link span {
+  text-decoration: underline;
+  text-decoration-color: var(--coral);
+  text-underline-offset: 0.24em;
+  text-decoration-thickness: 0.15em;
+}
+
+.nominate-link:hover span {
+  text-decoration-color: var(--coral-light);
+}
+
+.nominate-link img {
+  width: 1.15em;
+  height: auto;
+}
+
 @media (max-width: 760px) {
-  .story-layout, .attention-layout { grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
-  .story-layout .copy { grid-row: 1; }
-  .portrait { width: min(100%, 17rem); aspect-ratio: 630 / 888; justify-self: center; }
-  .sun { max-width: min(100%, 8rem); }
+
+  .story-layout,
+  .attention-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
+  }
+
+  .story-layout .copy {
+    grid-row: 1;
+  }
+
+  .portrait {
+    width: min(100%, 17rem);
+    aspect-ratio: 630 / 888;
+    justify-self: center;
+  }
+
+  .sun {
+    max-width: min(100%, 8rem);
+  }
 }
 </style>
