@@ -4,28 +4,28 @@
     <main class="confirmation">
       <div class="site-width">
         <article class="confirmation-card">
-          <img class="checkmark" :src="baseURL + 'images/nomination-success.svg'" alt="">
-          <p class="status">Nomination received</p>
-          <h1>Thank you for sharing this story.</h1>
-          <p class="intro">We’re grateful you took the time to share this work with us. Every nomination helps Loved
-            Like Louis discover more people caring for children and families—and gives us the opportunity to bring their
-            stories to a wider community.</p>
+          <img class="checkmark" :src="baseURL + 'images/cause-submission-success.svg'" alt="">
+          <p class="status">Cause submission received</p>
+          <h1>Thank you for sharing this cause.</h1>
+          <p class="intro">We’re grateful you took the time to share this work with us. Every submission helps Loved
+            Like Louis discover more people caring for children and families—and gives us the opportunity to share their
+            work with a wider community.</p>
 
-          <img class="divider" :src="baseURL + 'images/nomination-success-divider.svg'" alt="">
+          <img class="divider" :src="baseURL + 'images/cause-submission-success-divider.svg'" alt="">
 
           <section aria-labelledby="next-steps">
             <h2 id="next-steps">What happens next?</h2>
-            <p>We’ll review the information you shared and take time to understand the work. If the story may be a fit,
-              we’ll contact you or the initiative before anything is published. Submitting a nomination doesn’t
+            <p>We’ll review the information you shared and take time to understand the work. If the cause may be a fit,
+              we’ll contact you or the initiative before anything is published. Submitting a cause doesn’t
               guarantee a spotlight.</p>
           </section>
 
           <div class="confirmation-actions">
-            <!-- <NuxtLink class="story-button" :to="storyDestination">
-              Read the current story
+            <!-- <NuxtLink class="cause-button" :to="causeDestination">
+              Read the current cause
             </NuxtLink> -->
-            <NuxtLink class="another-nomination" :to="{ path: '/nominate', hash: '#nomination-form' }">
-              <span>Make another nomination</span>
+            <NuxtLink class="another-submission" :to="{ path: '/submit-a-cause', hash: '#cause-submission-form' }">
+              <span>Submit another cause</span>
               <img :src="baseURL + 'images/arrow.svg'" alt="">
             </NuxtLink>
           </div>
@@ -37,28 +37,26 @@
 </template>
 
 <script lang="ts">
-definePageMeta({ path: '/nominate/success' })
-
 export default defineNuxtComponent({
-  name: 'NominationSuccessPage',
+  name: 'CauseSubmissionSuccessPage',
   async asyncData() {
-    const story = await queryCollection('stories').where('path', '<>', '/stories/welcome')
+    const cause = await queryCollection('causes').where('path', '<>', '/causes/welcome')
       .order('featured', 'DESC').order('date', 'DESC').select('path').first()
 
-    return { currentStoryPath: story?.path ?? null }
+    return { currentCausePath: cause?.path ?? null }
   },
   head() {
     return {
-      title: 'Nomination received | Loved Like Louis',
+      title: 'Cause submission received | Loved Like Louis',
       meta: [{ name: 'robots', content: 'noindex' }],
     }
   },
   data() {
-    return { baseURL: useRuntimeConfig().app.baseURL, currentStoryPath: null as string | null }
+    return { baseURL: useRuntimeConfig().app.baseURL, currentCausePath: null as string | null }
   },
   computed: {
-    storyDestination() {
-      return this.currentStoryPath ?? { path: '/', hash: '#story-heading' }
+    causeDestination() {
+      return this.currentCausePath ?? { path: '/', hash: '#cause-heading' }
     },
   },
 })
@@ -129,13 +127,13 @@ section p {
   margin-top: var(--space-5);
 }
 
-.story-button {
+.cause-button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   min-height: 2.75rem;
   padding: var(--space-2) var(--space-4);
-  border-radius: var(--space-2);
+  border-radius: var(--radius);
   background: var(--sun);
   color: var(--ink);
   font-size: var(--text-small);
@@ -144,11 +142,11 @@ section p {
   text-transform: uppercase;
 }
 
-.story-button:hover {
+.cause-button:hover {
   background: var(--sun-hover);
 }
 
-.another-nomination {
+.another-submission {
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
@@ -159,18 +157,18 @@ section p {
   text-transform: uppercase;
 }
 
-.another-nomination span {
+.another-submission span {
   text-decoration: underline;
   text-decoration-color: var(--coral);
   text-underline-offset: 0.24em;
   text-decoration-thickness: 0.15em;
 }
 
-.another-nomination:hover span {
+.another-submission:hover span {
   text-decoration-color: var(--coral-light);
 }
 
-.another-nomination img {
+.another-submission img {
   width: 1.15em;
   height: auto;
 }

@@ -27,24 +27,18 @@ jobs:
           node-version: 22
           cache: npm
 
-      - name: Set site base URL
-        shell: bash
-        run: |
-          REPOSITORY_NAME="${GITHUB_REPOSITORY#*/}"
-          if [[ "$REPOSITORY_NAME" == "${GITHUB_REPOSITORY_OWNER}.github.io" ]]; then
-            echo "NUXT_APP_BASE_URL=/" >> "$GITHUB_ENV"
-          else
-            echo "NUXT_APP_BASE_URL=/$REPOSITORY_NAME/" >> "$GITHUB_ENV"
-          fi
+      - name: Configure GitHub Pages
+        id: pages
+        uses: actions/configure-pages@v5
 
       - name: Install dependencies
         run: npm install
 
       - name: Build static site
         run: npm run build:github
-
-      - name: Configure GitHub Pages
-        uses: actions/configure-pages@v5
+        env:
+          NUXT_APP_BASE_URL: ${{ format('{0}/', steps.pages.outputs.base_path) }}
+          NUXT_PUBLIC_SITE_ORIGIN: ${{ steps.pages.outputs.origin }}
 
       - name: Upload site
         uses: actions/upload-pages-artifact@v3

@@ -1,7 +1,7 @@
 <template>
   <SiteInfoPage title="Accessibility">
     <p>
-      We want everyone to be able to read the stories on Loved Like Louis and find ways to
+      We want everyone to be able to learn about the causes on Loved Like Louis and find ways to
       support the people featured here.
     </p>
 
@@ -18,7 +18,7 @@
       <h2>What this statement covers</h2>
       <p>
         This statement covers the Loved Like Louis website. Independent websites linked from
-        our stories may offer a different accessibility experience. We have not completed a
+        our causes may offer a different accessibility experience. We have not completed a
         formal accessibility audit of Loved Like Louis.
       </p>
     </section>

@@ -1,13 +1,13 @@
 <template>
   <article class="card">
-    <div v-if="story.image" class="image-wrap">
-      <img :src="story.image" :alt="story.imageAlt || ''" loading="lazy">
+    <div v-if="cause.image" class="image-wrap">
+      <img :src="cause.image" :alt="cause.imageAlt || ''" loading="lazy">
     </div>
     <div class="content">
       <p class="eyebrow">{{ formattedDate }}</p>
-      <h3>{{ story.title }}</h3>
-      <p>{{ story.description }}</p>
-      <NuxtLink :to="story.path">Read the story <span aria-hidden="true">→</span></NuxtLink>
+      <h3>{{ cause.title }}</h3>
+      <p>{{ cause.description }}</p>
+      <NuxtLink :to="cause.path">Read the cause <span aria-hidden="true">→</span></NuxtLink>
     </div>
   </article>
 </template>
@@ -15,7 +15,7 @@
 <script lang="ts">
 import type { PropType } from 'vue'
 
-export interface StorySummary {
+export interface CauseSummary {
   path: string
   title: string
   description?: string
@@ -25,21 +25,21 @@ export interface StorySummary {
 }
 
 export default defineComponent({
-  name: 'StoryCard',
+  name: 'CauseCard',
   props: {
-    story: {
-      type: Object as PropType<StorySummary>,
+    cause: {
+      type: Object as PropType<CauseSummary>,
       required: true,
     },
   },
   computed: {
     formattedDate(): string {
-      if (!this.story.date) return 'Story'
+      if (!this.cause.date) return 'Cause'
       return new Intl.DateTimeFormat('en', {
         month: 'long',
         day: 'numeric',
         year: 'numeric',
-      }).format(new Date(this.story.date))
+      }).format(new Date(this.cause.date))
     },
   },
 })
@@ -49,7 +49,7 @@ export default defineComponent({
 .card {
   overflow: hidden;
   border: 1px solid var(--line);
-  border-radius: 1.25rem;
+  border-radius: var(--radius);
   background: var(--paper);
   box-shadow: 0 16px 48px rgb(36 51 44 / 7%);
 }

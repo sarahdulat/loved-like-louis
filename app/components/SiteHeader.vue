@@ -26,7 +26,8 @@ export default defineComponent({
       navigation: [
         { path: '/', label: 'Home' },
         { path: '/about', label: 'About' },
-        { path: '/nominate', label: 'Nominate a story' },
+        { path: '/updates', label: 'Updates' },
+        { path: '/submit-a-cause', label: 'Submit a cause' },
       ],
     }
   },
@@ -38,7 +39,7 @@ export default defineComponent({
   methods: {
     currentState(path: string): 'page' | 'location' | undefined {
       if (this.currentPath === path) return 'page'
-      if (path === '/nominate' && this.currentPath.startsWith('/nominate/')) return 'location'
+      if ((path === '/submit-a-cause' || path === '/updates') && this.currentPath.startsWith(path + '/')) return 'location'
       return undefined
     },
   },

@@ -2,7 +2,7 @@
   <ol class="steps" role="list" :style="{ '--step-count': steps.length }">
     <li v-for="(step, index) in steps" :key="step.title">
       <span class="step-number" aria-hidden="true">
-        <img :src="baseURL + 'images/nomination-step.svg'" alt="">
+        <img :src="baseURL + 'images/cause-submission-step.svg'" alt="">
         <span>{{ index + 1 }}</span>
       </span>
       <h3>{{ step.title }}</h3>
@@ -43,7 +43,7 @@ export default defineComponent({
   inset-inline: calc(50% / var(--step-count));
   top: calc(var(--space-6) / 2);
   height: 2px;
-  background: url('~/assets/images/nomination-step-line.svg') center / 100% 100% no-repeat;
+  background: url('~/assets/images/cause-submission-step-line.svg') center / 100% 100% no-repeat;
 }
 .steps li { padding-inline: var(--space-2); }
 .step-number {

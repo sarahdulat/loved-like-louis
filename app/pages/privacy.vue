@@ -11,10 +11,10 @@
     </section>
 
     <section>
-      <h2>Story nominations</h2>
+      <h2>Cause submissions</h2>
       <p>
-        When you submit a nomination, the details you enter, including your name and email
-        address, are sent to Formspree so Loved Like Louis can review the nomination and
+        When you submit a cause, the details you enter, including your name and email
+        address, are sent to Formspree so Loved Like Louis can review the submission and
         follow up. Please avoid including sensitive details or information that identifies
         children. Learn more in
         <a href="https://formspree.io/legal/privacy-policy/">Formspree’s privacy policy</a>.
@@ -33,7 +33,7 @@
     <section>
       <h2>Links to other websites</h2>
       <p>
-        Stories may link to independent initiatives and their donation pages. When you follow
+        Causes may link to independent initiatives and their donation pages. When you follow
         those links, the other website handles any information you provide according to its own
         privacy practices.
       </p>

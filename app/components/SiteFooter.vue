@@ -11,10 +11,11 @@
         <h2>Explore</h2>
         <NuxtLink to="/">Home</NuxtLink>
         <NuxtLink to="/about">About</NuxtLink>
+        <NuxtLink to="/updates">Updates</NuxtLink>
       </nav>
       <nav aria-label="Get involved">
         <h2>Get involved</h2>
-        <NuxtLink to="/nominate">Nominate a story</NuxtLink>
+        <NuxtLink to="/submit-a-cause">Submit a cause</NuxtLink>
       </nav>
     </div>
     <div class="site-width giving" :style="{ backgroundImage: 'url(' + baseURL + 'images/footer-line.svg)' }">

@@ -2,12 +2,12 @@
   <div>
     <SiteHeader overlap-hero />
     <main>
-      <section class="hero" aria-labelledby="nominate-title">
+      <section class="hero" aria-labelledby="submit-cause-title">
         <div class="site-width">
-          <p class="section-label">Help us find the next story</p>
-          <h1 id="nominate-title">Nominate a story</h1>
-          <p class="lead">Know someone doing meaningful work for children and families? Tell us about them or nominate
-            your own work.</p>
+          <p class="section-label">Help us find the next cause</p>
+          <h1 id="submit-cause-title">Submit a cause</h1>
+          <p class="lead">Know someone doing meaningful work for children and families? Tell us about their cause or submit
+            your own.</p>
         </div>
       </section>
 
@@ -35,17 +35,17 @@
         </div>
       </div>
 
-      <section id="nomination-form" class="site-width section form-section" aria-labelledby="form-title">
+      <section id="cause-submission-form" class="site-width section form-section" aria-labelledby="form-title">
         <h2 id="form-title">Tell us about the work</h2>
         <p class="form-intro">You don’t need perfect answers. Share what you know, and we can follow up.</p>
-        <p id="nomination-privacy" class="form-privacy">
+        <p id="cause-submission-privacy" class="form-privacy">
           Formspree handles submissions. Please avoid sharing sensitive details or identifying information about
           children.
           <NuxtLink to="/privacy/">Read our privacy notice</NuxtLink>.
         </p>
         <p class="required-note"><span class="required-mark" aria-hidden="true">*</span> Required fields</p>
-        <form :action="nominationEndpoint" method="post" aria-labelledby="form-title"
-          aria-describedby="nomination-privacy" @submit.prevent="submitNomination">
+        <form :action="causeSubmissionEndpoint" method="post" aria-labelledby="form-title"
+          aria-describedby="cause-submission-privacy" @submit.prevent="submitCause">
           <fieldset :disabled="sending || submitted" class="form-fields">
             <label>
               Your name <span class="required-mark" aria-hidden="true">*</span>
@@ -56,7 +56,7 @@
               <input name="email" type="email" autocomplete="email" required>
             </label>
             <fieldset class="wide own-work">
-              <legend>Are you nominating your own work?</legend>
+              <legend>Are you submitting your own cause?</legend>
               <div class="choices">
                 <label><input name="ownWork" type="radio" value="yes"> Yes</label>
                 <label><input name="ownWork" type="radio" value="no"> No</label>
@@ -75,12 +75,12 @@
               <input name="website" type="url">
             </label>
             <div class="wide">
-              <label for="nomination-work">Tell us about the work <span class="required-mark"
+              <label for="cause-submission-work">Tell us about the work <span class="required-mark"
                   aria-hidden="true">*</span></label>
-              <p id="nomination-work-hint" class="field-hint">Describe what they do and who it helps, without naming
+              <p id="cause-submission-work-hint" class="field-hint">Describe what they do and who it helps, without naming
                 individual children.</p>
-              <textarea id="nomination-work" name="work" rows="4" required
-                aria-describedby="nomination-work-hint"></textarea>
+              <textarea id="cause-submission-work" name="work" rows="4" required
+                aria-describedby="cause-submission-work-hint"></textarea>
             </div>
             <label class="wide">
               What is their current fundraising focus?
@@ -96,14 +96,14 @@
             </label>
             <div class="wide">
               <p class="accuracy-reminder">Please check that the details are accurate to the best of your knowledge.</p>
-              <button type="submit" :disabled="sending || submitted">{{ sending ? 'Sending…' : 'Submit nomination'
+              <button type="submit" :disabled="sending || submitted">{{ sending ? 'Sending…' : 'Submit a cause'
               }}</button>
             </div>
           </fieldset>
         </form>
         <p v-if="submissionError" class="form-status" role="alert">{{ submissionError }}</p>
         <p v-if="submitted" class="form-status" role="status">
-          Your nomination was received. <NuxtLink to="/nominate/success">See what happens next</NuxtLink>.
+          We received your submission. <NuxtLink to="/submit-a-cause/success">See what happens next</NuxtLink>.
         </p>
       </section>
     </main>
@@ -113,25 +113,25 @@
 
 <script lang="ts">
 export default defineNuxtComponent({
-  name: 'NominatePage',
+  name: 'SubmitCausePage',
   head() {
-    return { title: 'Nominate a story | Loved Like Louis' }
+    return { title: 'Submit a cause | Loved Like Louis' }
   },
   data() {
     const config = useRuntimeConfig()
     return {
       baseURL: config.app.baseURL,
-      nominationEndpoint: config.public.nominationEndpoint,
+      causeSubmissionEndpoint: config.public.causeSubmissionEndpoint,
       sending: false,
       submitted: false,
       submissionError: '',
       steps: [
         { title: 'Tell us about the work' },
         { title: 'We review it and get in touch' },
-        { title: 'We create the story with you' },
+        { title: 'We create a page for the cause with you' },
         {
-          title: 'Your story takes the spotlight',
-          description: 'Afterward, it remains in the story archive.',
+          title: 'Your cause takes the spotlight',
+          description: 'Afterward, it remains in the cause archive.',
         },
       ],
       scopeGroups: [
@@ -139,7 +139,7 @@ export default defineNuxtComponent({
           title: 'We do',
           icon: 'scope-check.svg',
           items: [
-            'Create each story with the initiative',
+            'Create each cause page with the initiative',
             'Link visitors directly to their own donation and contact pages',
             'Highlight current remote volunteer opportunities',
           ],
@@ -157,7 +157,7 @@ export default defineNuxtComponent({
     }
   },
   methods: {
-    async submitNomination(event: SubmitEvent) {
+    async submitCause(event: SubmitEvent) {
       if (this.sending || this.submitted || !(event.currentTarget instanceof HTMLFormElement)) return
 
       const data = new FormData(event.currentTarget)
@@ -165,7 +165,7 @@ export default defineNuxtComponent({
       this.sending = true
 
       try {
-        const response = await fetch(this.nominationEndpoint, {
+        const response = await fetch(this.causeSubmissionEndpoint, {
           method: 'POST',
           body: data,
           headers: { Accept: 'application/json' },
@@ -173,23 +173,23 @@ export default defineNuxtComponent({
           signal: AbortSignal.timeout(20000),
         })
         if (response.status === 429) {
-          this.submissionError = 'Too many nominations were sent in a short time. Please wait a minute before trying again.'
+          this.submissionError = 'Too many submissions were sent in a short time. Please wait a minute before trying again.'
           return
         }
 
         const result = response.ok ? await response.json() : null
         if (result?.ok !== true) {
-          this.submissionError = 'Your nomination could not be submitted. Check the details and try again.'
+          this.submissionError = 'We couldn’t send your submission. Check the details and try again.'
           return
         }
         this.submitted = true
       } catch {
-        this.submissionError = 'We couldn’t confirm that your nomination was received. Your answers are still here if you need to try again.'
+        this.submissionError = 'We couldn’t confirm that your submission was received. Your answers are still here if you need to try again.'
       } finally {
         this.sending = false
       }
 
-      if (this.submitted) await this.$router.push('/nominate/success')
+      if (this.submitted) await this.$router.push('/submit-a-cause/success')
     },
   },
 })
@@ -317,7 +317,7 @@ h3 {
 
 .form-status {
   padding: var(--space-3) var(--space-4);
-  border-radius: var(--space-2);
+  border-radius: var(--radius);
   background: var(--cream);
   margin: var(--space-3) 0 0;
 }
@@ -356,7 +356,7 @@ textarea {
   margin-top: var(--space-1);
   padding: var(--space-2) var(--space-3);
   border: 1px solid var(--blue-border);
-  border-radius: var(--space-2);
+  border-radius: var(--radius);
   background: var(--paper);
   color: var(--ink);
 }
@@ -385,7 +385,7 @@ button {
   min-height: 2.75rem;
   padding: var(--space-2) var(--space-4);
   border: 0;
-  border-radius: var(--space-2);
+  border-radius: var(--radius);
   background: var(--sun);
   color: var(--ink);
   font-size: var(--text-small);

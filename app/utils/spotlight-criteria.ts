@@ -3,7 +3,7 @@ export const spotlightCriteria = {
   icon: 'spotlight.svg',
   items: [
     'People and small grassroots initiatives helping children and families in their communities',
-    'You can nominate your own work—or someone else’s',
+    'You can submit your own cause or someone else’s',
     'Formal nonprofit status and a polished website aren’t required',
   ],
 }

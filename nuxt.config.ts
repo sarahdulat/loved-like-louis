@@ -1,3 +1,5 @@
+const siteBase = (process.env.NUXT_APP_BASE_URL || '/').replace(/\/$/, '')
+
 export default defineNuxtConfig({
   compatibilityDate: '2026-10-05',
   devtools: { enabled: true },
@@ -5,11 +7,14 @@ export default defineNuxtConfig({
   css: ['~/assets/css/main.css'],
   runtimeConfig: {
     public: {
-      nominationEndpoint: 'https://formspree.io/f/maeoznzl',
+      causeSubmissionEndpoint: 'https://formspree.io/f/maeoznzl',
+      siteOrigin: '',
     },
   },
   routeRules: {
-    '/nominate/success': { prerender: true },
+    '/submit-a-cause/success': { prerender: true },
+    '/nominate': { prerender: true, redirect: { to: siteBase + '/submit-a-cause/', statusCode: 301 } },
+    '/nominate/success': { prerender: true, redirect: { to: siteBase + '/submit-a-cause/success/', statusCode: 301 } },
   },
   nitro: {
     prerender: {
@@ -23,7 +28,7 @@ export default defineNuxtConfig({
       meta: [
         {
           name: 'description',
-          content: 'Stories, moments, and updates from Loved Like Louis.',
+          content: 'Grassroots causes and community updates from Loved Like Louis.',
         },
       ],
     },

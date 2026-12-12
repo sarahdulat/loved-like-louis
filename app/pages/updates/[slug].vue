@@ -2,7 +2,7 @@
   <div>
     <SiteHeader />
     <main v-if="update" class="article-shell">
-      <NuxtLink class="back" to="/">← All updates</NuxtLink>
+      <NuxtLink class="back" to="/updates">← All updates</NuxtLink>
       <article>
         <p class="eyebrow">{{ update.category }} · {{ formattedDate }}</p>
         <h1>{{ update.title }}</h1>

@@ -1,13 +1,21 @@
 <template>
-  <ol class="updates">
-    <li v-for="update in updates" :key="update.path">
-      <time v-if="update.date" :datetime="update.date">{{ formatDate(update.date) }}</time>
-      <div>
-        <p v-if="update.category" class="category">{{ update.category }}</p>
-        <h3>
-          <NuxtLink :to="update.path">{{ update.title }}</NuxtLink>
-        </h3>
-        <p>{{ update.description }}</p>
+  <ol class="updates-grid" role="list">
+    <li v-for="update in updates" :key="update.path" class="update-card"
+      :class="{ 'with-image': update.image }">
+      <div v-if="update.image" class="update-media">
+        <img :src="imageURL(update.image)" :alt="update.imageAlt || ''" loading="lazy">
+        <p v-if="update.location" class="location">{{ update.location }}</p>
+      </div>
+      <div class="update-copy">
+        <div class="update-meta">
+          <span class="status">{{ update.causeSlug === 'welcome' ? 'Example update' : 'Update' }}</span>
+          <time :datetime="update.date">{{ formatDate(update.date) }}</time>
+        </div>
+        <h3>{{ update.title }}</h3>
+        <p v-if="!update.image && update.location" class="location">{{ update.location }}</p>
+        <NuxtLink class="read-update" :to="updateDestination(update)" :aria-label="'Read the update: ' + update.title">
+          <span>Read the update</span> <span class="arrow" aria-hidden="true">→</span>
+        </NuxtLink>
       </div>
     </li>
   </ol>
@@ -15,14 +23,8 @@
 
 <script lang="ts">
 import type { PropType } from 'vue'
-
-interface UpdateSummary {
-  path: string
-  title: string
-  description?: string
-  date?: string
-  category?: string
-}
+import { formatUpdateDate, updateDestination } from '~/utils/updates'
+import type { UpdateSummary } from '~/utils/updates'
 
 export default defineComponent({
   name: 'UpdateList',
@@ -32,68 +34,104 @@ export default defineComponent({
       default: () => [],
     },
   },
+  data() {
+    return { baseURL: useRuntimeConfig().app.baseURL }
+  },
   methods: {
-    formatDate(value: string): string {
-      return new Intl.DateTimeFormat('en', {
-        month: 'short',
-        day: 'numeric',
-        year: 'numeric',
-      }).format(new Date(value))
+    formatDate: formatUpdateDate,
+    updateDestination,
+    imageURL(path: string) {
+      return path.startsWith('/') && !path.startsWith('//') ? this.baseURL + path.slice(1) : path
     },
   },
 })
 </script>
 
 <style scoped>
-.updates {
+.updates-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-5);
   margin: 0;
   padding: 0;
   list-style: none;
-  border-top: 1px solid var(--line);
 }
 
-li {
+.update-card {
   display: grid;
-  grid-template-columns: 8rem 1fr;
   gap: var(--space-4);
-  padding: var(--space-4) 0;
-  border-bottom: 1px solid var(--line);
+  padding: var(--space-5) var(--space-4);
+  background: var(--ink);
+  color: var(--cream);
 }
 
-time,
-.category {
-  color: var(--blue-darker);
-  font: 700 var(--text-small)/1.4 var(--sans);
-  letter-spacing: 0.08em;
+.with-image { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
+
+.update-media,
+.update-copy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.update-media img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 215 / 181;
+  object-fit: cover;
+}
+
+.update-meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-3);
+}
+
+.update-meta,
+.location {
+  font: 700 var(--text-label)/1.3 var(--sans);
   text-transform: uppercase;
 }
 
-.category {
-  margin: 0 0 var(--space-1);
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
 }
 
-h3 {
-  margin: 0;
+.status::before {
+  content: '';
+  width: 0.65rem;
+  height: 0.65rem;
+  border-radius: 50%;
+  background: var(--sun);
 }
 
-h3 a {
-  color: inherit;
+.location { margin: 0; }
+.update-media .location { margin-top: auto; }
+h3 { margin: 0; font-size: var(--text-subheading); overflow-wrap: anywhere; }
+
+.read-update {
+  align-self: flex-start;
+  margin-top: auto;
+  font: 750 var(--text-label)/1.35 var(--sans);
   text-decoration: none;
+  text-transform: uppercase;
 }
-
-h3 a:hover {
-  color: var(--blue-darker);
+.read-update span:first-child {
+  text-decoration: underline;
+  text-decoration-color: var(--coral);
+  text-decoration-thickness: 0.15em;
+  text-underline-offset: 0.25em;
 }
+.read-update .arrow { margin-inline-start: var(--space-1); }
+a.read-update:hover span:first-child { text-decoration-color: var(--coral-light); }
+a.read-update:focus-visible { outline-color: var(--cream); }
 
-li div>p:last-child {
-  margin: var(--space-2) 0 0;
-  color: var(--muted);
-}
-
-@media (max-width: 620px) {
-  li {
-    grid-template-columns: 1fr;
-    gap: var(--space-2);
-  }
+@media (max-width: 760px) {
+  .updates-grid { grid-template-columns: minmax(0, 1fr); }
 }
 </style>

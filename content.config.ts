@@ -3,9 +3,9 @@ import { z } from 'zod'
 
 export default defineContentConfig({
   collections: {
-    stories: defineCollection({
+    causes: defineCollection({
       type: 'page',
-      source: 'stories/*.md',
+      source: 'causes/*.md',
       schema: z.object({
         date: z.string(),
         featured: z.boolean().default(false),
@@ -15,6 +15,7 @@ export default defineContentConfig({
         fundraisingFocus: z.string().optional(),
         donationUrl: z.string().url().regex(/^https?:\/\//i).optional(),
         volunteerUrl: z.string().url().regex(/^https?:\/\//i).optional(),
+        volunteerDetails: z.string().trim().min(1).optional(),
       }),
       indexes: [{ columns: ['date'] }],
     }),
@@ -24,6 +25,10 @@ export default defineContentConfig({
       schema: z.object({
         date: z.string(),
         category: z.enum(['News', 'Event', 'Community', 'Milestone']).default('News'),
+        causeSlug: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/).optional(),
+        image: z.string().optional(),
+        imageAlt: z.string().optional(),
+        location: z.string().optional(),
       }),
       indexes: [{ columns: ['date'] }],
     }),

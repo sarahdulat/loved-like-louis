@@ -4,57 +4,47 @@
     <main id="main-content">
       <section class="hero">
         <div class="site-width">
-          <h2>Every child deserves to be loved like Louis.</h2>
+          <h1>Every child deserves to be loved like Louis.</h1>
           <p>We share the work of people caring for children and families in their communities and make it easier to
             support them directly.</p>
-          <div class="hero-actions">
-            <!-- <NuxtLink class="button" to="/nominate">Nominate a story</NuxtLink> -->
-            <!-- <a class="text-link" href="nominate">
-              <span>Learn how it works</span><img :src="baseURL + 'images/arrow.svg'" alt="">
-            </a> -->
-          </div>
         </div>
       </section>
 
-      <FeaturedStory v-if="featured" :story="featured" heading-id="story-heading">
-        <ul v-if="moreStories.length" class="more-stories">
-          <li v-for="item in moreStories" :key="item.path">
+      <FeaturedCause v-if="spotlightCause" :cause="spotlightCause" :example="!featured" heading-id="cause-heading">
+        <ul v-if="moreCauses.length" class="more-causes">
+          <li v-for="item in moreCauses" :key="item.path">
             <NuxtLink :to="item.path">{{ item.title }}</NuxtLink>
           </li>
         </ul>
-      </FeaturedStory>
-      <section v-else class="site-width story" aria-labelledby="story-heading">
-        <h2 id="story-heading" class="section-label">One story at a time</h2>
-        <div class="story-feature">
-          <div class="story-art">
-            <img class="story-illustration" :src="baseURL + 'images/story-illustration.svg'" alt="">
-          </div>
-          <div class="story-copy">
-            <h3>Help us find the first story.</h3>
-            <p>We’re looking for people and small grassroots initiatives already caring for children and families in
-              their communities. Know someone whose work deserves more attention?</p>
-            <NuxtLink class="button" to="/nominate">Nominate a story</NuxtLink>
-          </div>
-        </div>
-      </section>
+      </FeaturedCause>
 
-      <section id="how-it-works" class="outreach" aria-labelledby="outreach-heading">
+      <!-- <section id="how-it-works" class="outreach" aria-labelledby="outreach-heading">
         <div class="site-width">
-          <h2 id="outreach-heading" class="section-label">Could your story be next?</h2>
+          <h2 id="outreach-heading" class="section-label">Could your cause be next?</h2>
           <div class="cards">
             <OutreachCard v-for="card in cards" :key="card.title" v-bind="card" />
           </div>
-          <div id="nominate" class="outreach-action">
-            <NuxtLink class="text-link" to="/nominate">
-              <span>Nominate a story</span><img :src="baseURL + 'images/arrow.svg'" alt="">
+          <div id="submit-a-cause" class="outreach-action">
+            <NuxtLink class="text-link" to="/submit-a-cause">
+              <span>Submit a cause</span><img :src="baseURL + 'images/arrow.svg'" alt="">
             </NuxtLink>
           </div>
         </div>
-      </section>
+      </section> -->
 
-      <section v-if="updates.length" class="site-width updates" aria-labelledby="updates-heading">
-        <h2 id="updates-heading" class="section-label">Recent updates</h2>
-        <UpdateList :updates="updates" />
+      <section v-if="updates.length" class="updates-section" aria-labelledby="updates-heading">
+        <div class="site-width">
+          <div class="updates-header">
+            <div>
+              <p class="section-label">What happened next?</p>
+              <h2 id="updates-heading">Updates</h2>
+            </div>
+            <NuxtLink class="text-link" to="/updates">
+              <span>View all updates</span><img :src="baseURL + 'images/arrow.svg'" alt="">
+            </NuxtLink>
+          </div>
+          <UpdateList :updates="updates" />
+        </div>
       </section>
 
       <section id="about" class="site-width about">
@@ -69,11 +59,12 @@
               for as
               he did. I couldn’t reach every child myself, but I could help more people find those who are already
               caring for
-              children in their communities. Loved Like Louis shares their stories and makes it easier to support their
+              children in their communities. Loved Like Louis highlights their causes and makes it easier to support
+              their
               work
               directly.</p>
             <NuxtLink class="text-link about-link" to="/about">
-              <span>Read our story</span><img :src="baseURL + 'images/arrow.svg'" alt="">
+              <span>How we began</span><img :src="baseURL + 'images/arrow.svg'" alt="">
             </NuxtLink>
           </div>
         </div>
@@ -84,46 +75,51 @@
 </template>
 
 <script lang="ts">
-import type { Collections } from '@nuxt/content'
-import type { FeaturedStoryData } from '~/components/FeaturedStory.vue'
+import type { FeaturedCauseData } from '~/components/FeaturedCause.vue'
 import { spotlightCriteria } from '~/utils/spotlight-criteria'
 
-type Update = Pick<Collections['updates'], 'path' | 'title' | 'description' | 'date' | 'category'>
+import { queryListedUpdates } from '~/utils/updates'
+import type { UpdateSummary } from '~/utils/updates'
 
 export default defineNuxtComponent({
   name: 'HomePage',
   async asyncData() {
-    const [stories, updates] = await Promise.all([
-      queryCollection('stories').where('path', '<>', '/stories/welcome')
+    const [causes, updates] = await Promise.all([
+      queryCollection('causes')
         .order('featured', 'DESC').order('date', 'DESC')
-        .select('path', 'title', 'description', 'image', 'imageAlt', 'location', 'fundraisingFocus', 'donationUrl', 'volunteerUrl').all(),
-      queryCollection('updates').where('path', '<>', '/updates/first-update')
-        .order('date', 'DESC').select('path', 'title', 'description', 'date', 'category').all(),
+        .select('path', 'title', 'description', 'image', 'imageAlt', 'location', 'fundraisingFocus', 'donationUrl', 'volunteerUrl', 'volunteerDetails').all(),
+      queryListedUpdates().then(items => items.slice(0, 2)),
     ])
-    return { stories, updates }
+    return {
+      causes: causes.filter(cause => cause.path !== '/causes/welcome'),
+      sampleCause: causes.find(cause => cause.path === '/causes/welcome') ?? null,
+      updates,
+    }
   },
   data() {
     return {
       baseURL: useRuntimeConfig().app.baseURL,
-      stories: [] as FeaturedStoryData[],
-      updates: [] as Update[],
+      causes: [] as FeaturedCauseData[],
+      sampleCause: null as FeaturedCauseData | null,
+      updates: [] as UpdateSummary[],
       cards: [
         spotlightCriteria,
         {
           title: 'How we can help',
           icon: 'help.svg',
           items: [
-            'Turn your work into a clear, dedicated story and give it our full attention—one story at a time',
+            'Give your cause its own page and our full attention, one cause at a time',
             'Link visitors directly to your donation page—with no fees or percentage taken by Loved Like Louis',
-            'Make it easy to learn more, share your story, and respond to current remote volunteer opportunities',
+            'Make it easy to learn more, share your cause, and respond to current remote volunteer opportunities',
           ],
         },
       ],
     }
   },
   computed: {
-    featured(): FeaturedStoryData | undefined { return this.stories[0] },
-    moreStories(): FeaturedStoryData[] { return this.stories.slice(1) },
+    featured(): FeaturedCauseData | undefined { return this.causes[0] },
+    spotlightCause(): FeaturedCauseData | null { return this.featured ?? this.sampleCause },
+    moreCauses(): FeaturedCauseData[] { return this.causes.slice(1) },
   },
 })
 </script>
@@ -136,43 +132,25 @@ export default defineNuxtComponent({
 
 h1 {
   margin: 0;
+  font-size: var(--text-mission);
+  line-height: 1.04;
   text-wrap: balance;
 }
 
 .hero p {
   max-width: 60ch;
-  margin: var(--space-3) 0;
+  margin: var(--space-4) 0 0;
   font-size: var(--text-lead);
 }
 
-.hero-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2) var(--space-5);
-  margin-top: var(--space-4);
-}
-
-.button,
 .text-link {
   min-height: 2.75rem;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: var(--text-small);
-  font-weight: 700;
+  font-size: var(--text-action);
+  font-weight: 750;
   text-transform: uppercase;
-}
-
-.button {
-  background: var(--sun);
-  padding: var(--space-2) var(--space-4);
-  border-radius: var(--space-2);
-  text-decoration: none;
-  text-align: center;
-}
-
-.button:hover {
-  background: var(--sun-hover);
 }
 
 .text-link {
@@ -197,53 +175,11 @@ h1 {
   height: auto;
 }
 
-.story {
-  padding-block: var(--space-5) var(--section-space);
-}
-
 .section-label {
   margin: 0 0 var(--space-3);
-  font: 700 1rem/1.25 var(--sans);
+  font: 750 var(--text-label)/1.25 var(--sans);
   letter-spacing: 0.045em;
   text-transform: uppercase;
-}
-
-.story-feature {
-  display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-  gap: var(--space-5);
-}
-
-.story-art {
-  align-self: start;
-  aspect-ratio: 4 / 3;
-  overflow: hidden;
-}
-
-.story-art img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.story-art .story-illustration {
-  object-position: center top;
-}
-
-.story-copy {
-  background: var(--cream);
-  border-radius: var(--radius);
-  padding: var(--space-5);
-}
-
-.story-copy h3 {
-  margin: 0;
-  font-size: var(--text-heading);
-}
-
-.story-copy p {
-  margin: var(--space-3) 0 var(--space-4);
 }
 
 .outreach {
@@ -280,7 +216,7 @@ h1 {
   position: relative;
   aspect-ratio: 561 / 374;
   overflow: hidden;
-  border-radius: 0.65rem;
+  border-radius: var(--radius);
 }
 
 .portrait img {
@@ -293,8 +229,8 @@ h1 {
 
 .about-label {
   margin: 0 0 var(--space-2);
-  font-size: var(--text-small);
-  font-weight: 700;
+  font: 750 var(--text-label)/1.25 var(--sans);
+  letter-spacing: 0.045em;
   text-transform: uppercase;
 }
 
@@ -311,33 +247,40 @@ h1 {
   margin-top: var(--space-2);
 }
 
-.more-stories {
+.more-causes {
   padding-left: 1.25em;
 }
 
-.updates {
-  padding-top: var(--section-space);
+.updates-section {
+  background: var(--cream);
+  padding-block: var(--section-space);
+}
+
+.updates-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+  margin-bottom: var(--space-5);
+}
+
+.updates-header h2 {
+  margin: 0;
+  font-size: var(--text-title);
 }
 
 @media (max-width: 760px) {
 
-  .story-feature,
   .cards,
   .about-panel {
     grid-template-columns: minmax(0, 1fr);
     gap: var(--space-4);
   }
 
-  .story-copy {
-    grid-row: 1;
-  }
 }
 
 @media (max-width: 450px) {
-  .hero-actions {
-    column-gap: var(--space-2);
-  }
-
   .outreach-action {
     text-align: left;
   }
