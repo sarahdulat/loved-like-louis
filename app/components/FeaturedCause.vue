@@ -30,32 +30,12 @@
               Donate
               <img class="external-icon" :src="iconBase + 'external.svg'" alt="">
             </component>
-            <div v-if="cause.path" ref="shareControl" class="share-control" @keydown.esc="closeShareMenu"
-              @focusout="closeShareOnFocusOut">
-              <button ref="shareButton" class="action editorial-link share" type="button" :aria-expanded="!!shareURL"
-                @click="toggleShareMenu">
-                Share
-                <img :src="iconBase + 'share.svg'" alt="">
-              </button>
-              <div v-if="shareURL" class="share-menu">
-                <a v-for="option in shareOptions" :key="option.label" :href="option.href"
-                  :target="option.external ? '_blank' : undefined"
-                  :rel="option.external ? 'noopener noreferrer' : undefined">
-                  {{ option.label }}
-                </a>
-                <button type="button" @click="copyCauseLink">Copy link</button>
-              </div>
-            </div>
+            <ShareLinks v-if="cause.path" :path="cause.path" :title="cause.title" show-icon />
             <NuxtLink v-if="cause.path && (cause.volunteerDetails || cause.volunteerUrl)" class="action editorial-link"
               :to="{ path: cause.path, hash: '#volunteer' }">
               <span>Volunteer&nbsp;<span aria-hidden="true">{{ detail ? '↓' : '→' }}</span></span>
             </NuxtLink>
           </div>
-          <p v-if="shareMessage" class="share-message" role="status">{{ shareMessage }}</p>
-          <label v-if="manualShareURL" class="share-field">
-            Cause link
-            <input :value="manualShareURL" readonly @focus="selectShareURL">
-          </label>
           </div>
         </div>
         <slot />
@@ -80,18 +60,7 @@ export default defineComponent({
     detail: Boolean,
   },
   data() {
-    return {
-      baseURL: useRuntimeConfig().app.baseURL,
-      shareURL: '',
-      shareMessage: '',
-      manualShareURL: '',
-    }
-  },
-  mounted() {
-    document.addEventListener('pointerdown', this.closeShareOnOutsidePointer, true)
-  },
-  beforeUnmount() {
-    document.removeEventListener('pointerdown', this.closeShareOnOutsidePointer, true)
+    return { baseURL: useRuntimeConfig().app.baseURL }
   },
   computed: {
     iconBase() {
@@ -100,60 +69,6 @@ export default defineComponent({
     imageURL() {
       const { image } = this.cause
       return image?.startsWith('/') && !image.startsWith('//') ? this.baseURL + image.slice(1) : image
-    },
-    shareOptions() {
-      const url = encodeURIComponent(this.shareURL)
-      const title = encodeURIComponent(this.cause.title)
-      const text = encodeURIComponent(this.cause.title + ' ' + this.shareURL)
-      return [
-        { label: 'X', href: `https://twitter.com/intent/tweet?text=${title}&url=${url}`, external: true },
-        { label: 'Facebook', href: `https://www.facebook.com/sharer/sharer.php?u=${url}`, external: true },
-        { label: 'Threads', href: `https://www.threads.com/intent/post?text=${text}`, external: true },
-        { label: 'WhatsApp', href: `https://wa.me/?text=${text}`, external: true },
-        { label: 'Email', href: `mailto:?subject=${title}&body=${url}`, external: false },
-      ]
-    },
-  },
-  methods: {
-    toggleShareMenu() {
-      const { path } = this.cause
-      if (!path) return
-      this.shareURL = this.shareURL ? '' : new URL(this.$router.resolve(path).href, window.location.origin).href
-      this.shareMessage = ''
-      this.manualShareURL = ''
-    },
-    closeShareMenu() {
-      if (!this.shareURL) return
-      this.shareURL = ''
-      const button = this.$refs.shareButton
-      if (button instanceof HTMLButtonElement) button.focus()
-    },
-    closeShareOnFocusOut(event: FocusEvent) {
-      if (event.currentTarget instanceof HTMLElement && event.relatedTarget instanceof Node
-        && !event.currentTarget.contains(event.relatedTarget)) {
-        this.shareURL = ''
-      }
-    },
-    closeShareOnOutsidePointer(event: PointerEvent) {
-      if (!this.shareURL) return
-      const control = this.$refs.shareControl
-      if (control instanceof HTMLElement && event.target instanceof Node && !control.contains(event.target)) {
-        this.shareURL = ''
-      }
-    },
-    async copyCauseLink() {
-      const url = this.shareURL
-      this.closeShareMenu()
-      try {
-        await navigator.clipboard.writeText(url)
-        this.shareMessage = 'Cause link copied.'
-      } catch {
-        this.manualShareURL = url
-        this.shareMessage = 'Copy the cause link below.'
-      }
-    },
-    selectShareURL(event: FocusEvent) {
-      if (event.target instanceof HTMLInputElement) event.target.select()
     },
   },
 })
@@ -210,7 +125,7 @@ export default defineComponent({
   margin: var(--space-2) 0 0;
   font: var(--weight-heading) var(--text-heading)/1.24 var(--serif);
 }
-.actions { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-2) var(--space-4); }
+.actions { display: flex; align-items: flex-start; flex-wrap: wrap; gap: var(--space-2) var(--space-4); }
 .fundraising + .actions { margin-top: var(--space-4); }
 .action {
   display: inline-flex;
@@ -227,36 +142,6 @@ export default defineComponent({
 .action:disabled { cursor: default; }
 .action img { width: 1.125rem; height: auto; }
 .donate { padding-inline: var(--space-3); }
-.share:not(:hover, :focus-visible) { text-decoration-color: transparent; }
-.share-control { position: relative; }
-.share-menu {
-  position: absolute;
-  z-index: 2;
-  inset-block-start: calc(100% + var(--space-1));
-  inset-inline-start: 0;
-  display: grid;
-  width: max-content;
-  min-width: 9rem;
-  max-width: min(14rem, 68vw);
-  border: 1px solid var(--blue-border);
-  background: var(--paper);
-}
-.share-menu > * {
-  padding: var(--space-2) var(--space-3);
-  border: 0;
-  background: transparent;
-  color: inherit;
-  font-size: var(--text-small);
-  font-weight: var(--weight-label);
-  text-align: start;
-  text-decoration: none;
-  cursor: pointer;
-}
-.share-menu > :is(:hover, :focus-visible) { background: var(--blue-light); }
-.share-message, .share-field { margin-block: var(--space-2) 0; font-size: var(--text-small); }
-.share-field { display: block; }
-.share-field input { display: block; width: 100%; padding: var(--space-2); }
-
 @media (max-width: 650px) {
   .overview-layout { grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
   .cause-image { object-position: 62% center; }

@@ -17,6 +17,14 @@
       <nav aria-label="Get involved">
         <h2>Get involved</h2>
         <NuxtLink to="/submit-a-cause">Submit a cause</NuxtLink>
+        <ShareLinks path="/" title="Loved Like Louis" label="Share Loved Like Louis" opens-up class="footer-share" />
+        <div class="footer-contact">
+          <p>Questions, updates or corrections?</p>
+          <div class="contact-email">
+            <a :href="'mailto:' + contactEmail" @click="copyContactEmail">{{ contactEmail }}</a>
+            <span class="contact-status" role="status">{{ contactStatus }}</span>
+          </div>
+        </div>
       </nav>
     </div>
     <div class="site-width giving" :style="{ backgroundImage: 'url(' + baseURL + 'images/footer-line.svg)' }">
@@ -39,7 +47,33 @@
 export default defineComponent({
   name: 'SiteFooter',
   data() {
-    return { baseURL: useRuntimeConfig().app.baseURL, year: new Date().getUTCFullYear() }
+    return {
+      baseURL: useRuntimeConfig().app.baseURL,
+      year: new Date().getUTCFullYear(),
+      contactEmail: 'hello@lovedlikelouis.org',
+      contactStatus: '',
+      contactStatusTimer: undefined as ReturnType<typeof setTimeout> | undefined,
+      clipboardUnavailable: false,
+    }
+  },
+  beforeUnmount() {
+    clearTimeout(this.contactStatusTimer)
+  },
+  methods: {
+    async copyContactEmail(event: MouseEvent) {
+      if (this.clipboardUnavailable || !navigator.clipboard?.writeText) return
+      event.preventDefault()
+      clearTimeout(this.contactStatusTimer)
+      this.contactStatus = ''
+      try {
+        await navigator.clipboard.writeText(this.contactEmail)
+        this.contactStatus = 'Email copied'
+        this.contactStatusTimer = setTimeout(() => { this.contactStatus = '' }, 3000)
+      } catch {
+        this.clipboardUnavailable = true
+        this.contactStatus = 'Couldn’t copy. Select the address again to open your email app.'
+      }
+    },
   },
 })
 </script>
@@ -89,9 +123,32 @@ nav a {
   min-block-size: 1.5rem;
 }
 
-nav a:not(:hover, :focus-visible) {
+nav > a:not(:hover, :focus-visible) {
   text-decoration-color: transparent;
 }
+
+.footer-share {
+  --share-trigger-size: var(--text-small);
+  --share-trigger-weight: 400;
+  --share-trigger-height: 1.5rem;
+}
+
+.footer-contact { margin-top: var(--space-2); }
+.footer-contact p { margin: 0 0 var(--space-1); }
+.contact-email { position: relative; overflow-wrap: anywhere; }
+.contact-email a { display: inline-block; }
+.contact-status:not(:empty) {
+  position: absolute;
+  inset-block-end: calc(100% + var(--space-1));
+  inset-inline-end: 0;
+  z-index: 2;
+  width: max-content;
+  max-width: min(14rem, 85vw);
+  padding: var(--space-2) var(--space-3);
+  background: var(--ink);
+  color: var(--paper);
+}
+.contact-status:empty { position: absolute; }
 
 .giving {
   background-repeat: no-repeat;
