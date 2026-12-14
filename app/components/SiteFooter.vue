@@ -10,6 +10,7 @@
       <nav aria-label="Footer exploration">
         <h2>Explore</h2>
         <NuxtLink to="/">Home</NuxtLink>
+        <NuxtLink to="/causes">Causes</NuxtLink>
         <NuxtLink to="/updates">Updates</NuxtLink>
         <NuxtLink to="/about">About</NuxtLink>
       </nav>
@@ -81,15 +82,15 @@ nav h2 {
   margin: 0;
   font: inherit;
   text-transform: uppercase;
-  font-weight: 750;
+  font-weight: var(--weight-label);
 }
 
 nav a {
-  text-decoration: none;
+  min-block-size: 1.5rem;
 }
 
-nav a:hover {
-  text-decoration: underline;
+nav a:not(:hover, :focus-visible) {
+  text-decoration-color: transparent;
 }
 
 .giving {
@@ -119,10 +120,10 @@ nav a:hover {
   padding: 0;
 }
 
-.site-info a[aria-current="page"] {
-  text-decoration: underline;
-  text-decoration-color: var(--coral);
-  text-underline-offset: 0.25em;
+.site-info a { min-block-size: 1.5rem; }
+
+.site-info a:not([aria-current="page"], :hover, :focus-visible) {
+  text-decoration-color: transparent;
 }
 
 .site-info a:focus-visible {

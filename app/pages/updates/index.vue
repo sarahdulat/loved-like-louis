@@ -1,11 +1,18 @@
 <template>
   <div>
-    <SiteHeader />
-    <main class="updates-archive">
-      <div class="site-width">
-        <h1>Updates</h1>
-        <UpdateList v-if="updates.length" :updates="updates" />
-        <p v-else>There are no updates yet.</p>
+    <SiteHeader overlap-hero />
+    <main id="main-content" tabindex="-1" class="updates-archive">
+      <div class="editorial-band updates-intro">
+        <div class="site-width">
+          <h1 class="editorial-heading">Updates</h1>
+          <p>See what happened next for the causes we’ve featured.</p>
+        </div>
+      </div>
+      <div class="editorial-band editorial-band--ink">
+        <div class="site-width">
+          <UpdateList v-if="updates.length" :updates="updates" />
+          <p v-else>There are no updates yet.</p>
+        </div>
       </div>
     </main>
     <SiteFooter />
@@ -31,12 +38,12 @@ export default defineNuxtComponent({
 </script>
 
 <style scoped>
-.updates-archive {
-  background: var(--cream);
-  padding-block: var(--section-space);
-}
+.updates-archive { background: var(--ink); }
+.updates-intro { background: var(--cream); }
 
-h1 {
-  margin: 0 0 var(--space-5);
+.updates-intro p {
+  max-width: 60ch;
+  margin: var(--space-3) 0 0;
+  font-size: var(--text-lead);
 }
 </style>

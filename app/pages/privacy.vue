@@ -1,7 +1,8 @@
 <template>
-  <SiteInfoPage title="Privacy">
-    <p>This notice explains what happens to information when you visit Loved Like Louis.</p>
-
+  <SiteInfoPage
+    title="Privacy"
+    description="This notice explains what happens to information when you visit Loved Like Louis."
+  >
     <section>
       <h2>Visiting this site</h2>
       <p>

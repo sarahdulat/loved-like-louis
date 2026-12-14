@@ -1,10 +1,8 @@
 <template>
-  <SiteInfoPage title="Accessibility">
-    <p>
-      We want everyone to be able to learn about the causes on Loved Like Louis and find ways to
-      support the people featured here.
-    </p>
-
+  <SiteInfoPage
+    title="Accessibility"
+    description="We want everyone to be able to learn about the causes on Loved Like Louis and find ways to support the people featured here."
+  >
     <section>
       <h2>Using this site</h2>
       <p>

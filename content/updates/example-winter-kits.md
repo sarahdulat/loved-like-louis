@@ -1,12 +1,12 @@
 ---
-title: The first winter clothing kits are packed
-description: Volunteers sorted warm clothing into kits for local schools.
-date: 2026-09-23
+title: The first delivery
+description: Teachers handed out coats and shoes at two village schools. The next delivery will include notebooks and pencils.
+date: 2026-12-09
 category: Milestone
 causeSlug: welcome
-location: Ha Giang Province, Vietnam
-image: /images/updates/example-daycare.jpg
-imageAlt: A classroom with small tables and chairs
+location: Hà Giang, Vietnam
+image: /images/v2/delivery.jpg
+imageAlt: A person holds a pair of boots next to a red winter coat.
 ---
 
-In this fictional update, volunteers spent an afternoon sorting coats, socks, and boots by size. School teams would use the kits to get warm clothing to families ahead of winter.
+In this fictional update, school staff matched the winter kits to the sizes requested by families before distributing them.

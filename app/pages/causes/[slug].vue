@@ -1,37 +1,76 @@
 <template>
   <div>
     <SiteHeader />
-    <main v-if="cause" class="article-shell">
-      <!-- <NuxtLink class="back" to="/">← All causes</NuxtLink> -->
-      <article>
-        <p class="eyebrow">{{ isExample ? 'Example cause' : formattedDate }}</p>
-        <h1>{{ cause.title }}</h1>
-        <p class="description">{{ cause.description }}</p>
-        <img v-if="cause.image" class="hero-image" :src="imageURL" :alt="cause.imageAlt || ''">
-        <ContentRenderer class="body" :value="cause" />
-        <section v-if="cause.volunteerDetails || cause.volunteerUrl" id="volunteer" class="body volunteer-section"
-          aria-labelledby="volunteer-heading">
-          <h2 id="volunteer-heading">Volunteer</h2>
-          <p v-if="cause.volunteerDetails">{{ cause.volunteerDetails }}</p>
-          <p v-if="cause.volunteerUrl"><a :href="cause.volunteerUrl">View the volunteer opportunity</a></p>
-        </section>
-        <section v-if="updates.length" id="updates" class="body cause-updates" aria-labelledby="cause-updates-heading">
-          <h2 id="cause-updates-heading">Updates</h2>
-          <article v-for="update in updates" :id="updateAnchor(update.path)" :key="update.path" class="cause-update">
-            <p class="eyebrow"><time :datetime="update.date">{{ formatUpdateDate(update.date) }}</time></p>
-            <h3>{{ update.title }}</h3>
-            <p v-if="update.description">{{ update.description }}</p>
-            <ContentRenderer :value="update" />
-          </article>
-        </section>
-      </article>
+    <main id="main-content" tabindex="-1" v-if="cause">
+      <FeaturedCause :cause="cause" :example="isExample" detail heading-id="cause-title">
+        <template #navigation>
+          <NuxtLink class="editorial-link" to="/causes">
+            <span><span aria-hidden="true">←</span>&nbsp;All causes</span>
+          </NuxtLink>
+        </template>
+      </FeaturedCause>
+
+      <section class="cause-about" aria-labelledby="cause-about-title">
+        <div class="site-width about-layout" :class="{ 'with-contacts': hasContacts }">
+          <div>
+            <h2 id="cause-about-title" class="editorial-heading">About the cause</h2>
+            <ContentRenderer class="body" :value="cause" />
+          </div>
+          <aside v-if="hasContacts" class="contacts" aria-labelledby="contacts-title">
+            <h3 id="contacts-title">{{ cause.initiativeName ? 'Connect with ' + cause.initiativeName : 'Connect with the initiative' }}</h3>
+            <a v-if="cause.instagramUrl" class="editorial-link" :href="cause.instagramUrl">Instagram ↗</a>
+            <a v-if="cause.whatsappUrl" class="editorial-link" :href="cause.whatsappUrl">WhatsApp ↗</a>
+            <button v-if="cause.contactEmail" class="contact-copy editorial-link" type="button" @click="copyContactEmail">Copy email ⧉</button>
+            <p v-if="contactMessage" role="status">{{ contactMessage }}</p>
+            <a v-if="showEmail" :href="'mailto:' + cause.contactEmail">{{ cause.contactEmail }}</a>
+          </aside>
+        </div>
+      </section>
+
+      <section v-if="updates.length" id="updates" class="editorial-band editorial-band--ink" aria-labelledby="cause-updates-heading">
+        <div class="site-width">
+          <h2 id="cause-updates-heading" class="editorial-heading">What happened next?</h2>
+          <UpdateList :updates="updates" embedded>
+            <template #default="{ update }">
+              <ContentRenderer class="body update-body" :value="updateBodies[update.path] ?? {}" />
+            </template>
+          </UpdateList>
+        </div>
+      </section>
+
+      <section v-if="cause.volunteerDetails || cause.volunteerUrl" id="volunteer" class="volunteer-section editorial-band"
+        aria-labelledby="volunteer-heading">
+        <div class="site-width volunteer-layout">
+          <h2 id="volunteer-heading" class="editorial-heading">Volunteer</h2>
+          <div>
+            <p v-if="cause.volunteerCommitment" class="editorial-label">{{ cause.volunteerCommitment }}</p>
+            <h3 v-if="cause.volunteerTitle">{{ cause.volunteerTitle }}</h3>
+            <p v-if="cause.volunteerDetails">{{ cause.volunteerDetails }}</p>
+            <a v-if="cause.volunteerUrl" class="editorial-link" :href="cause.volunteerUrl">View the volunteer opportunity ↗</a>
+            <button v-else-if="cause.contactEmail" class="contact-copy editorial-link" type="button" @click="copyContactEmail">Copy email ⧉</button>
+            <p v-if="contactMessage && !cause.volunteerUrl && cause.contactEmail" role="status">{{ contactMessage }}</p>
+            <a v-if="showEmail && !cause.volunteerUrl && cause.contactEmail" :href="'mailto:' + cause.contactEmail">{{ cause.contactEmail }}</a>
+          </div>
+        </div>
+      </section>
+
+      <div class="cause-record">
+        <div class="site-width record-layout">
+          <p v-if="!isExample">First published: {{ formatMonth(cause.date) }}<span v-if="cause.lastConfirmed"> · Last confirmed: {{ formatMonth(cause.lastConfirmed) }}</span></p>
+          <p v-else>Example cause</p>
+          <a v-if="cause.reportUrl" class="editorial-link" :href="cause.reportUrl">Report outdated information</a>
+        </div>
+      </div>
     </main>
+    <SiteFooter />
   </div>
 </template>
 
 <script lang="ts">
 import type { Collections } from '@nuxt/content'
-import { formatUpdateDate, updateAnchor } from '~/utils/updates'
+import type { UpdateSummary } from '~/utils/updates'
+
+const monthFormat = new Intl.DateTimeFormat('en', { month: 'short', year: 'numeric', timeZone: 'UTC' })
 
 export default defineNuxtComponent({
   name: 'CausePage',
@@ -49,7 +88,12 @@ export default defineNuxtComponent({
       throw createError({ statusCode: 404, statusMessage: 'Cause not found' })
     }
 
-    return { cause, updates }
+    return {
+      cause,
+      updates: updates.map(({ path, title, description, date, category, image, imageAlt, location }) =>
+        ({ path, title, description, date, category, image, imageAlt, location, causeSlug: slug })),
+      updateBodies: Object.fromEntries(updates.map(update => [update.path, update])),
+    }
   },
   data() {
     const config = useRuntimeConfig()
@@ -57,7 +101,10 @@ export default defineNuxtComponent({
       baseURL: config.app.baseURL,
       siteOrigin: config.public.siteOrigin,
       cause: null as Collections['causes'] | null,
-      updates: [] as Collections['updates'][],
+      updates: [] as UpdateSummary[],
+      updateBodies: {} as Record<string, Record<string, unknown>>,
+      contactMessage: '',
+      showEmail: false,
     }
   },
   created() {
@@ -98,33 +145,51 @@ export default defineNuxtComponent({
       const image = this.cause?.image
       return image?.startsWith('/') && !image.startsWith('//') ? this.baseURL + image.slice(1) : image
     },
-    formattedDate(): string {
-      if (!this.cause?.date) return ''
-      return new Intl.DateTimeFormat('en', {
-        month: 'long',
-        day: 'numeric',
-        year: 'numeric',
-      }).format(new Date(this.cause.date))
+    hasContacts(): boolean {
+      return !!(this.cause?.instagramUrl || this.cause?.whatsappUrl || this.cause?.contactEmail)
     },
   },
-  methods: { formatUpdateDate, updateAnchor },
+  methods: {
+    formatMonth(value: string) {
+      return monthFormat.format(new Date(value))
+    },
+    async copyContactEmail() {
+      const email = this.cause?.contactEmail
+      if (!email) return
+      try {
+        await navigator.clipboard.writeText(email)
+        this.contactMessage = 'Email copied.'
+      } catch {
+        this.showEmail = true
+        this.contactMessage = 'You can copy the email address below.'
+      }
+    },
+  },
 })
 </script>
 
 <style scoped src="../../assets/css/article.css"></style>
 
 <style scoped>
-.volunteer-section,
-.cause-updates {
-  margin-top: var(--space-6);
-  scroll-margin-top: var(--space-5);
+.cause-about, .cause-record { background: var(--cream); }
+.about-layout { border-top: 1px solid var(--ink); padding-block: var(--section-space); }
+.about-layout.with-contacts { display: grid; grid-template-columns: 1.45fr 1fr; gap: var(--space-6); }
+.about-layout .body { margin-top: var(--space-3); }
+.contacts { border-inline-start: 1px solid var(--ink); padding-inline-start: var(--space-5); }
+.contacts h3 { margin: 0 0 var(--space-2); font-size: var(--text-heading); }
+.contacts .editorial-link { display: flex; }
+.contact-copy { padding: 0; border: 0; background: transparent; color: inherit; cursor: pointer; }
+#updates, .volunteer-section { scroll-margin-top: var(--space-4); }
+#updates h2 { margin-bottom: var(--space-3); }
+.update-body { margin-top: var(--space-2); }
+.volunteer-section { background: var(--blue-light); }
+.volunteer-layout { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: var(--space-4); }
+.volunteer-layout h3 { margin: var(--space-2) 0 0; font-size: var(--text-heading); }
+.volunteer-layout p:not(.editorial-label) { margin: var(--space-2) 0 0; }
+.record-layout { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: var(--space-2); padding-block: var(--space-5); }
+.record-layout p { margin: 0; font-size: var(--text-small); }
+@media (max-width: 650px) {
+  .about-layout.with-contacts, .volunteer-layout { grid-template-columns: minmax(0, 1fr); }
+  .contacts { border-inline-start: 0; border-top: 1px solid var(--ink); padding: var(--space-4) 0 0; }
 }
-
-.cause-update {
-  border-top: 1px solid var(--line);
-  padding-block: var(--space-4);
-  scroll-margin-top: var(--space-5);
-}
-
-.cause-update h3 { margin: 0 0 var(--space-2); }
 </style>

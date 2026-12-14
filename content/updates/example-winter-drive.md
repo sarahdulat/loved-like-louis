@@ -1,12 +1,12 @@
 ---
-title: Schools help plan the winter clothing drive
-description: Local teachers shared which clothing sizes and supplies families need most.
-date: 2026-09-13
+title: Getting the sizes right
+description: Local teachers helped Minh collect shoe sizes before placing the order.
+date: 2026-11-21
 category: Community
 causeSlug: welcome
-location: Ha Giang Province, Vietnam
-image: /images/featured-cause/highlands-example.jpg
-imageAlt: A child sitting on a wooden railing in the mountains
+location: Hà Giang, Vietnam
+image: /images/v2/sizes.jpg
+imageAlt: A yellow measuring tape and a pair of shoes on a table.
 ---
 
-In this fictional update, volunteers asked local teachers which sizes of coats and shoes were most needed. The list would guide the first collection and help schools prepare to distribute supplies.
+In this fictional update, teachers collected requests from families so Minh could order the right sizes from a local shop.

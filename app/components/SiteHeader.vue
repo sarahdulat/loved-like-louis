@@ -1,5 +1,6 @@
 <template>
   <header class="header">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
     <div class="site-width bar">
       <NuxtLink class="brand" :class="{ 'brand--overlap': overlapHero }" to="/" aria-label="Loved Like Louis home">
         <BrandWordmark />
@@ -25,6 +26,7 @@ export default defineComponent({
     return {
       navigation: [
         { path: '/', label: 'Home' },
+        { path: '/causes', label: 'Causes' },
         { path: '/updates', label: 'Updates' },
         { path: '/about', label: 'About' },
         { path: '/submit-a-cause', label: 'Submit a cause' },
@@ -39,7 +41,7 @@ export default defineComponent({
   methods: {
     currentState(path: string): 'page' | 'location' | undefined {
       if (this.currentPath === path) return 'page'
-      if ((path === '/submit-a-cause' || path === '/updates') && this.currentPath.startsWith(path + '/')) return 'location'
+      if (path !== '/' && this.currentPath.startsWith(path + '/')) return 'location'
       return undefined
     },
   },
@@ -51,6 +53,20 @@ export default defineComponent({
   background: var(--paper);
   position: relative;
   z-index: 1;
+}
+
+.skip-link {
+  position: absolute;
+  inset-block-start: var(--space-2);
+  inset-inline-start: var(--space-4);
+  z-index: 2;
+  transform: translateY(calc(-100% - var(--space-4)));
+  padding: var(--space-2) var(--space-4);
+  background: var(--paper);
+}
+
+.skip-link:focus {
+  transform: none;
 }
 
 .bar {
@@ -81,7 +97,10 @@ nav a {
   position: relative;
   text-transform: uppercase;
   font-size: var(--text-small);
-  font-weight: 700;
+  font-weight: var(--weight-label);
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 1.5rem;
   text-decoration: none;
 }
 
@@ -89,14 +108,14 @@ nav a:is(:hover, :focus-visible, [aria-current])::after {
   content: '';
   position: absolute;
   inset-inline: 0;
-  bottom: -0.12em;
+  bottom: 0;
   height: 0.16em;
-  background: var(--coral-light);
+  background: var(--link-underline-hover);
   pointer-events: none;
 }
 
-nav a[aria-current]::after {
-  background: var(--coral);
+nav a[aria-current]:not(:hover, :focus-visible)::after {
+  background: var(--link-underline);
 }
 
 @media (min-width: 761px) {

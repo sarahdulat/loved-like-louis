@@ -1,3 +1,6 @@
+import { copyFile } from 'node:fs/promises'
+import { join } from 'node:path'
+
 const siteBase = (process.env.NUXT_APP_BASE_URL || '/').replace(/\/$/, '')
 
 export default defineNuxtConfig({
@@ -12,9 +15,22 @@ export default defineNuxtConfig({
     },
   },
   routeRules: {
+    '/404': { prerender: true, noScripts: true },
     '/submit-a-cause/success': { prerender: true },
     '/nominate': { prerender: true, redirect: { to: siteBase + '/submit-a-cause/', statusCode: 301 } },
     '/nominate/success': { prerender: true, redirect: { to: siteBase + '/submit-a-cause/success/', statusCode: 301 } },
+  },
+  hooks: {
+    'nitro:init'(nitro) {
+      nitro.hooks.hook('prerender:done', async ({ prerenderedRoutes }) => {
+        const page = prerenderedRoutes.find(({ route }) => route === '/404')
+        if (!page?.fileName) return
+
+        // Nuxt prerenders /404.html as a client-only shell by default.
+        const output = nitro.options.output.publicDir
+        await copyFile(join(output, page.fileName), join(output, '404.html'))
+      })
+    },
   },
   nitro: {
     prerender: {
@@ -25,6 +41,7 @@ export default defineNuxtConfig({
   app: {
     head: {
       title: 'Loved Like Louis',
+      htmlAttrs: { lang: 'en' },
       meta: [
         {
           name: 'description',

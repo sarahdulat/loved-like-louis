@@ -1,7 +1,7 @@
 <template>
   <div>
     <SiteHeader />
-    <main v-if="update" class="article-shell">
+    <main id="main-content" tabindex="-1" v-if="update" class="article-shell">
       <NuxtLink class="back" to="/updates">← All updates</NuxtLink>
       <article>
         <p class="eyebrow">{{ update.category }} · {{ formattedDate }}</p>
