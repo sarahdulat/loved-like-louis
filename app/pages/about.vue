@@ -46,17 +46,6 @@
         </div>
       </section>
 
-      <section class="site-width spotlight" aria-labelledby="spotlight-title">
-        <div class="spotlight-panel">
-          <p class="section-label">One cause in focus</p>
-          <h2 id="spotlight-title">Meet the people behind the work.</h2>
-          <p class="lead">Each spotlight introduces a grassroots initiative and shows you direct ways to help.</p>
-          <NuxtLink class="submit-cause-link" to="/submit-a-cause">
-            <span>Submit a cause</span>
-            <img :src="baseURL + 'images/arrow.svg'" alt="">
-          </NuxtLink>
-        </div>
-      </section>
     </main>
     <SiteFooter />
   </div>
@@ -97,8 +86,7 @@ export default defineNuxtComponent({
 
 .our-origin,
 .process,
-.attention,
-.spotlight {
+.attention {
   padding-block: var(--section-space);
 }
 
@@ -150,8 +138,7 @@ h3 {
   margin: var(--space-3) 0 0;
 }
 
-.section-intro,
-.spotlight-panel {
+.section-intro {
   text-align: center;
 }
 
@@ -163,6 +150,7 @@ h3 {
 
 .attention {
   background: var(--blue-light);
+  margin-block-end: clamp(var(--space-5), 5vw, var(--space-7));
 }
 
 .attention-layout {
@@ -174,40 +162,6 @@ h3 {
   max-width: min(100%, 15rem);
   height: auto;
   justify-self: center;
-}
-
-.spotlight-panel {
-  background: var(--coral-light);
-  padding: var(--space-6) var(--space-5);
-  border-radius: var(--radius);
-}
-
-.submit-cause-link {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  min-height: 2.75rem;
-  margin-top: var(--space-3);
-  font-size: var(--text-small);
-  font-weight: 700;
-  text-decoration: none;
-  text-transform: uppercase;
-}
-
-.submit-cause-link span {
-  text-decoration: underline;
-  text-decoration-color: var(--coral);
-  text-underline-offset: 0.24em;
-  text-decoration-thickness: 0.15em;
-}
-
-.submit-cause-link:hover span {
-  text-decoration-color: var(--coral-light);
-}
-
-.submit-cause-link img {
-  width: 1.15em;
-  height: auto;
 }
 
 @media (max-width: 760px) {

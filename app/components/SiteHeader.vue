@@ -25,8 +25,8 @@ export default defineComponent({
     return {
       navigation: [
         { path: '/', label: 'Home' },
-        { path: '/about', label: 'About' },
         { path: '/updates', label: 'Updates' },
+        { path: '/about', label: 'About' },
         { path: '/submit-a-cause', label: 'Submit a cause' },
       ],
     }

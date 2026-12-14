@@ -10,8 +10,8 @@
       <nav aria-label="Footer exploration">
         <h2>Explore</h2>
         <NuxtLink to="/">Home</NuxtLink>
-        <NuxtLink to="/about">About</NuxtLink>
         <NuxtLink to="/updates">Updates</NuxtLink>
+        <NuxtLink to="/about">About</NuxtLink>
       </nav>
       <nav aria-label="Get involved">
         <h2>Get involved</h2>
@@ -44,23 +44,102 @@ export default defineComponent({
 </script>
 
 <style scoped>
-footer { background: var(--cream); font-size: var(--text-small); }
-.upper { display: grid; grid-template-columns: 2.5fr 1fr 1.4fr; padding-bottom: var(--section-space); gap: var(--space-5); }
-.footer-brand { display: block; position: relative; width: var(--wordmark-width); max-width: 100%; margin-top: -1.4em; text-decoration: none; }
-.identity p { max-width: 32ch; margin: var(--space-3) 0 0; }
-nav { display: grid; align-content: start; gap: var(--space-2); padding-top: var(--space-5); }
-nav h2 { margin: 0; font: inherit; text-transform: uppercase; font-weight: 750; }
-nav a { text-decoration: none; }
-nav a:hover { text-decoration: underline; }
-.giving { background-repeat: no-repeat; background-size: 100% 1px; padding-block: var(--space-4); }
-.bottom { background: var(--ink); color: var(--cream); padding-block: var(--space-4); }
-.bottom-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3) var(--space-5); }
-.site-info { display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-4); padding: 0; }
-.site-info a[aria-current="page"] { text-decoration: underline; text-decoration-color: var(--coral); text-underline-offset: 0.25em; }
-.site-info a:focus-visible { outline-color: var(--cream); }
+footer {
+  background: var(--cream);
+  font-size: var(--text-small);
+}
+
+.upper {
+  display: grid;
+  grid-template-columns: 2.5fr 1fr 1.4fr;
+  padding-bottom: var(--section-space);
+  gap: var(--space-5);
+}
+
+.footer-brand {
+  display: block;
+  position: relative;
+  width: var(--wordmark-width);
+  max-width: 100%;
+  margin-top: -1.4em;
+  text-decoration: none;
+}
+
+.identity p {
+  max-width: 32ch;
+  margin: var(--space-3) 0 0;
+}
+
+nav {
+  display: grid;
+  align-content: start;
+  gap: var(--space-2);
+  padding-top: var(--space-5);
+}
+
+nav h2 {
+  margin: 0;
+  font: inherit;
+  text-transform: uppercase;
+  font-weight: 750;
+}
+
+nav a {
+  text-decoration: none;
+}
+
+nav a:hover {
+  text-decoration: underline;
+}
+
+.giving {
+  background-repeat: no-repeat;
+  background-size: 100% 1px;
+  padding-block: var(--space-4);
+}
+
+.bottom {
+  background: var(--ink);
+  color: var(--cream);
+  padding-block: var(--space-4);
+}
+
+.bottom-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-5);
+}
+
+.site-info {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-4);
+  padding: 0;
+}
+
+.site-info a[aria-current="page"] {
+  text-decoration: underline;
+  text-decoration-color: var(--coral);
+  text-underline-offset: 0.25em;
+}
+
+.site-info a:focus-visible {
+  outline-color: var(--cream);
+}
+
 @media (max-width: 650px) {
-  .upper { grid-template-columns: 1fr 1fr; }
-  .identity { grid-column: 1 / -1; }
-  nav { padding-top: 0; }
+  .upper {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .identity {
+    grid-column: 1 / -1;
+  }
+
+  nav {
+    padding-top: 0;
+  }
 }
 </style>
