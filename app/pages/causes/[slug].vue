@@ -14,18 +14,22 @@
         <div class="site-width about-layout" :class="{ 'with-contacts': hasContacts }">
           <div>
             <h2 id="cause-about-title" class="editorial-heading">About the cause</h2>
+            <div class="cause-record">
+              <p>First published: {{ formatMonth(cause.date) }}<span v-if="cause.lastConfirmed"> · Last confirmed: {{ formatMonth(cause.lastConfirmed) }}</span></p>
+              <a v-if="cause.reportUrl" class="editorial-link" :href="cause.reportUrl" target="_blank" rel="noopener noreferrer">Report outdated information</a>
+            </div>
             <ContentRenderer class="body" :value="cause" />
           </div>
           <aside v-if="hasContacts" class="contacts" aria-labelledby="contacts-title">
             <h3 id="contacts-title">{{ cause.initiativeName ? 'Connect with ' + cause.initiativeName : 'Connect with the initiative' }}</h3>
-            <a v-if="cause.facebookUrl" class="editorial-link" :href="cause.facebookUrl">Facebook ↗</a>
-            <a v-if="cause.linkedinUrl" class="editorial-link" :href="cause.linkedinUrl">LinkedIn ↗</a>
-            <a v-if="cause.threadsUrl" class="editorial-link" :href="cause.threadsUrl">Threads ↗</a>
-            <a v-if="cause.instagramUrl" class="editorial-link" :href="cause.instagramUrl">Instagram ↗</a>
-            <a v-if="cause.whatsappUrl" class="editorial-link" :href="cause.whatsappUrl">WhatsApp ↗</a>
-            <button v-if="cause.contactEmail" class="contact-copy editorial-link" type="button" @click="copyContactEmail">Copy email ⧉</button>
+            <a v-if="cause.facebookUrl" class="editorial-link" :href="cause.facebookUrl" target="_blank" rel="noopener noreferrer">Facebook ↗</a>
+            <a v-if="cause.linkedinUrl" class="editorial-link" :href="cause.linkedinUrl" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+            <a v-if="cause.threadsUrl" class="editorial-link" :href="cause.threadsUrl" target="_blank" rel="noopener noreferrer">Threads ↗</a>
+            <a v-if="cause.instagramUrl" class="editorial-link" :href="cause.instagramUrl" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
+            <a v-if="cause.whatsappUrl" class="editorial-link" :href="cause.whatsappUrl" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a>
+            <button v-if="cause.encodedContactEmail" class="contact-copy editorial-link" type="button" @click="copyContactEmail">Copy email ⧉</button>
             <p v-if="contactMessage" role="status">{{ contactMessage }}</p>
-            <a v-if="showEmail" :href="'mailto:' + cause.contactEmail">{{ cause.contactEmail }}</a>
+            <a v-if="manualEmail" :href="'mailto:' + manualEmail">{{ manualEmail }}</a>
           </aside>
         </div>
       </section>
@@ -49,20 +53,13 @@
             <p v-if="cause.volunteerCommitment" class="editorial-label">{{ cause.volunteerCommitment }}</p>
             <h3 v-if="cause.volunteerTitle">{{ cause.volunteerTitle }}</h3>
             <p v-if="cause.volunteerDetails">{{ cause.volunteerDetails }}</p>
-            <a v-if="cause.volunteerUrl" class="editorial-link" :href="cause.volunteerUrl">View the volunteer opportunity ↗</a>
-            <button v-else-if="cause.contactEmail" class="contact-copy editorial-link" type="button" @click="copyContactEmail">Copy email ⧉</button>
-            <p v-if="contactMessage && !cause.volunteerUrl && cause.contactEmail" role="status">{{ contactMessage }}</p>
-            <a v-if="showEmail && !cause.volunteerUrl && cause.contactEmail" :href="'mailto:' + cause.contactEmail">{{ cause.contactEmail }}</a>
+            <a v-if="cause.volunteerUrl" class="editorial-link" :href="cause.volunteerUrl" target="_blank" rel="noopener noreferrer">View the volunteer opportunity ↗</a>
+            <button v-else-if="cause.encodedContactEmail" class="contact-copy editorial-link" type="button" @click="copyContactEmail">Copy email ⧉</button>
+            <p v-if="contactMessage && !cause.volunteerUrl && cause.encodedContactEmail" role="status">{{ contactMessage }}</p>
+            <a v-if="manualEmail && !cause.volunteerUrl && cause.encodedContactEmail" :href="'mailto:' + manualEmail">{{ manualEmail }}</a>
           </div>
         </div>
       </section>
-
-      <div class="cause-record">
-        <div class="site-width record-layout">
-          <p>First published: {{ formatMonth(cause.date) }}<span v-if="cause.lastConfirmed"> · Last confirmed: {{ formatMonth(cause.lastConfirmed) }}</span></p>
-          <a v-if="cause.reportUrl" class="editorial-link" :href="cause.reportUrl">Report outdated information</a>
-        </div>
-      </div>
     </main>
     <SiteFooter />
   </div>
@@ -106,7 +103,7 @@ export default defineNuxtComponent({
       updates: [] as UpdateSummary[],
       updateBodies: {} as Record<string, Record<string, unknown>>,
       contactMessage: '',
-      showEmail: false,
+      manualEmail: '',
     }
   },
   created() {
@@ -144,7 +141,7 @@ export default defineNuxtComponent({
       return image?.startsWith('/') && !image.startsWith('//') ? this.baseURL + image.slice(1) : image
     },
     hasContacts(): boolean {
-      return !!(this.cause?.facebookUrl || this.cause?.linkedinUrl || this.cause?.threadsUrl || this.cause?.instagramUrl || this.cause?.whatsappUrl || this.cause?.contactEmail)
+      return !!(this.cause?.facebookUrl || this.cause?.linkedinUrl || this.cause?.threadsUrl || this.cause?.instagramUrl || this.cause?.whatsappUrl || this.cause?.encodedContactEmail)
     },
   },
   methods: {
@@ -152,13 +149,16 @@ export default defineNuxtComponent({
       return monthFormat.format(new Date(value))
     },
     async copyContactEmail() {
-      const email = this.cause?.contactEmail
-      if (!email) return
+      const encoded = this.cause?.encodedContactEmail
+      if (!encoded) return
+      const bytes = Uint8Array.from(atob(encoded), character => character.charCodeAt(0))
+      const email = new TextDecoder().decode(bytes)
       try {
         await navigator.clipboard.writeText(email)
+        this.manualEmail = ''
         this.contactMessage = 'Email copied.'
       } catch {
-        this.showEmail = true
+        this.manualEmail = email
         this.contactMessage = 'You can copy the email address below.'
       }
     },
@@ -169,7 +169,7 @@ export default defineNuxtComponent({
 <style scoped src="../../assets/css/article.css"></style>
 
 <style scoped>
-.cause-about, .cause-record { background: var(--cream); }
+.cause-about { background: var(--cream); }
 .about-layout { border-top: 1px solid var(--ink); padding-block: var(--section-space); }
 .about-layout.with-contacts { display: grid; grid-template-columns: 1.45fr 1fr; gap: var(--space-6); }
 .about-layout .body { margin-top: var(--space-3); }
@@ -184,8 +184,8 @@ export default defineNuxtComponent({
 .volunteer-layout { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: var(--space-4); }
 .volunteer-layout h3 { margin: var(--space-2) 0 0; font-size: var(--text-heading); }
 .volunteer-layout p:not(.editorial-label) { margin: var(--space-2) 0 0; }
-.record-layout { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: var(--space-2); padding-block: var(--space-5); }
-.record-layout p { margin: 0; font-size: var(--text-small); }
+.cause-record { margin-top: var(--space-2); font-size: var(--text-small); color: var(--muted); }
+.cause-record p { margin: 0; }
 @media (max-width: 650px) {
   .about-layout.with-contacts, .volunteer-layout { grid-template-columns: minmax(0, 1fr); }
   .contacts { border-inline-start: 0; border-top: 1px solid var(--ink); padding: var(--space-4) 0 0; }

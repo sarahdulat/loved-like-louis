@@ -3,7 +3,7 @@
     <SiteHeader overlap-hero />
     <main id="main-content" tabindex="-1">
       <section class="mission editorial-band">
-        <div class="site-width mission-layout">
+        <div class="site-width">
           <h1 class="editorial-heading">Every child deserves to be loved like Louis.</h1>
           <p>We spotlight one grassroots cause at a time, connecting you directly with people caring for children and
             families.</p>
@@ -30,9 +30,7 @@
 
       <section id="about" class="origin editorial-band" aria-labelledby="origin-title">
         <div class="site-width origin-layout">
-          <img :src="baseURL + 'images/v2/origin.jpg'"
-            alt="A woman holding a child beside a mountain lake, with a golden sun above the ridge" loading="lazy"
-            width="511" height="695">
+          <OriginPhoto class="origin-thumbnail" />
           <div>
             <p class="editorial-label">Why Loved Like Louis exists</p>
             <h2 id="origin-title">A mother’s wish for every child</h2>
@@ -73,7 +71,6 @@ export default defineNuxtComponent({
   },
   data() {
     return {
-      baseURL: useRuntimeConfig().app.baseURL,
       causes: [] as FeaturedCauseData[],
       updates: [] as UpdateSummary[],
     }
@@ -90,19 +87,9 @@ export default defineNuxtComponent({
   background: var(--cream);
 }
 
-.mission-layout,
-.origin-layout {
-  display: grid;
-  align-items: start;
-  gap: var(--space-6);
-}
-
-.mission-layout {
-  grid-template-columns: 1.2fr 1fr;
-}
-
 .mission p {
-  margin: 0;
+  margin: var(--space-3) 0 0;
+  text-wrap: balance;
   font-size: var(--text-lead);
 }
 
@@ -124,15 +111,15 @@ export default defineNuxtComponent({
 }
 
 .origin-layout {
+  display: grid;
+  align-items: start;
+  gap: var(--space-6);
   grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.4fr);
 }
 
-.origin img {
-  display: block;
+.origin-thumbnail {
   width: 100%;
-  height: auto;
   aspect-ratio: 1 / 1.06;
-  object-fit: cover;
 }
 
 .origin h2 {
@@ -164,7 +151,6 @@ export default defineNuxtComponent({
 
 @media (max-width: 650px) {
 
-  .mission-layout,
   .origin-layout {
     grid-template-columns: minmax(0, 1fr);
     gap: var(--space-4);

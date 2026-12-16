@@ -18,7 +18,20 @@
         address, are sent to Formspree so Loved Like Louis can review the submission and
         follow up. Please avoid including sensitive details or information that identifies
         children. Learn more in
-        <a href="https://formspree.io/legal/privacy-policy/">Formspree’s privacy policy</a>.
+        <a href="https://formspree.io/legal/privacy-policy/" target="_blank" rel="noopener noreferrer">Formspree’s privacy policy</a>.
+      </p>
+    </section>
+
+    <section>
+      <h2>Contacting a cause</h2>
+      <p>
+        We publish contact details that causes share for public enquiries. Anyone can use
+        “Copy email” to copy a cause’s address to their device. If copying fails, we show
+        the address so you can copy it yourself. Messages you send go directly to the cause.
+      </p>
+      <p>
+        To update or remove your cause’s contact details, email
+        <a href="mailto:hello@lovedlikelouis.org">hello@lovedlikelouis.org</a>.
       </p>
     </section>
 
@@ -27,7 +40,7 @@
       <p>
         GitHub Pages hosts this website. GitHub says it logs and stores visitors’ IP addresses
         for security. You can read more in
-        <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub’s privacy statement</a>.
+        <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">GitHub’s privacy statement</a>.
       </p>
     </section>
 

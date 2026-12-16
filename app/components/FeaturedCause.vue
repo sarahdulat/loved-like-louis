@@ -25,7 +25,7 @@
               <p class="fundraising">{{ cause.fundraisingFocus }}</p>
             </template>
           <div class="actions">
-            <a v-if="cause.donationUrl" class="primary-action donate" :href="cause.donationUrl">
+            <a v-if="cause.donationUrl" class="primary-action donate" :href="cause.donationUrl" target="_blank" rel="noopener noreferrer">
               Donate
               <img class="external-icon" :src="iconBase + 'external.svg'" alt="">
             </a>

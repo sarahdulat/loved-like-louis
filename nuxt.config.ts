@@ -22,6 +22,14 @@ export default defineNuxtConfig({
     '/nominate/success': { prerender: true, redirect: { to: siteBase + '/submit-a-cause/success/', statusCode: 301 } },
   },
   hooks: {
+    'content:file:afterParse'({ collection, content }) {
+      // Older cause files may still supply a plain contactEmail in front matter.
+      if (collection.name !== 'causes') return
+      const meta = content.meta as Record<string, unknown>
+      if (typeof meta.contactEmail !== 'string') return
+      content.encodedContactEmail = Buffer.from(meta.contactEmail, 'utf8').toString('base64')
+      delete meta.contactEmail
+    },
     'nitro:init'(nitro) {
       nitro.hooks.hook('prerender:done', async ({ prerenderedRoutes }) => {
         const page = prerenderedRoutes.find(({ route }) => route === '/404')

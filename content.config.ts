@@ -25,7 +25,7 @@ export default defineContentConfig({
         threadsUrl: z.string().url().regex(/^https?:\/\//i).optional(),
         instagramUrl: z.string().url().regex(/^https?:\/\//i).optional(),
         whatsappUrl: z.string().url().regex(/^https?:\/\//i).optional(),
-        contactEmail: z.string().email().optional(),
+        encodedContactEmail: z.string().base64().optional(),
         lastConfirmed: z.string().optional(),
         reportUrl: z.string().url().regex(/^https?:\/\//i).optional(),
       }),
