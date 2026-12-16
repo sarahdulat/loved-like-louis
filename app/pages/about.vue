@@ -48,7 +48,7 @@
 
       <section v-if="spotlight" class="meet editorial-band" aria-labelledby="meet-title">
         <div class="site-width meet-layout">
-          <h2 id="meet-title" class="editorial-heading">Meet today’s cause</h2>
+          <h2 id="meet-title" class="editorial-heading">Meet the cause in focus</h2>
           <NuxtLink class="editorial-link" :to="spotlight.path">{{ spotlight.title }} →</NuxtLink>
         </div>
       </section>

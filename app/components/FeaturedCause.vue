@@ -7,7 +7,7 @@
       </div>
       <div class="site-width cause-hero-copy">
         <p class="editorial-label sun-dot">
-          {{ detail && cause.initiativeName ? cause.initiativeName : 'Today’s cause' }}
+          {{ detail && cause.initiativeName ? cause.initiativeName : 'Cause in focus' }}
           <template v-if="cause.location"> <span class="location">/</span> {{ cause.location }}</template>
         </p>
         <component :is="detail ? 'h1' : 'h2'" :id="headingId" class="cause-title">{{ cause.title }}</component>
@@ -94,7 +94,18 @@ export default defineComponent({
   z-index: -1;
   inset: 0;
   content: '';
-  background: linear-gradient(90deg, rgb(0 18 24 / 78%), rgb(0 18 24 / 66%) 56%, transparent 78%);
+  background: linear-gradient(
+    90deg,
+    rgb(0 18 24 / 78%),
+    rgb(0 18 24 / 75%) 28%,
+    rgb(0 18 24 / 70%) 42%,
+    rgb(0 18 24 / 61%) 52%,
+    rgb(0 18 24 / 46%) 61%,
+    rgb(0 18 24 / 26%) 70%,
+    rgb(0 18 24 / 10%) 79%,
+    rgb(0 18 24 / 2%) 90%,
+    transparent
+  );
 }
 .cause-hero > .cause-image {
   position: absolute;

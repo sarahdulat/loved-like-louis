@@ -1,12 +1,12 @@
 ---
 title: Curtin Child Learning Centre
 initiativeName: CLICCS
-description: Curtin Child Learning Centre in Uganda is raising money for school meals and hopes to cover school fees for 100 girls.
+description: School meals are Curtin’s most urgent need. To mark its tenth anniversary in January 2027, the school also hopes to cover fees for 100 girls.
 date: 2026-12-16
 featured: true
 risingSun: true
-image: /images/v2/uganda-hills.jpg
-imageAlt: Green fields and red dirt paths across rolling hills in Uganda.
+image: /images/v2/curtin-hillside.jpg
+imageAlt: Illustrative photo of a red dirt road leading towards hillside homes beneath a cloudy sky.
 location: Sembabule, Uganda
 fundraisingFocus: Staple foods for daily school meals and school fees.
 donationUrl: https://www.globalgiving.org/projects/give-a-meal-to-a-curtin-child/
@@ -15,14 +15,23 @@ volunteerCommitment: Remote
 volunteerDetails: The school would love help planning what to post on Threads and Instagram, managing the accounts and raising funds. If you have experience with social media strategy or the basics of fundraising, get in touch with the team.
 encodedContactEmail: Y3VydGluY2hpbGRAZ21haWwuY29t
 facebookUrl: https://www.facebook.com/curtinchildlearningcentre/
+instagramUrl: https://www.instagram.com/curtinchildlearningcenter/
 threadsUrl: https://www.threads.com/@curtinchildlearningcenter
 linkedinUrl: https://www.linkedin.com/company/curtin-child-learning-center-cliccs/
 ---
 
-Curtin Child Learning Centre (CLICCS) is a nursery and primary school in rural Uganda. Some families can contribute towards school fees. Others can’t afford them.
+Curtin Child Learning Centre (CLICCS) opened its doors in January 2017 in Uganda’s rural Sembabule District. In less than three years, more than 500 children were attending its nursery and primary classes.
 
-The school’s most urgent need is food. After a long drought, staple foods have become harder to find and more expensive. The [school meals appeal](https://www.globalgiving.org/projects/give-a-meal-to-a-curtin-child/) helps the team buy food so children can count on a meal each school day.
+Some families can contribute towards school fees. For others, the cost can mean a child has to leave school.
 
-To mark its tenth anniversary, CLICCS hopes to cover school fees for 100 girls through the [Gwen-Curtin Girls Project](https://www.globalgiving.org/projects/the-gwen-curtin-girls-project/). The school wants girls who have had to interrupt their education to have the chance to return to class and pursue their interests in music, sport and academics.
+**Ten years, 100 girls**
+
+In January 2027, Curtin will celebrate ten years of teaching children in Sembabule. To mark the anniversary, the school hopes to cover fees for 100 girls through the [Gwen-Curtin Girls Project](https://www.globalgiving.org/projects/the-gwen-curtin-girls-project/).
+
+For girls whose education has been interrupted, that support would mean a chance to return to class and develop their talents in music, sport or their studies.
+
+**A meal each school day**
+
+Food is the school’s most urgent need. A long drought has made staple foods harder to find and more expensive. The [school meals appeal](https://www.globalgiving.org/projects/give-a-meal-to-a-curtin-child/) helps the school buy enough food for children to count on a meal each day they’re in class.
 
 See all CLICCS projects on [GlobalGiving](https://www.globalgiving.org/donate/103607/curtin-child-learning-center-cliccs/).

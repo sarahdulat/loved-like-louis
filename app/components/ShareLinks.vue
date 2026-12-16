@@ -144,6 +144,17 @@ export default defineComponent({
   cursor: pointer;
 }
 .share-trigger:not(:hover, :focus-visible) { text-decoration-color: transparent; }
+.share-trigger:has(img) {
+  padding-inline: var(--space-3);
+  background: var(--blue-light);
+  text-decoration: none;
+}
+.share-trigger:has(img):is(:hover, :focus-visible, [aria-expanded="true"]) {
+  background: color-mix(in srgb, var(--blue-light) 65%, var(--paper));
+}
+@media (prefers-reduced-motion: no-preference) {
+  .share-trigger:has(img) { transition: background-color 160ms ease-out; }
+}
 .share-trigger img { width: 1.125rem; height: auto; }
 .share-menu {
   position: absolute;

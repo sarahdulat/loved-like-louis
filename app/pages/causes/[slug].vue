@@ -22,14 +22,23 @@
           </div>
           <aside v-if="hasContacts" class="contacts" aria-labelledby="contacts-title">
             <h3 id="contacts-title">{{ cause.initiativeName ? 'Connect with ' + cause.initiativeName : 'Connect with the initiative' }}</h3>
-            <a v-if="cause.facebookUrl" class="editorial-link" :href="cause.facebookUrl" target="_blank" rel="noopener noreferrer">Facebook ↗</a>
-            <a v-if="cause.linkedinUrl" class="editorial-link" :href="cause.linkedinUrl" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-            <a v-if="cause.threadsUrl" class="editorial-link" :href="cause.threadsUrl" target="_blank" rel="noopener noreferrer">Threads ↗</a>
-            <a v-if="cause.instagramUrl" class="editorial-link" :href="cause.instagramUrl" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
-            <a v-if="cause.whatsappUrl" class="editorial-link" :href="cause.whatsappUrl" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a>
-            <button v-if="cause.encodedContactEmail" class="contact-copy editorial-link" type="button" @click="copyContactEmail">Copy email ⧉</button>
-            <p v-if="contactMessage" role="status">{{ contactMessage }}</p>
-            <a v-if="manualEmail" :href="'mailto:' + manualEmail">{{ manualEmail }}</a>
+            <a v-for="link in socialLinks" :key="link.name" class="editorial-link" :href="link.url"
+              target="_blank" rel="noopener noreferrer">
+              <img :src="baseURL + 'images/share/' + link.name.toLowerCase() + '.svg'" alt="" width="32" height="32">
+              <span>{{ link.name }}&nbsp;<span aria-hidden="true">↗</span></span>
+            </a>
+            <div v-if="cause.encodedContactEmail" class="email-control" @keydown.esc="clearContactStatus">
+              <button class="contact-copy editorial-link" type="button" @click="copyContactEmail('connect')">
+                <img :src="baseURL + 'images/share/email.svg'" alt="" width="32" height="32">
+                <span>Copy email&nbsp;<span aria-hidden="true">⧉</span></span>
+              </button>
+              <div class="email-status" role="status">
+                <template v-if="contactSource === 'connect'">
+                  {{ contactMessage }}
+                  <a v-if="manualEmail" :href="'mailto:' + manualEmail">{{ manualEmail }}</a>
+                </template>
+              </div>
+            </div>
           </aside>
         </div>
       </section>
@@ -54,9 +63,15 @@
             <h3 v-if="cause.volunteerTitle">{{ cause.volunteerTitle }}</h3>
             <p v-if="cause.volunteerDetails">{{ cause.volunteerDetails }}</p>
             <a v-if="cause.volunteerUrl" class="editorial-link" :href="cause.volunteerUrl" target="_blank" rel="noopener noreferrer">View the volunteer opportunity ↗</a>
-            <button v-else-if="cause.encodedContactEmail" class="contact-copy editorial-link" type="button" @click="copyContactEmail">Copy email ⧉</button>
-            <p v-if="contactMessage && !cause.volunteerUrl && cause.encodedContactEmail" role="status">{{ contactMessage }}</p>
-            <a v-if="manualEmail && !cause.volunteerUrl && cause.encodedContactEmail" :href="'mailto:' + manualEmail">{{ manualEmail }}</a>
+            <div v-else-if="cause.encodedContactEmail" class="email-control" @keydown.esc="clearContactStatus">
+              <button class="contact-copy editorial-link" type="button" @click="copyContactEmail('volunteer')">Copy email ⧉</button>
+              <div class="email-status" role="status">
+                <template v-if="contactSource === 'volunteer'">
+                  {{ contactMessage }}
+                  <a v-if="manualEmail" :href="'mailto:' + manualEmail">{{ manualEmail }}</a>
+                </template>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -102,9 +117,14 @@ export default defineNuxtComponent({
       cause: null as Collections['causes'] | null,
       updates: [] as UpdateSummary[],
       updateBodies: {} as Record<string, Record<string, unknown>>,
+      contactSource: '',
+      contactTimer: undefined as ReturnType<typeof setTimeout> | undefined,
       contactMessage: '',
       manualEmail: '',
     }
+  },
+  beforeUnmount() {
+    this.clearContactStatus()
   },
   created() {
     useHead(() => {
@@ -140,26 +160,45 @@ export default defineNuxtComponent({
       const image = this.cause?.image
       return image?.startsWith('/') && !image.startsWith('//') ? this.baseURL + image.slice(1) : image
     },
+    socialLinks() {
+      return [
+        { name: 'Facebook', url: this.cause?.facebookUrl },
+        { name: 'Instagram', url: this.cause?.instagramUrl },
+        { name: 'LinkedIn', url: this.cause?.linkedinUrl },
+        { name: 'Threads', url: this.cause?.threadsUrl },
+        { name: 'WhatsApp', url: this.cause?.whatsappUrl },
+      ].filter(link => link.url)
+    },
     hasContacts(): boolean {
-      return !!(this.cause?.facebookUrl || this.cause?.linkedinUrl || this.cause?.threadsUrl || this.cause?.instagramUrl || this.cause?.whatsappUrl || this.cause?.encodedContactEmail)
+      return this.socialLinks.length > 0 || !!this.cause?.encodedContactEmail
     },
   },
   methods: {
     formatMonth(value: string) {
       return monthFormat.format(new Date(value))
     },
-    async copyContactEmail() {
+    clearContactStatus() {
+      clearTimeout(this.contactTimer)
+      this.contactSource = ''
+      this.contactMessage = ''
+      this.manualEmail = ''
+    },
+    async copyContactEmail(source: 'connect' | 'volunteer') {
       const encoded = this.cause?.encodedContactEmail
       if (!encoded) return
+      this.clearContactStatus()
+      this.contactSource = source
       const bytes = Uint8Array.from(atob(encoded), character => character.charCodeAt(0))
       const email = new TextDecoder().decode(bytes)
       try {
         await navigator.clipboard.writeText(email)
-        this.manualEmail = ''
+        if (this.contactSource !== source) return
         this.contactMessage = 'Email copied.'
+        this.contactTimer = setTimeout(this.clearContactStatus, 3000)
       } catch {
+        if (this.contactSource !== source) return
         this.manualEmail = email
-        this.contactMessage = 'You can copy the email address below.'
+        this.contactMessage = 'Copy this address:'
       }
     },
   },
@@ -175,7 +214,35 @@ export default defineNuxtComponent({
 .about-layout .body { margin-top: var(--space-3); }
 .contacts { border-inline-start: 1px solid var(--ink); padding-inline-start: var(--space-5); }
 .contacts h3 { margin: 0 0 var(--space-2); font-size: var(--text-heading); }
-.contacts .editorial-link { display: flex; }
+.contacts .editorial-link {
+  display: flex;
+  gap: var(--space-3);
+  font-size: var(--text-small);
+}
+.contacts img {
+  padding: var(--space-2);
+  border-radius: 50%;
+  background: var(--blue-light);
+}
+.contacts .editorial-link:is(:hover, :focus-visible) img { background: var(--sun); }
+@media (prefers-reduced-motion: no-preference) {
+  .contacts img { transition: background-color 160ms ease-out; }
+}
+.email-control { position: relative; width: fit-content; }
+.email-status {
+  position: absolute;
+  inset-block-end: calc(100% + var(--space-1));
+  inset-inline-start: 0;
+  z-index: 2;
+  width: max-content;
+  max-width: min(15rem, 80vw);
+  background: var(--ink);
+  color: var(--paper);
+  font-size: var(--text-small);
+  overflow-wrap: anywhere;
+}
+.email-status:not(:empty) { padding: var(--space-2) var(--space-3); }
+.email-status a { display: block; }
 .contact-copy { padding: 0; border: 0; background: transparent; color: inherit; cursor: pointer; }
 #updates, .volunteer-section { scroll-margin-top: var(--space-4); }
 #updates h2 { margin-bottom: var(--space-3); }

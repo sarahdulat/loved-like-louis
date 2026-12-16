@@ -83,6 +83,10 @@ export default defineNuxtComponent({
   color: var(--cream);
 }
 
+.cause-list > li:not(:first-child) :deep(.rising-sun) {
+  animation: none;
+}
+
 .submit-card {
   display: grid;
   align-content: center;
