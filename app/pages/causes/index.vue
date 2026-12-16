@@ -10,15 +10,19 @@
       </div>
       <div class="editorial-band">
         <div class="site-width">
-          <ul v-if="causes.length" class="cause-list" role="list">
+          <p v-if="!causes.length" class="empty-state">We haven’t published our first cause yet.</p>
+          <ul class="cause-list" role="list">
             <li v-for="cause in causes" :key="cause.path">
               <CauseCard :cause="cause" />
             </li>
+            <li v-if="causes.length < 3" class="submit-card">
+              <h2>Know a cause we should feature?</h2>
+              <p>Tell us about grassroots work that helps children and families. You can submit your own work or someone else’s.</p>
+              <NuxtLink class="primary-action" to="/submit-a-cause">
+                Submit a cause <span aria-hidden="true">→</span>
+              </NuxtLink>
+            </li>
           </ul>
-          <div v-else class="empty-state">
-            <p>We haven’t published our first cause yet.</p>
-            <CauseCard v-if="sampleCause" :cause="sampleCause" example />
-          </div>
         </div>
       </div>
     </main>
@@ -34,13 +38,10 @@ export default defineNuxtComponent({
   async asyncData() {
     const causes = await queryCollection('causes')
       .order('date', 'DESC').order('path', 'ASC')
-      .select('path', 'title', 'description', 'location', 'image', 'imageAlt')
+      .select('path', 'title', 'description', 'location', 'image', 'imageAlt', 'risingSun')
       .all()
 
-    return {
-      causes: causes.filter(cause => cause.path !== '/causes/welcome'),
-      sampleCause: causes.find(cause => cause.path === '/causes/welcome') ?? null,
-    }
+    return { causes }
   },
   head() {
     return { title: 'All causes | Loved Like Louis' }
@@ -48,7 +49,6 @@ export default defineNuxtComponent({
   data() {
     return {
       causes: [] as CauseSummary[],
-      sampleCause: null as CauseSummary | null,
     }
   },
 })
@@ -79,12 +79,26 @@ export default defineNuxtComponent({
 }
 
 .empty-state {
-  max-width: 29rem;
-}
-
-.empty-state>p {
   margin: 0 0 var(--space-4);
   color: var(--cream);
+}
+
+.submit-card {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  background: var(--blue-light);
+}
+
+.submit-card h2,
+.submit-card p {
+  margin: 0;
+}
+
+.submit-card p {
+  max-width: 35ch;
 }
 
 @media (max-width: 650px) {

@@ -10,7 +10,7 @@
         </div>
       </section>
 
-      <FeaturedCause v-if="spotlightCause" :cause="spotlightCause" :example="!featured" heading-id="cause-heading">
+      <FeaturedCause v-if="featured" class="home-spotlight" :cause="featured" heading-id="cause-heading">
         <ul v-if="moreCauses.length" class="more-causes">
           <li v-for="item in moreCauses" :key="item.path">
             <NuxtLink :to="item.path">{{ item.title }}</NuxtLink>
@@ -56,16 +56,18 @@ import type { UpdateSummary } from '~/utils/updates'
 
 export default defineNuxtComponent({
   name: 'HomePage',
+  head() {
+    return { title: 'Loved Like Louis | Grassroots Causes for Children and Families' }
+  },
   async asyncData() {
     const [causes, updates] = await Promise.all([
       queryCollection('causes')
         .order('featured', 'DESC').order('date', 'DESC')
-        .select('path', 'title', 'description', 'image', 'imageAlt', 'location', 'fundraisingFocus', 'donationUrl', 'volunteerUrl', 'volunteerDetails', 'initiativeName').all(),
+        .select('path', 'title', 'description', 'image', 'imageAlt', 'risingSun', 'location', 'fundraisingFocus', 'donationUrl', 'volunteerUrl', 'volunteerDetails', 'initiativeName').all(),
       queryListedUpdates().then(items => items.slice(0, 2)),
     ])
     return {
-      causes: causes.filter(cause => cause.path !== '/causes/welcome'),
-      sampleCause: causes.find(cause => cause.path === '/causes/welcome') ?? null,
+      causes,
       updates,
     }
   },
@@ -73,13 +75,11 @@ export default defineNuxtComponent({
     return {
       baseURL: useRuntimeConfig().app.baseURL,
       causes: [] as FeaturedCauseData[],
-      sampleCause: null as FeaturedCauseData | null,
       updates: [] as UpdateSummary[],
     }
   },
   computed: {
     featured(): FeaturedCauseData | undefined { return this.causes[0] },
-    spotlightCause(): FeaturedCauseData | null { return this.featured ?? this.sampleCause },
     moreCauses(): FeaturedCauseData[] { return this.causes.slice(1) },
   },
 })
@@ -142,6 +142,24 @@ export default defineNuxtComponent({
 
 .origin p:not(.editorial-label) {
   margin: var(--space-3) 0;
+}
+
+@media (min-width: 651px) {
+  .mission {
+    padding-block: var(--space-5);
+  }
+
+  .mission p {
+    line-height: 1.45;
+  }
+
+  .home-spotlight {
+    --cause-hero-height: clamp(18rem, 43svh, 28rem);
+    --cause-hero-padding: var(--space-5);
+    --cause-title-width: 14ch;
+    --cause-overview-padding: var(--space-5);
+    --cause-summary-size: clamp(1.125rem, 2vw, 1.375rem);
+  }
 }
 
 @media (max-width: 650px) {

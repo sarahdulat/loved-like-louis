@@ -10,7 +10,7 @@
       </div>
       <div class="editorial-band editorial-band--ink">
         <div class="site-width">
-          <UpdateList v-if="updates.length" :updates="updates" />
+          <UpdateList v-if="updates.length" :updates="updates" heading-tag="h2" />
           <p v-else>There are no updates yet.</p>
         </div>
       </div>

@@ -16,6 +16,7 @@ export default defineNuxtConfig({
   },
   routeRules: {
     '/404': { prerender: true, noScripts: true },
+    '/updates': { prerender: true },
     '/submit-a-cause/success': { prerender: true },
     '/nominate': { prerender: true, redirect: { to: siteBase + '/submit-a-cause/', statusCode: 301 } },
     '/nominate/success': { prerender: true, redirect: { to: siteBase + '/submit-a-cause/success/', statusCode: 301 } },

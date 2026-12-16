@@ -4,7 +4,7 @@
       class="update-row" :class="{ 'with-image': update.image }">
       <time class="editorial-label sun-dot" :datetime="update.date">{{ formatUpdateDate(update.date) }}</time>
       <div class="update-copy">
-        <h3>{{ update.title }}</h3>
+        <component :is="headingTag" class="update-title">{{ update.title }}</component>
         <p v-if="update.description">{{ update.description }}</p>
         <slot v-if="embedded" :update="update" />
         <NuxtLink v-else class="editorial-link" :to="updateDestination(update)" :aria-label="(update.causeName || 'Read the update') + ': ' + update.title">
@@ -25,6 +25,7 @@ export default defineComponent({
   props: {
     updates: { type: Array as PropType<UpdateSummary[]>, default: () => [] },
     embedded: Boolean,
+    headingTag: { type: String as PropType<'h2' | 'h3'>, default: 'h3' },
   },
   data() {
     return { baseURL: useRuntimeConfig().app.baseURL }
@@ -53,7 +54,7 @@ export default defineComponent({
 .update-row + .update-row { border-top: 1px solid currentColor; }
 .update-row.with-image { grid-template-columns: minmax(7rem, 0.7fr) minmax(0, 1.35fr) minmax(0, 1.55fr); }
 time { padding-block-start: var(--space-1); }
-h3 { margin: 0; font-size: var(--text-heading); }
+.update-title { margin: 0; font-size: var(--text-heading); }
 .update-copy p { margin: var(--space-2) 0 0; }
 .update-copy .editorial-link { min-height: 2.5rem; }
 .update-row img { display: block; width: 100%; height: auto; aspect-ratio: 2.2; object-fit: cover; }

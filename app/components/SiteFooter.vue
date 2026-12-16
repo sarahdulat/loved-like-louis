@@ -11,7 +11,7 @@
         <h2>Explore</h2>
         <NuxtLink to="/">Home</NuxtLink>
         <NuxtLink to="/causes">Causes</NuxtLink>
-        <NuxtLink to="/updates">Updates</NuxtLink>
+        <NuxtLink v-if="hasPublishedUpdates" to="/updates">Updates</NuxtLink>
         <NuxtLink to="/about">About</NuxtLink>
       </nav>
       <nav aria-label="Get involved">
@@ -46,6 +46,9 @@
 <script lang="ts">
 export default defineComponent({
   name: 'SiteFooter',
+  setup() {
+    return { hasPublishedUpdates: useHasPublishedUpdates() }
+  },
   data() {
     return {
       baseURL: useRuntimeConfig().app.baseURL,

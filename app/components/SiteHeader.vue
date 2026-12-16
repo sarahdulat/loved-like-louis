@@ -6,7 +6,7 @@
         <BrandWordmark />
       </NuxtLink>
       <nav aria-label="Main navigation">
-        <NuxtLink v-for="item in navigation" :key="item.path" :to="item.path" custom v-slot="{ href, navigate }">
+        <NuxtLink v-for="item in visibleNavigation" :key="item.path" :to="item.path" custom v-slot="{ href, navigate }">
           <a :href="href ?? undefined" :aria-current="currentState(item.path)" @click="navigate">
             {{ item.label }}
           </a>
@@ -19,6 +19,9 @@
 <script lang="ts">
 export default defineComponent({
   name: 'SiteHeader',
+  setup() {
+    return { hasPublishedUpdates: useHasPublishedUpdates() }
+  },
   props: {
     overlapHero: Boolean,
   },
@@ -34,6 +37,9 @@ export default defineComponent({
     }
   },
   computed: {
+    visibleNavigation() {
+      return this.navigation.filter(item => item.path !== '/updates' || this.hasPublishedUpdates)
+    },
     currentPath(): string {
       return this.$route.path.replace(/\/+$/, '') || '/'
     },

@@ -11,12 +11,16 @@
         {{ label }}
       </a>
       <div v-if="shareURL" :id="menuId" class="share-menu">
+        <button type="button" @click="copyLink">
+          <img :src="optionIconBase + 'copy.svg'" alt="" width="16" height="16">
+          Copy link
+        </button>
         <a v-for="option in shareOptions" :key="option.label" :href="option.href"
           :target="option.external ? '_blank' : undefined"
           :rel="option.external ? 'noopener noreferrer' : undefined">
+          <img :src="optionIconBase + option.icon + '.svg'" alt="" width="16" height="16">
           {{ option.label }}
         </a>
-        <button type="button" @click="copyLink">Copy link</button>
       </div>
     </div>
     <p v-if="shareMessage" class="share-message" role="status">{{ shareMessage }}</p>
@@ -42,6 +46,7 @@ export default defineComponent({
     return {
       menuId: useId(),
       shareIcon: config.app.baseURL + 'images/featured-cause/share.svg',
+      optionIconBase: config.app.baseURL + 'images/share/',
       siteOrigin: config.public.siteOrigin || useRequestURL().origin,
     }
   },
@@ -72,11 +77,11 @@ export default defineComponent({
       const title = encodeURIComponent(this.title)
       const text = encodeURIComponent(this.title + ' ' + this.shareURL)
       return [
-        { label: 'X', href: `https://twitter.com/intent/tweet?text=${title}&url=${url}`, external: true },
-        { label: 'Facebook', href: `https://www.facebook.com/sharer/sharer.php?u=${url}`, external: true },
-        { label: 'Threads', href: `https://www.threads.com/intent/post?text=${text}`, external: true },
-        { label: 'WhatsApp', href: `https://wa.me/?text=${text}`, external: true },
-        { label: 'Email', href: this.emailHref, external: false },
+        { label: 'Email', icon: 'email', href: this.emailHref, external: false },
+        { label: 'Facebook', icon: 'facebook', href: `https://www.facebook.com/sharer/sharer.php?u=${url}`, external: true },
+        { label: 'Threads', icon: 'threads', href: `https://www.threads.com/intent/post?text=${text}`, external: true },
+        { label: 'WhatsApp', icon: 'whatsapp', href: `https://wa.me/?text=${text}`, external: true },
+        { label: 'X', icon: 'x', href: `https://twitter.com/intent/tweet?text=${title}&url=${url}`, external: true },
       ]
     },
   },
@@ -157,6 +162,9 @@ export default defineComponent({
   inset-inline: auto 0;
 }
 .share-menu > * {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
   padding: var(--space-2) var(--space-3);
   border: 0;
   background: transparent;
@@ -167,6 +175,7 @@ export default defineComponent({
   text-decoration: none;
   cursor: pointer;
 }
+.share-menu img { display: block; flex: none; }
 .share-menu > :is(:hover, :focus-visible) { background: var(--blue-light); }
 .share-message, .share-field { margin-block: var(--space-2) 0; font-size: var(--text-small); }
 .share-field { display: block; }

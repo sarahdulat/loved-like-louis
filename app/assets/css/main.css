@@ -26,7 +26,7 @@
   --cream: #FFF9F0;
   --paper: #fff;
   --sun: #FFBF1E;
-  --sun-hover: color-mix(in srgb, var(--sun) 75%, var(--ink));
+  --sun-hover: color-mix(in srgb, var(--sun) 84%, var(--cream));
   --blue: #A9CCD7;
   --blue-border: color-mix(in srgb, var(--blue) 60%, var(--ink));
   --blue-light: #cbeaf6;
@@ -137,13 +137,32 @@ h3 { font-size: var(--text-subheading); }
 }
 
 .primary-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 2.75rem;
+  padding: var(--space-2) var(--space-4);
+  border: 0;
   background: var(--sun);
+  color: var(--ink);
+  font: var(--weight-action) 1rem/1.4 var(--sans);
   text-decoration: none;
+  cursor: pointer;
+  transition: background-color 160ms ease-out;
 }
 
-.primary-action:enabled:is(:hover, :focus-visible),
-a.primary-action:is(:hover, :focus-visible) {
-  background: var(--sun-hover);
+.primary-action:not(:disabled):is(:hover, :focus-visible) {
+  background-color: var(--sun-hover);
+}
+
+.primary-action:disabled {
+  opacity: 0.65;
+  cursor: default;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .primary-action { transition: none; }
 }
 
 .editorial-band { padding-block: var(--section-space); }

@@ -2,7 +2,7 @@
   <div>
     <SiteHeader />
     <main id="main-content" tabindex="-1" v-if="cause">
-      <FeaturedCause :cause="cause" :example="isExample" detail heading-id="cause-title">
+      <FeaturedCause :cause="cause" detail heading-id="cause-title">
         <template #navigation>
           <NuxtLink class="editorial-link" to="/causes">
             <span><span aria-hidden="true">←</span>&nbsp;All causes</span>
@@ -18,6 +18,9 @@
           </div>
           <aside v-if="hasContacts" class="contacts" aria-labelledby="contacts-title">
             <h3 id="contacts-title">{{ cause.initiativeName ? 'Connect with ' + cause.initiativeName : 'Connect with the initiative' }}</h3>
+            <a v-if="cause.facebookUrl" class="editorial-link" :href="cause.facebookUrl">Facebook ↗</a>
+            <a v-if="cause.linkedinUrl" class="editorial-link" :href="cause.linkedinUrl">LinkedIn ↗</a>
+            <a v-if="cause.threadsUrl" class="editorial-link" :href="cause.threadsUrl">Threads ↗</a>
             <a v-if="cause.instagramUrl" class="editorial-link" :href="cause.instagramUrl">Instagram ↗</a>
             <a v-if="cause.whatsappUrl" class="editorial-link" :href="cause.whatsappUrl">WhatsApp ↗</a>
             <button v-if="cause.contactEmail" class="contact-copy editorial-link" type="button" @click="copyContactEmail">Copy email ⧉</button>
@@ -56,8 +59,7 @@
 
       <div class="cause-record">
         <div class="site-width record-layout">
-          <p v-if="!isExample">First published: {{ formatMonth(cause.date) }}<span v-if="cause.lastConfirmed"> · Last confirmed: {{ formatMonth(cause.lastConfirmed) }}</span></p>
-          <p v-else>Example cause</p>
+          <p>First published: {{ formatMonth(cause.date) }}<span v-if="cause.lastConfirmed"> · Last confirmed: {{ formatMonth(cause.lastConfirmed) }}</span></p>
           <a v-if="cause.reportUrl" class="editorial-link" :href="cause.reportUrl">Report outdated information</a>
         </div>
       </div>
@@ -121,7 +123,6 @@ export default defineNuxtComponent({
         title: `${cause.title} | Loved Like Louis`,
         meta: [
           { name: 'description', content: cause.description },
-          ...(this.isExample ? [{ name: 'robots', content: 'noindex' }] : []),
           { property: 'og:type', content: 'article' },
           { property: 'og:site_name', content: 'Loved Like Louis' },
           { property: 'og:title', content: cause.title },
@@ -138,15 +139,12 @@ export default defineNuxtComponent({
     })
   },
   computed: {
-    isExample(): boolean {
-      return this.cause?.path === '/causes/welcome'
-    },
     imageURL() {
       const image = this.cause?.image
       return image?.startsWith('/') && !image.startsWith('//') ? this.baseURL + image.slice(1) : image
     },
     hasContacts(): boolean {
-      return !!(this.cause?.instagramUrl || this.cause?.whatsappUrl || this.cause?.contactEmail)
+      return !!(this.cause?.facebookUrl || this.cause?.linkedinUrl || this.cause?.threadsUrl || this.cause?.instagramUrl || this.cause?.whatsappUrl || this.cause?.contactEmail)
     },
   },
   methods: {

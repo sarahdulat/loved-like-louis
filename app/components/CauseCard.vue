@@ -1,13 +1,8 @@
 <template>
   <article class="card">
-    <img v-if="imageURL" :class="{ 'example-image': example }" :src="imageURL" :alt="cause.imageAlt || ''"
-      loading="lazy">
+    <CausePhoto v-if="imageURL" class="card-photo" :src="imageURL" :alt="cause.imageAlt || ''" :sun="cause.risingSun" lazy />
     <div class="card-copy">
-      <p v-if="example || cause.location" class="editorial-label">
-        <span v-if="example" class="sun-dot">Example cause</span>
-        <template v-if="example && cause.location"> / </template>
-        {{ cause.location }}
-      </p>
+      <p v-if="cause.location" class="editorial-label">{{ cause.location }}</p>
       <h2>{{ cause.title }}</h2>
       <p v-if="cause.description" class="summary">{{ cause.description }}</p>
       <NuxtLink class="editorial-link" :to="cause.path" :aria-label="'Read about the cause: ' + cause.title">
@@ -21,13 +16,12 @@
 import type { Collections } from '@nuxt/content'
 import type { PropType } from 'vue'
 
-export type CauseSummary = Pick<Collections['causes'], 'path' | 'title' | 'description' | 'image' | 'imageAlt' | 'location'>
+export type CauseSummary = Pick<Collections['causes'], 'path' | 'title' | 'description' | 'image' | 'imageAlt' | 'risingSun' | 'location'>
 
 export default defineComponent({
   name: 'CauseCard',
   props: {
     cause: { type: Object as PropType<CauseSummary>, required: true },
-    example: Boolean,
   },
   data() {
     return { baseURL: useRuntimeConfig().app.baseURL }
@@ -49,15 +43,8 @@ export default defineComponent({
   background: var(--paper);
 }
 
-.card img {
-  display: block;
-  width: 100%;
+.card-photo {
   aspect-ratio: 16 / 9;
-  object-fit: cover;
-}
-
-.card .example-image {
-  object-position: right center;
 }
 
 .card-copy {

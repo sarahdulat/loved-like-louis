@@ -9,7 +9,14 @@
             <p class="lead">Tell us about your own work or someone else’s.</p>
             <p>We welcome people and small grassroots groups helping children and families. You don’t need a website or formal nonprofit status.</p>
           </div>
-          <img :src="baseURL + 'images/v2/submit.jpg'" alt="Hands packing notebooks and school supplies into a box with a golden sun behind them" width="467" height="321" fetchpriority="high">
+          <div class="submit-photo">
+            <img :src="baseURL + 'images/v2/submit-crafts.jpg'"
+              alt="A child drawing on colored paper at a table scattered with craft supplies"
+              width="1280" height="920" fetchpriority="high">
+            <div class="submit-sun-layer" aria-hidden="true">
+              <RisingSun class="submit-sun" />
+            </div>
+          </div>
         </div>
       </section>
 
@@ -170,7 +177,16 @@ export default defineNuxtComponent({
 .submit-intro h1 { margin: 0; font-size: var(--text-page-title); line-height: 1.13; }
 .submit-intro p { margin: var(--space-3) 0 0; font-size: var(--text-lead); }
 .submit-intro .lead { font-size: clamp(1.2rem, 2.5vw, 1.7rem); line-height: 1.38; }
-.submit-intro img { display: block; width: 100%; height: auto; }
+.submit-photo { position: relative; }
+.submit-photo > img:first-child { display: block; width: 100%; height: auto; }
+.submit-sun-layer {
+  position: absolute;
+  inset: 0;
+  /* Follow the upper edge of the orange paper in the photo. */
+  clip-path: polygon(0 0, 100% 0, 100% 55%, 90% 53%, 70% 49%, 0 35%);
+  pointer-events: none;
+}
+.submit-sun { inset-block-start: 37.5%; inset-inline-start: 78%; width: 16%; }
 .scope-columns { margin-top: var(--space-4); }
 .scope-columns h3 { margin: 0; font-size: var(--text-heading); }
 .scope-columns p { margin: var(--space-2) 0 0; max-width: 36ch; }
@@ -220,15 +236,6 @@ input:not([type="radio"]), textarea {
 textarea { resize: vertical; }
 .field-hint, #cause-submission-privacy { margin-top: var(--space-2); }
 .accuracy-reminder { margin-bottom: var(--space-2); }
-button {
-  min-height: 2.75rem;
-  padding: var(--space-2) var(--space-4);
-  border: 0;
-  color: var(--ink);
-  font-weight: var(--weight-action);
-  cursor: pointer;
-}
-button:disabled { opacity: 0.65; cursor: default; }
 .form-status { padding: var(--space-3); background: var(--paper); }
 @media (max-width: 650px) {
   .submit-intro, .scope-columns, .form-fields { grid-template-columns: minmax(0, 1fr); }

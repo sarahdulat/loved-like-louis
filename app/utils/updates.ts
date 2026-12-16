@@ -30,11 +30,9 @@ export async function queryListedUpdates() {
       .select('path', 'title', 'description', 'date', 'category', 'image', 'imageAlt', 'location', 'causeSlug').all(),
   ])
   const causeNames = new Map(causes.map(cause => [cause.path, cause.initiativeName || cause.title]))
-  const linkedUpdates = updates.flatMap(update => {
+  return updates.flatMap(update => {
     if (!update.causeSlug) return []
     const causeName = causeNames.get('/causes/' + update.causeSlug)
     return causeName ? [{ ...update, causeSlug: update.causeSlug, causeName }] : []
   })
-  const publishedUpdates = linkedUpdates.filter(update => update.causeSlug !== 'welcome')
-  return publishedUpdates.length ? publishedUpdates : linkedUpdates
 }

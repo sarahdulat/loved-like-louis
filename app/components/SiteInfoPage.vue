@@ -5,7 +5,7 @@
       <div class="info-intro editorial-band">
         <div class="site-width" :class="{ 'info-intro-split': $slots.illustration }">
           <div>
-            <p v-if="eyebrow" class="editorial-label sun-dot">{{ eyebrow }}</p>
+            <p v-if="eyebrow" class="editorial-label">{{ eyebrow }}</p>
             <h1>{{ title }}</h1>
             <p class="info-description">{{ description }}</p>
           </div>
@@ -44,17 +44,28 @@ export default defineComponent({
   display: flex;
   flex-direction: column;
 }
-.info-main:has(> .info-actions) > .info-intro { flex: 1; }
-.info-intro { background: var(--cream); }
+
+.info-main:has(> .info-actions)>.info-intro {
+  flex: 1;
+}
+
+.info-intro {
+  background: var(--cream);
+}
+
 .info-intro-split {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: center;
   gap: var(--space-6);
 }
+
 @media (max-width: 650px) {
-  .info-intro-split { grid-template-columns: minmax(0, 1fr); }
+  .info-intro-split {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
+
 .info-intro h1 {
   max-width: 22ch;
   margin: 0;
@@ -62,20 +73,36 @@ export default defineComponent({
   line-height: 1.13;
   text-wrap: balance;
 }
-.info-intro .editorial-label { margin-bottom: var(--space-3); }
+
+.info-intro .editorial-label {
+  margin-bottom: var(--space-3);
+}
+
 .info-description {
   max-width: 62ch;
   margin: var(--space-3) 0 0;
   font-size: var(--text-lead);
 }
-.info-copy { overflow-wrap: anywhere; }
-.info-copy :deep(h2) { margin: 0 0 var(--space-2); }
-.info-copy :deep(p) { max-width: 68ch; margin: 0; }
+
+.info-copy {
+  overflow-wrap: anywhere;
+}
+
+.info-copy :deep(h2) {
+  margin: 0 0 var(--space-2);
+}
+
+.info-copy :deep(p) {
+  max-width: 68ch;
+  margin: 0;
+}
+
 .info-copy :slotted(section + section) {
   margin-top: var(--space-5);
   padding-top: var(--space-5);
   border-top: 1px solid var(--line);
 }
+
 .info-actions {
   background: var(--blue-light);
 }
