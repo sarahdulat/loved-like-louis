@@ -15,15 +15,18 @@
           <div>
             <h2 id="cause-about-title" class="editorial-heading">About the cause</h2>
             <div class="cause-record">
-              <p>First published: {{ formatMonth(cause.date) }}<span v-if="cause.lastConfirmed"> · Last confirmed: {{ formatMonth(cause.lastConfirmed) }}</span></p>
-              <a v-if="cause.reportUrl" class="editorial-link" :href="cause.reportUrl" target="_blank" rel="noopener noreferrer">Report outdated information</a>
+              <p>First published: {{ formatMonth(cause.date) }}<span v-if="cause.lastConfirmed"> · Last confirmed: {{
+                formatMonth(cause.lastConfirmed) }}</span></p>
+              <a v-if="cause.reportUrl" class="editorial-link" :href="cause.reportUrl" target="_blank"
+                rel="noopener noreferrer">Report outdated information</a>
             </div>
             <ContentRenderer class="body" :value="cause" />
           </div>
           <aside v-if="hasContacts" class="contacts" aria-labelledby="contacts-title">
-            <h3 id="contacts-title">{{ cause.initiativeName ? 'Connect with ' + cause.initiativeName : 'Connect with the initiative' }}</h3>
-            <a v-for="link in socialLinks" :key="link.name" class="editorial-link" :href="link.url"
-              target="_blank" rel="noopener noreferrer">
+            <h3 id="contacts-title">{{ cause.initiativeName ? 'Connect with ' + cause.initiativeName : 'Connect with the
+              initiative' }}</h3>
+            <a v-for="link in socialLinks" :key="link.name" class="editorial-link" :href="link.url" target="_blank"
+              rel="noopener noreferrer">
               <img :src="baseURL + 'images/share/' + link.name.toLowerCase() + '.svg'" alt="" width="32" height="32">
               <span>{{ link.name }}&nbsp;<span aria-hidden="true">↗</span></span>
             </a>
@@ -43,7 +46,8 @@
         </div>
       </section>
 
-      <section v-if="updates.length" id="updates" class="editorial-band editorial-band--ink" aria-labelledby="cause-updates-heading">
+      <section v-if="updates.length" id="updates" class="editorial-band editorial-band--ink"
+        aria-labelledby="cause-updates-heading">
         <div class="site-width">
           <h2 id="cause-updates-heading" class="editorial-heading">What happened next?</h2>
           <UpdateList :updates="updates" embedded>
@@ -54,17 +58,28 @@
         </div>
       </section>
 
-      <section v-if="cause.volunteerDetails || cause.volunteerUrl" id="volunteer" class="volunteer-section editorial-band"
-        aria-labelledby="volunteer-heading">
+      <section v-if="cause.volunteerRoles?.length || cause.volunteerUrl" id="volunteer"
+        class="volunteer-section editorial-band" aria-labelledby="volunteer-heading">
         <div class="site-width volunteer-layout">
-          <h2 id="volunteer-heading" class="editorial-heading">Volunteer</h2>
           <div>
-            <p v-if="cause.volunteerCommitment" class="editorial-label">{{ cause.volunteerCommitment }}</p>
-            <h3 v-if="cause.volunteerTitle">{{ cause.volunteerTitle }}</h3>
-            <p v-if="cause.volunteerDetails">{{ cause.volunteerDetails }}</p>
-            <a v-if="cause.volunteerUrl" class="editorial-link" :href="cause.volunteerUrl" target="_blank" rel="noopener noreferrer">View the volunteer opportunity ↗</a>
+            <h2 id="volunteer-heading" class="editorial-heading">Volunteer</h2>
+            <p class="volunteer-note">Please contact the cause directly to agree on your role, time commitment and any
+              other
+              terms. Loved Like Louis shares these opportunities but doesn’t arrange placements or negotiate agreements.
+            </p>
+          </div>
+          <div>
+            <div v-for="role in cause.volunteerRoles" :key="role.title" class="volunteer-role">
+              <p v-if="cause.volunteerCommitment" class="editorial-label">{{ cause.volunteerCommitment }}</p>
+              <h3>{{ role.title }}</h3>
+              <p>{{ role.description }}</p>
+            </div>
+            <a v-if="cause.volunteerUrl" class="editorial-link" :href="cause.volunteerUrl" target="_blank"
+              rel="noopener noreferrer">View the volunteer opportunity ↗</a>
             <div v-else-if="cause.encodedContactEmail" class="email-control" @keydown.esc="clearContactStatus">
-              <button class="contact-copy editorial-link" type="button" @click="copyContactEmail('volunteer')">Copy email ⧉</button>
+              <button class="contact-copy editorial-link" type="button" @click="copyContactEmail('volunteer')">Copy
+                email
+                ⧉</button>
               <div class="email-status" role="status">
                 <template v-if="contactSource === 'volunteer'">
                   {{ contactMessage }}
@@ -208,27 +223,62 @@ export default defineNuxtComponent({
 <style scoped src="../../assets/css/article.css"></style>
 
 <style scoped>
-.cause-about { background: var(--cream); }
-.about-layout { border-top: 1px solid var(--ink); padding-block: var(--section-space); }
-.about-layout.with-contacts { display: grid; grid-template-columns: 1.45fr 1fr; gap: var(--space-6); }
-.about-layout .body { margin-top: var(--space-3); }
-.contacts { border-inline-start: 1px solid var(--ink); padding-inline-start: var(--space-5); }
-.contacts h3 { margin: 0 0 var(--space-2); font-size: var(--text-heading); }
+.cause-about {
+  background: var(--cream);
+}
+
+.about-layout {
+  border-top: 1px solid var(--ink);
+  padding-block: var(--section-space);
+}
+
+.about-layout.with-contacts {
+  display: grid;
+  grid-template-columns: 1.45fr 1fr;
+  gap: var(--space-6);
+}
+
+.about-layout .body {
+  margin-top: var(--space-3);
+}
+
+.contacts {
+  border-inline-start: 1px solid var(--ink);
+  padding-inline-start: var(--space-5);
+}
+
+.contacts h3 {
+  margin: 0 0 var(--space-2);
+  font-size: var(--text-heading);
+}
+
 .contacts .editorial-link {
   display: flex;
   gap: var(--space-3);
   font-size: var(--text-small);
 }
+
 .contacts img {
   padding: var(--space-2);
   border-radius: 50%;
   background: var(--blue-light);
 }
-.contacts .editorial-link:is(:hover, :focus-visible) img { background: var(--sun); }
-@media (prefers-reduced-motion: no-preference) {
-  .contacts img { transition: background-color 160ms ease-out; }
+
+.contacts .editorial-link:is(:hover, :focus-visible) img {
+  background: color-mix(in srgb, var(--blue-light) 65%, var(--paper));
 }
-.email-control { position: relative; width: fit-content; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .contacts img {
+    transition: background-color 160ms ease-out;
+  }
+}
+
+.email-control {
+  position: relative;
+  width: fit-content;
+}
+
 .email-status {
   position: absolute;
   inset-block-end: calc(100% + var(--space-1));
@@ -241,20 +291,91 @@ export default defineNuxtComponent({
   font-size: var(--text-small);
   overflow-wrap: anywhere;
 }
-.email-status:not(:empty) { padding: var(--space-2) var(--space-3); }
-.email-status a { display: block; }
-.contact-copy { padding: 0; border: 0; background: transparent; color: inherit; cursor: pointer; }
-#updates, .volunteer-section { scroll-margin-top: var(--space-4); }
-#updates h2 { margin-bottom: var(--space-3); }
-.update-body { margin-top: var(--space-2); }
-.volunteer-section { background: var(--blue-light); }
-.volunteer-layout { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: var(--space-4); }
-.volunteer-layout h3 { margin: var(--space-2) 0 0; font-size: var(--text-heading); }
-.volunteer-layout p:not(.editorial-label) { margin: var(--space-2) 0 0; }
-.cause-record { margin-top: var(--space-2); font-size: var(--text-small); color: var(--muted); }
-.cause-record p { margin: 0; }
+
+.email-status:not(:empty) {
+  padding: var(--space-2) var(--space-3);
+}
+
+.email-status a {
+  display: block;
+}
+
+.contact-copy {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+#updates,
+.volunteer-section {
+  scroll-margin-top: var(--space-4);
+}
+
+#updates h2 {
+  margin-bottom: var(--space-3);
+}
+
+.update-body {
+  margin-top: var(--space-2);
+}
+
+.volunteer-section {
+  background: var(--blue-light);
+}
+
+.volunteer-layout {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: var(--space-4);
+}
+
+.volunteer-role+.volunteer-role {
+  margin-top: var(--space-4);
+  border-top: 1px solid var(--blue-border);
+  padding-top: var(--space-3);
+}
+
+.volunteer-layout .email-control {
+  margin-top: var(--space-3);
+}
+
+.volunteer-layout h3 {
+  margin: var(--space-2) 0 0;
+  font-size: var(--text-heading);
+}
+
+.volunteer-layout p:not(.editorial-label) {
+  margin: var(--space-2) 0 0;
+}
+
+.volunteer-layout .volunteer-note {
+  max-width: 42ch;
+  font-size: var(--text-small);
+}
+
+.cause-record {
+  margin-top: var(--space-2);
+  font-size: var(--text-small);
+  color: var(--muted);
+}
+
+.cause-record p {
+  margin: 0;
+}
+
 @media (max-width: 650px) {
-  .about-layout.with-contacts, .volunteer-layout { grid-template-columns: minmax(0, 1fr); }
-  .contacts { border-inline-start: 0; border-top: 1px solid var(--ink); padding: var(--space-4) 0 0; }
+
+  .about-layout.with-contacts,
+  .volunteer-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .contacts {
+    border-inline-start: 0;
+    border-top: 1px solid var(--ink);
+    padding: var(--space-4) 0 0;
+  }
 }
 </style>

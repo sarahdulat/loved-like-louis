@@ -7,10 +7,10 @@
       </div>
       <div class="site-width cause-hero-copy">
         <p class="editorial-label sun-dot">
-          {{ detail && cause.initiativeName ? cause.initiativeName : 'Cause in focus' }}
+          {{ detail ? (cause.headline ? cause.title : cause.initiativeName || cause.title) : 'Cause in focus' }}
           <template v-if="cause.location"> <span class="location">/</span> {{ cause.location }}</template>
         </p>
-        <component :is="detail ? 'h1' : 'h2'" :id="headingId" class="cause-title">{{ cause.title }}</component>
+        <component :is="detail ? 'h1' : 'h2'" :id="headingId" class="cause-title" :class="{ 'has-headline': cause.headline }">{{ cause.headline || cause.title }}</component>
         <NuxtLink v-if="!detail && cause.path" class="editorial-link" :to="cause.path">View cause →</NuxtLink>
       </div>
     </div>
@@ -30,7 +30,7 @@
               <img class="external-icon" :src="iconBase + 'external.svg'" alt="">
             </a>
             <ShareLinks v-if="cause.path" :path="cause.path" :title="cause.title" show-icon />
-            <NuxtLink v-if="cause.path && (cause.volunteerDetails || cause.volunteerUrl)" class="action editorial-link"
+            <NuxtLink v-if="cause.path && (cause.volunteerRoles?.length || cause.volunteerUrl)" class="action editorial-link"
               :to="{ path: cause.path, hash: '#volunteer' }">
               <span>Volunteer&nbsp;<span aria-hidden="true">{{ detail ? '↓' : '→' }}</span></span>
             </NuxtLink>
@@ -48,7 +48,7 @@ import type { Collections } from '@nuxt/content'
 import type { PropType } from 'vue'
 
 export type FeaturedCauseData = Pick<Collections['causes'],
-  'title' | 'initiativeName' | 'description' | 'image' | 'imageAlt' | 'risingSun' | 'location' | 'fundraisingFocus' | 'donationUrl' | 'volunteerUrl' | 'volunteerDetails'>
+  'title' | 'headline' | 'initiativeName' | 'description' | 'image' | 'imageAlt' | 'risingSun' | 'location' | 'fundraisingFocus' | 'donationUrl' | 'volunteerUrl' | 'volunteerRoles'>
   & Partial<Pick<Collections['causes'], 'path'>>
 
 export default defineComponent({
@@ -124,6 +124,11 @@ export default defineComponent({
   line-height: 1.06;
   overflow-wrap: anywhere;
 }
+.cause-title.has-headline {
+  max-width: min(55vw, 22ch);
+  font-size: clamp(2.25rem, 5vw, 4.25rem);
+  text-wrap: balance;
+}
 .cause-hero-copy .editorial-link { margin-top: var(--space-2); }
 .cause-overview {
   padding-block: var(--cause-overview-padding, var(--section-space));
@@ -151,6 +156,7 @@ export default defineComponent({
 .action { background: transparent; }
 .donate img { width: 1.125rem; height: auto; }
 @media (max-width: 650px) {
+  .cause-title.has-headline { max-width: 22ch; }
   .overview-layout { grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
   .cause-hero.has-image::after { background: rgb(0 18 24 / 68%); }
   .cause-hero-copy .editorial-label { max-width: none; }

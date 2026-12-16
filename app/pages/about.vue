@@ -11,8 +11,8 @@
             I couldn’t reach every child myself, but I could help more people find those who are already showing up for
             children in their communities.</p>
 
-          <p>Many of these efforts are small, personal, and deeply rooted in place. They may not have a polished website
-            or a large communications team, but their work deserves to be understood and supported.</p>
+          <p>Many of these efforts are small, personal, and local. They may not have a polished website
+            or a large communications team, but their work deserves to be seen and supported.</p>
 
           <p>Loved Like Louis was created to give that work room to be seen. We spotlight one cause at a time and
             connect visitors to direct ways to learn more, give, share or contribute their time.</p>

@@ -61,7 +61,7 @@ export default defineNuxtComponent({
     const [causes, updates] = await Promise.all([
       queryCollection('causes')
         .order('featured', 'DESC').order('date', 'DESC')
-        .select('path', 'title', 'description', 'image', 'imageAlt', 'risingSun', 'location', 'fundraisingFocus', 'donationUrl', 'volunteerUrl', 'volunteerDetails', 'initiativeName').all(),
+        .select('path', 'title', 'headline', 'description', 'image', 'imageAlt', 'risingSun', 'location', 'fundraisingFocus', 'donationUrl', 'volunteerUrl', 'volunteerRoles', 'initiativeName').all(),
       queryListedUpdates().then(items => items.slice(0, 2)),
     ])
     return {

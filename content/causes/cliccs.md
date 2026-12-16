@@ -1,5 +1,6 @@
 ---
 title: Curtin Child Learning Centre
+headline: School meals and fees for children in rural Uganda
 initiativeName: CLICCS
 description: School meals are Curtin’s most urgent need. To mark its tenth anniversary in January 2027, the school also hopes to cover fees for 100 girls.
 date: 2026-12-16
@@ -10,9 +11,12 @@ imageAlt: Illustrative photo of a red dirt road leading towards hillside homes b
 location: Sembabule, Uganda
 fundraisingFocus: Staple foods for daily school meals and school fees.
 donationUrl: https://www.globalgiving.org/projects/give-a-meal-to-a-curtin-child/
-volunteerTitle: Social media and fundraising
 volunteerCommitment: Remote
-volunteerDetails: The school would love help planning what to post on Threads and Instagram, managing the accounts and raising funds. If you have experience with social media strategy or the basics of fundraising, get in touch with the team.
+volunteerRoles:
+  - title: Social media
+    description: Help Curtin manage its Instagram and Threads accounts. Work with the school to create templates, plan what to post and how often to share news from the classroom.
+  - title: Fundraising
+    description: Help the team raise money for it's various initiatives like funding school meals and fees for 100 girls. If you know the basics of fundraising, you can help plan appeals and reach new supporters.
 encodedContactEmail: Y3VydGluY2hpbGRAZ21haWwuY29t
 facebookUrl: https://www.facebook.com/curtinchildlearningcentre/
 instagramUrl: https://www.instagram.com/curtinchildlearningcenter/
