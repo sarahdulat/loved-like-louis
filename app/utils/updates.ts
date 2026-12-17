@@ -2,11 +2,11 @@ import type { Collections } from '@nuxt/content'
 
 export type UpdateSummary = Pick<Collections['updates'],
   'path' | 'title' | 'description' | 'date' | 'category' | 'image' | 'imageAlt' | 'location'>
-  & { causeSlug: string }
+  & { causeSlug: string; causeName?: string }
 
-const updateDateFormat = new Intl.DateTimeFormat('en', {
-  month: 'long',
-  day: 'numeric',
+const updateDateFormat = new Intl.DateTimeFormat('en-GB', {
+  month: 'short',
+  day: '2-digit',
   year: 'numeric',
   timeZone: 'UTC',
 })
@@ -25,13 +25,14 @@ export function updateDestination(update: UpdateSummary) {
 
 export async function queryListedUpdates() {
   const [causes, updates] = await Promise.all([
-    queryCollection('causes').select('path').all(),
+    queryCollection('causes').select('path', 'title', 'initiativeName').all(),
     queryCollection('updates').order('date', 'DESC').order('path', 'ASC')
       .select('path', 'title', 'description', 'date', 'category', 'image', 'imageAlt', 'location', 'causeSlug').all(),
   ])
-  const causePaths = new Set(causes.map(cause => cause.path))
-  const linkedUpdates = updates.filter((update): update is UpdateSummary =>
-    !!update.causeSlug && causePaths.has('/causes/' + update.causeSlug))
-  const publishedUpdates = linkedUpdates.filter(update => update.causeSlug !== 'welcome')
-  return publishedUpdates.length ? publishedUpdates : linkedUpdates
+  const causeNames = new Map(causes.map(cause => [cause.path, cause.initiativeName || cause.title]))
+  return updates.flatMap(update => {
+    if (!update.causeSlug) return []
+    const causeName = causeNames.get('/causes/' + update.causeSlug)
+    return causeName ? [{ ...update, causeSlug: update.causeSlug, causeName }] : []
+  })
 }

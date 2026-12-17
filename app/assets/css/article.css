@@ -8,7 +8,7 @@
 .back {
   color: var(--blue-darker);
   font-size: var(--text-small);
-  font-weight: 700;
+  font-weight: var(--weight-action);
 }
 
 article { margin-top: var(--space-5); }
@@ -16,7 +16,7 @@ article { margin-top: var(--space-5); }
   margin: 0 0 var(--space-2);
   color: var(--blue-darker);
   font-size: var(--text-small);
-  font-weight: 700;
+  font-weight: var(--weight-label);
   letter-spacing: 0.045em;
   text-transform: uppercase;
 }
@@ -27,12 +27,12 @@ h1 { margin: 0; }
 .body { margin-top: var(--space-5); }
 .body :deep(h2), .body :deep(h3) { margin: var(--space-5) 0 var(--space-2); }
 .body :deep(p) { margin-block: 0 var(--space-4); }
-.body :deep(a) { color: var(--blue-darker); }
+.body :deep(a) { color: var(--article-accent, var(--blue-darker)); }
 .body :deep(img) { max-width: 100%; height: auto; }
 .body :deep(blockquote) {
   margin: var(--space-5) 0;
   padding-left: var(--space-4);
-  border-left: 3px solid var(--blue-darker);
+  border-left: 3px solid var(--article-accent, var(--blue-darker));
   color: var(--muted);
   font-style: italic;
 }

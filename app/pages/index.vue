@@ -1,16 +1,16 @@
 <template>
   <div>
     <SiteHeader overlap-hero />
-    <main id="main-content">
-      <section class="hero">
+    <main id="main-content" tabindex="-1">
+      <section class="mission editorial-band">
         <div class="site-width">
-          <h1>Every child deserves to be loved like Louis.</h1>
-          <p>We share the work of people caring for children and families in their communities and make it easier to
-            support them directly.</p>
+          <h1 class="editorial-heading">Every child deserves to be loved like Louis.</h1>
+          <p>We spotlight one grassroots cause at a time, connecting you directly with people caring for children and
+            families.</p>
         </div>
       </section>
 
-      <FeaturedCause v-if="spotlightCause" :cause="spotlightCause" :example="!featured" heading-id="cause-heading">
+      <FeaturedCause v-if="featured" class="home-spotlight" :cause="featured" heading-id="cause-heading">
         <ul v-if="moreCauses.length" class="more-causes">
           <li v-for="item in moreCauses" :key="item.path">
             <NuxtLink :to="item.path">{{ item.title }}</NuxtLink>
@@ -18,54 +18,27 @@
         </ul>
       </FeaturedCause>
 
-      <!-- <section id="how-it-works" class="outreach" aria-labelledby="outreach-heading">
+      <section v-if="updates.length" class="editorial-band editorial-band--ink" aria-labelledby="updates-heading">
         <div class="site-width">
-          <h2 id="outreach-heading" class="section-label">Could your cause be next?</h2>
-          <div class="cards">
-            <OutreachCard v-for="card in cards" :key="card.title" v-bind="card" />
-          </div>
-          <div id="submit-a-cause" class="outreach-action">
-            <NuxtLink class="text-link" to="/submit-a-cause">
-              <span>Submit a cause</span><img :src="baseURL + 'images/arrow.svg'" alt="">
-            </NuxtLink>
-          </div>
-        </div>
-      </section> -->
-
-      <section v-if="updates.length" class="updates-section" aria-labelledby="updates-heading">
-        <div class="site-width">
-          <div class="updates-header">
-            <div>
-              <p class="section-label">What happened next?</p>
-              <h2 id="updates-heading">Updates</h2>
-            </div>
-            <NuxtLink class="text-link" to="/updates">
-              <span>View all updates</span><img :src="baseURL + 'images/arrow.svg'" alt="">
-            </NuxtLink>
+          <div class="updates-heading">
+            <h2 id="updates-heading" class="editorial-heading">What happened next?</h2>
+            <NuxtLink class="editorial-link" to="/updates">View all updates →</NuxtLink>
           </div>
           <UpdateList :updates="updates" />
         </div>
       </section>
 
-      <section id="about" class="site-width about">
-        <div class="about-panel">
-          <div class="portrait">
-            <img :src="baseURL + 'images/louis-original.jpg'" alt="A woman holding a child by the sea" loading="lazy">
-          </div>
+      <section id="about" class="origin editorial-band" aria-labelledby="origin-title">
+        <div class="site-width origin-layout">
+          <OriginPhoto class="origin-thumbnail" />
           <div>
-            <p class="about-label">Why Loved Like Louis exists</p>
-            <h2>A mother’s wish for every child</h2>
-            <p class="about-copy">When I held my newborn son Louis, I wished every child could feel as loved and cared
-              for as
-              he did. I couldn’t reach every child myself, but I could help more people find those who are already
-              caring for
-              children in their communities. Loved Like Louis highlights their causes and makes it easier to support
-              their
-              work
-              directly.</p>
-            <NuxtLink class="text-link about-link" to="/about">
-              <span>How we began</span><img :src="baseURL + 'images/arrow.svg'" alt="">
-            </NuxtLink>
+            <p class="editorial-label">Why Loved Like Louis exists</p>
+            <h2 id="origin-title">A mother’s wish for every child</h2>
+            <p>When I held my newborn son Louis, I wished every child could feel as loved and cared for as he did. I
+              couldn’t reach every child myself, but I could help more people find those who are already caring for
+              children in their communities. Loved Like Louis shares their causes and makes it easier to support their
+              work directly.</p>
+            <NuxtLink class="editorial-link" to="/about">Read our story →</NuxtLink>
           </div>
         </div>
       </section>
@@ -76,213 +49,159 @@
 
 <script lang="ts">
 import type { FeaturedCauseData } from '~/components/FeaturedCause.vue'
-import { spotlightCriteria } from '~/utils/spotlight-criteria'
-
 import { queryListedUpdates } from '~/utils/updates'
 import type { UpdateSummary } from '~/utils/updates'
 
 export default defineNuxtComponent({
   name: 'HomePage',
+  setup() {
+    const config = useRuntimeConfig()
+    const home = new URL(config.app.baseURL, config.public.siteOrigin)
+    const image = new URL('images/share/homepage.png', home).href
+    const imageAlt = 'A woman holds a child by the sea. Every child deserves to be loved like Louis. We spotlight grassroots causes helping children and families. lovedlikelouis.org'
+    const title = 'Loved Like Louis | Grassroots Causes for Children and Families'
+    const description = 'Discover grassroots causes helping children and families around the world. Donate directly, volunteer your skills or share their work.'
+    useSeoMeta({
+      title,
+      description,
+      ogType: 'website',
+      ogSiteName: 'Loved Like Louis',
+      ogUrl: home.href,
+      ogTitle: title,
+      ogDescription: description,
+      ogImage: image,
+      ogImageType: 'image/png',
+      ogImageWidth: 1200,
+      ogImageHeight: 630,
+      ogImageAlt: imageAlt,
+      twitterCard: 'summary_large_image',
+      twitterTitle: title,
+      twitterDescription: description,
+      twitterImage: image,
+      twitterImageAlt: imageAlt,
+    })
+  },
   async asyncData() {
     const [causes, updates] = await Promise.all([
       queryCollection('causes')
         .order('featured', 'DESC').order('date', 'DESC')
-        .select('path', 'title', 'description', 'image', 'imageAlt', 'location', 'fundraisingFocus', 'donationUrl', 'volunteerUrl', 'volunteerDetails').all(),
+        .select('path', 'title', 'headline', 'description', 'image', 'imageAlt', 'risingSun', 'location', 'fundraisingFocus', 'donationUrl', 'volunteerUrl', 'volunteerRoles', 'initiativeName').all(),
       queryListedUpdates().then(items => items.slice(0, 2)),
     ])
     return {
-      causes: causes.filter(cause => cause.path !== '/causes/welcome'),
-      sampleCause: causes.find(cause => cause.path === '/causes/welcome') ?? null,
+      causes,
       updates,
     }
   },
   data() {
     return {
-      baseURL: useRuntimeConfig().app.baseURL,
       causes: [] as FeaturedCauseData[],
-      sampleCause: null as FeaturedCauseData | null,
       updates: [] as UpdateSummary[],
-      cards: [
-        spotlightCriteria,
-        {
-          title: 'How we can help',
-          icon: 'help.svg',
-          items: [
-            'Give your cause its own page and our full attention, one cause at a time',
-            'Link visitors directly to your donation page—with no fees or percentage taken by Loved Like Louis',
-            'Make it easy to learn more, share your cause, and respond to current remote volunteer opportunities',
-          ],
-        },
-      ],
     }
   },
   computed: {
     featured(): FeaturedCauseData | undefined { return this.causes[0] },
-    spotlightCause(): FeaturedCauseData | null { return this.featured ?? this.sampleCause },
     moreCauses(): FeaturedCauseData[] { return this.causes.slice(1) },
   },
 })
 </script>
 
 <style scoped>
-.hero {
+.mission {
   background: var(--cream);
-  padding-block: clamp(1.5rem, 3vw, 2rem);
 }
 
-h1 {
-  margin: 0;
-  font-size: var(--text-mission);
-  line-height: 1.04;
+.mission p {
+  margin: var(--space-3) 0 0;
   text-wrap: balance;
-}
-
-.hero p {
-  max-width: 60ch;
-  margin: var(--space-4) 0 0;
   font-size: var(--text-lead);
 }
 
-.text-link {
-  min-height: 2.75rem;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-size: var(--text-action);
-  font-weight: 750;
-  text-transform: uppercase;
+.home-spotlight :deep(.cause-overview) {
+  background: var(--ink);
+  color: var(--cream);
+  --link-underline: #ffb3a5;
+  --link-underline-hover: #ffd1c8;
 }
 
-.text-link {
-  gap: var(--space-2);
-  text-decoration: none;
+.home-spotlight :deep(.cause-overview .editorial-label) {
+  color: var(--blue-light);
 }
 
-.text-link span {
-  text-decoration: underline;
-  text-decoration-color: var(--coral);
-  text-underline-offset: 0.24em;
-  text-decoration-thickness: 0.15em;
+.home-spotlight :deep(.share-trigger),
+.home-spotlight :deep(.share-menu) {
+  color: var(--ink);
 }
 
-.text-link:hover span {
-  text-decoration-color: var(--coral-light);
+.home-spotlight :deep(.cause-overview :focus-visible) {
+  outline-color: var(--cream);
 }
 
-.text-link img {
-  display: block;
-  width: 1.15em;
-  height: auto;
-}
-
-.section-label {
-  margin: 0 0 var(--space-3);
-  font: 750 var(--text-label)/1.25 var(--sans);
-  letter-spacing: 0.045em;
-  text-transform: uppercase;
-}
-
-.outreach {
-  background: var(--cream);
-  padding-block: var(--section-space);
-}
-
-.cards {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-5);
-}
-
-.outreach-action {
-  text-align: right;
-  margin-top: var(--space-3);
-}
-
-.about {
-  padding-block: var(--section-space);
-}
-
-.about-panel {
-  display: grid;
-  grid-template-columns: minmax(0, 561fr) minmax(0, 883fr);
-  align-items: center;
-  gap: var(--space-5);
-  padding: var(--space-5);
-  background: var(--coral-light);
-  border-radius: var(--radius);
-}
-
-.portrait {
-  position: relative;
-  aspect-ratio: 561 / 374;
-  overflow: hidden;
-  border-radius: var(--radius);
-}
-
-.portrait img {
-  position: absolute;
-  width: 157.73%;
-  height: 372.76%;
-  left: -31.17%;
-  top: -176.17%;
-}
-
-.about-label {
-  margin: 0 0 var(--space-2);
-  font: 750 var(--text-label)/1.25 var(--sans);
-  letter-spacing: 0.045em;
-  text-transform: uppercase;
-}
-
-.about h2 {
-  margin: 0;
-}
-
-.about-copy {
-  margin: var(--space-3) 0 0;
-  max-width: 60ch;
-}
-
-.about-link {
-  margin-top: var(--space-2);
+.home-spotlight :deep(.share-menu :focus-visible) {
+  outline-color: var(--ink);
+  outline-offset: -3px;
 }
 
 .more-causes {
-  padding-left: 1.25em;
+  margin-bottom: 0;
 }
 
-.updates-section {
-  background: var(--cream);
-  padding-block: var(--section-space);
-}
-
-.updates-header {
+.updates-heading {
   display: flex;
-  align-items: flex-end;
+  align-items: baseline;
   justify-content: space-between;
   flex-wrap: wrap;
   gap: var(--space-2) var(--space-5);
-  margin-bottom: var(--space-5);
+  margin-bottom: var(--space-4);
 }
 
-.updates-header h2 {
-  margin: 0;
+.origin {
+  background: var(--blue-light);
+}
+
+.origin-layout {
+  display: grid;
+  align-items: start;
+  gap: var(--space-6);
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.4fr);
+}
+
+.origin-thumbnail {
+  width: 100%;
+  aspect-ratio: 1 / 1.06;
+}
+
+.origin h2 {
+  margin: var(--space-3) 0 0;
   font-size: var(--text-title);
 }
 
-@media (max-width: 760px) {
-
-  .cards,
-  .about-panel {
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--space-4);
-  }
-
+.origin p:not(.editorial-label) {
+  margin: var(--space-3) 0;
 }
 
-@media (max-width: 450px) {
-  .outreach-action {
-    text-align: left;
+@media (min-width: 651px) {
+  .mission {
+    padding-block: var(--space-5);
+  }
+
+  .mission p {
+    line-height: 1.45;
+  }
+
+  .home-spotlight {
+    --cause-hero-height: clamp(18rem, 43svh, 28rem);
+    --cause-hero-padding: var(--space-5);
+    --cause-title-width: 14ch;
+    --cause-overview-padding: var(--space-5);
+  }
+}
+
+@media (max-width: 650px) {
+
+  .origin-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
   }
 }
 </style>

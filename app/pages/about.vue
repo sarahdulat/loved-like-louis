@@ -1,51 +1,43 @@
 <template>
   <div>
     <SiteHeader overlap-hero />
-    <main>
-      <section class="our-origin" aria-labelledby="our-origin-title">
-        <div class="site-width origin-layout">
-          <div class="portrait">
-            <img :src="baseURL + 'images/louis-original.jpg'" alt="A woman holding a child by the sea"
-              fetchpriority="high">
-          </div>
-          <div class="copy">
-            <p class="section-label">How we began</p>
-            <h1 id="our-origin-title">A mother’s wish for every child</h1>
-            <p>When I held my newborn son Louis, I wished every child could feel as loved and cared for as he did. I
-              knew I couldn’t reach every child myself, but I could help more people find those who are already showing
-              up for children in their communities.</p>
-            <p>Many of these efforts are small, personal, and deeply rooted in place. They may not have a polished
-              website or a large communications team, but their work deserves to be understood and supported.</p>
-            <p>Loved Like Louis was created to give that work room to be seen. We spotlight one cause at a time and connect
-              visitors to direct ways to learn more, give, share or contribute their time.</p>
-          </div>
+    <main id="main-content" tabindex="-1">
+      <section class="origin" aria-labelledby="origin-title">
+        <OriginPhoto animated />
+        <div class="origin-copy">
+          <p class="editorial-label">How we began</p>
+          <h1 id="origin-title">A mother’s wish for every child</h1>
+          <p>When I held my newborn son Louis, I wished every child could feel as loved and cared for as he did. I knew
+            I couldn’t reach every child myself, but I could help more people find those who are already showing up for
+            children in their communities.</p>
+
+          <p>Many of these efforts are small, personal, and local. They may not have a polished website
+            or a large communications team, but their work deserves to be seen and supported.</p>
+
+          <p>Loved Like Louis was created to give that work room to be seen. We spotlight one cause at a time and
+            connect visitors to direct ways to learn more, give, share or contribute their time.</p>
+          <p><strong>Sarah, founder</strong></p>
         </div>
       </section>
 
-      <section class="site-width process" aria-labelledby="process-title">
-        <div class="section-intro">
-          <p class="section-label">What we do</p>
-          <h2 id="process-title">Share meaningful work. Make it easier to help.</h2>
-          <p class="lead">Loved Like Louis finds people caring for children and families, shares their causes with care,
-            and connects visitors to direct ways of supporting them.</p>
-        </div>
-        <SpotlightSteps :steps="steps" />
-      </section>
-
-      <section class="attention" aria-labelledby="attention-title">
-        <div class="site-width attention-layout">
-          <div class="copy">
-            <p class="section-label">Why one cause at a time?</p>
-            <h2 id="attention-title">Attention can be a form of support.</h2>
-            <p>An endless list of causes can make it difficult to know where to begin. Loved Like Louis slows the
-              experience down and gives one cause room to be understood.</p>
-            <p>Each spotlight offers a focused introduction and clear ways to help. When the next cause takes its place,
-              the earlier cause remains available for anyone who wants to return to it.</p>
-          </div>
-          <img class="sun" :src="baseURL + 'images/about-sun.svg'" alt="" loading="lazy">
+      <section class="editorial-band editorial-band--ink" aria-labelledby="process-title">
+        <div class="site-width">
+          <header class="process-intro">
+            <p class="editorial-label">What we do</p>
+            <h2 id="process-title" class="editorial-heading">Share meaningful work. Make it easier to help.</h2>
+            <p class="process-lead">Loved Like Louis finds people caring for children and families, shares their causes with care,
+              and connects visitors to direct ways of supporting them.</p>
+          </header>
+          <SpotlightSteps :steps="steps" />
         </div>
       </section>
 
+      <section v-if="spotlight" class="meet editorial-band" aria-labelledby="meet-title">
+        <div class="site-width meet-layout">
+          <h2 id="meet-title" class="editorial-heading">Meet the cause in focus</h2>
+          <NuxtLink class="editorial-link" :to="spotlight.path">{{ spotlight.title }} →</NuxtLink>
+        </div>
+      </section>
     </main>
     <SiteFooter />
   </div>
@@ -54,136 +46,116 @@
 <script lang="ts">
 export default defineNuxtComponent({
   name: 'AboutPage',
+  setup() {
+    return { hasPublishedUpdates: useHasPublishedUpdates() }
+  },
+  async asyncData() {
+    const causes = await queryCollection('causes').order('featured', 'DESC').order('date', 'DESC').select('path', 'title').all()
+    return { spotlight: causes[0] ?? null }
+  },
+  computed: {
+    steps() {
+      const steps = [
+        {
+          title: 'One cause at a time',
+          description: 'We introduce you to the people behind each cause, the families they support and what they need most right now.',
+        },
+        {
+          title: 'A page of their own',
+          description: 'Each cause gets a free page with its story, links and contact details. Teams without a website can use it as one.',
+        },
+        {
+          title: 'Direct support',
+          description: 'You can donate directly to the cause, volunteer your skills or share the page with someone who might like to help.',
+        },
+      ]
+      if (this.hasPublishedUpdates) {
+        steps.push({
+          title: 'Updates',
+          description: 'When a team sends news, we add it to their page so you can follow along.',
+        })
+      }
+      return steps
+    },
+  },
   head() {
-    return { title: 'About | Loved Like Louis' }
+    return {
+      title: 'About | Loved Like Louis',
+      meta: [{ name: 'description', content: 'Read how a mother’s wish for every child to feel as loved as her son Louis inspired her to share the work of people caring for children and families.' }],
+    }
   },
   data() {
     return {
-      baseURL: useRuntimeConfig().app.baseURL,
-      steps: [
-        {
-          title: 'Find meaningful work',
-          description: 'We seek out people and grassroots initiatives already caring for children and families in their communities.',
-        },
-        {
-          title: 'Share causes with care',
-          description: 'We create a dedicated page for each cause so visitors can understand the people, the work, and the current need.',
-        },
-        {
-          title: 'Make support direct',
-          description: 'Visitors can learn more, donate through the initiative’s own link, share the cause, or respond to a current need.',
-        },
-      ],
+      spotlight: null as { path: string; title: string } | null,
     }
   },
 })
 </script>
 
 <style scoped>
-.our-origin {
+.origin {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   background: var(--cream);
 }
 
-.our-origin,
-.process,
-.attention {
-  padding-block: var(--section-space);
+.origin-media {
+  min-height: 24rem;
 }
 
-.origin-layout,
-.attention-layout {
-  display: grid;
-  align-items: center;
-  gap: var(--space-6);
+.origin-copy {
+  align-self: center;
+  padding: var(--section-space) clamp(1.25rem, 4.5vw, 4rem);
+  max-width: 38rem;
 }
 
-.origin-layout {
-  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-  align-items: start;
+.origin h1 {
+  margin: var(--space-4) 0;
+  font-size: var(--text-page-title);
+  line-height: 1.13;
 }
 
-.portrait {
-  position: relative;
-  align-self: stretch;
-  overflow: hidden;
-  border-radius: var(--radius);
-}
-
-.portrait img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 50% 63%;
-  transform: scale(2.65);
-  transform-origin: 50% 63%;
-}
-
-.section-label {
-  margin: 0 0 var(--space-2);
-  font-size: var(--text-small);
-  font-weight: 700;
-  letter-spacing: 0.045em;
-  text-transform: uppercase;
-}
-
-h1,
-h2,
-h3 {
-  margin: 0;
-}
-
-.copy>p:not(.section-label) {
-  margin: var(--space-3) 0 0;
-}
-
-.section-intro {
-  text-align: center;
-}
-
-.lead {
-  margin: var(--space-3) auto 0;
-  max-width: 60ch;
+.origin p:not(.editorial-label) {
+  margin: var(--space-4) 0 0;
   font-size: var(--text-lead);
 }
 
-.attention {
+.process-intro {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-3);
+  text-align: center;
+  margin-bottom: var(--space-6);
+}
+
+.process-lead {
+  max-width: 62ch;
+  margin: 0;
+  font-size: var(--text-lead);
+  text-wrap: balance;
+}
+
+.meet {
   background: var(--blue-light);
-  margin-block-end: clamp(var(--space-5), 5vw, var(--space-7));
 }
 
-.attention-layout {
-  grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr);
+.meet-layout {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-5);
 }
 
-.sun {
-  display: block;
-  max-width: min(100%, 15rem);
-  height: auto;
-  justify-self: center;
-}
+@media (max-width: 650px) {
 
-@media (max-width: 760px) {
-
-  .origin-layout,
-  .attention-layout {
+  .origin {
     grid-template-columns: minmax(0, 1fr);
-    gap: var(--space-4);
   }
 
-  .origin-layout .copy {
-    grid-row: 1;
-  }
-
-  .portrait {
-    width: min(100%, 17rem);
-    aspect-ratio: 630 / 888;
-    justify-self: center;
-  }
-
-  .sun {
-    max-width: min(100%, 8rem);
+  .origin-media {
+    min-height: 0;
+    height: min(100vw, 27rem);
   }
 }
 </style>

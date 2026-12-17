@@ -47,6 +47,7 @@ export default defineComponent({
 }
 .steps li { padding-inline: var(--space-2); }
 .step-number {
+  color: var(--ink);
   position: relative;
   display: grid;
   place-items: center;
@@ -61,10 +62,8 @@ export default defineComponent({
 .steps p { margin: var(--space-2) 0 0; }
 
 @media (max-width: 760px) {
-  .steps { grid-template-columns: minmax(0, 1fr); gap: var(--space-4); text-align: left; }
+  .steps { grid-template-columns: minmax(0, 1fr); gap: var(--space-5); }
   .steps::before { display: none; }
-  .steps li { display: grid; grid-template-columns: var(--space-6) minmax(0, 1fr); column-gap: var(--space-3); align-items: center; padding: 0; }
-  .step-number { margin: 0; }
-  .steps p { grid-column: 2; margin-top: var(--space-1); }
+  .steps li { max-width: 42ch; justify-self: center; }
 }
 </style>

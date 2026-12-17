@@ -1,45 +1,39 @@
 <template>
   <article class="card">
-    <div v-if="cause.image" class="image-wrap">
-      <img :src="cause.image" :alt="cause.imageAlt || ''" loading="lazy">
-    </div>
-    <div class="content">
-      <p class="eyebrow">{{ formattedDate }}</p>
-      <h3>{{ cause.title }}</h3>
-      <p>{{ cause.description }}</p>
-      <NuxtLink :to="cause.path">Read the cause <span aria-hidden="true">→</span></NuxtLink>
+    <CausePhoto v-if="imageURL" class="card-photo" :src="imageURL" :alt="cause.imageAlt || ''" :sun="cause.risingSun" lazy />
+    <div class="card-copy">
+      <p v-if="cause.headline || cause.location" class="editorial-label" :class="{ 'sun-dot': cause.headline }">
+        <template v-if="cause.headline">{{ cause.title }}</template>
+        <template v-if="cause.headline && cause.location"> / </template>
+        {{ cause.location }}
+      </p>
+      <h2 :class="{ 'sun-dot': !cause.headline }">{{ cause.headline || cause.title }}</h2>
+      <p v-if="cause.description" class="summary">{{ cause.description }}</p>
+      <NuxtLink class="editorial-link" :to="cause.path" :aria-label="'Read about the cause: ' + cause.title">
+        <span>View cause&nbsp;<span aria-hidden="true">→</span></span>
+      </NuxtLink>
     </div>
   </article>
 </template>
 
 <script lang="ts">
+import type { Collections } from '@nuxt/content'
 import type { PropType } from 'vue'
 
-export interface CauseSummary {
-  path: string
-  title: string
-  description?: string
-  date?: string
-  image?: string
-  imageAlt?: string
-}
+export type CauseSummary = Pick<Collections['causes'], 'path' | 'title' | 'headline' | 'description' | 'image' | 'imageAlt' | 'risingSun' | 'location'>
 
 export default defineComponent({
   name: 'CauseCard',
   props: {
-    cause: {
-      type: Object as PropType<CauseSummary>,
-      required: true,
-    },
+    cause: { type: Object as PropType<CauseSummary>, required: true },
+  },
+  data() {
+    return { baseURL: useRuntimeConfig().app.baseURL }
   },
   computed: {
-    formattedDate(): string {
-      if (!this.cause.date) return 'Cause'
-      return new Intl.DateTimeFormat('en', {
-        month: 'long',
-        day: 'numeric',
-        year: 'numeric',
-      }).format(new Date(this.cause.date))
+    imageURL() {
+      const image = this.cause.image
+      return image?.startsWith('/') && !image.startsWith('//') ? this.baseURL + image.slice(1) : image
     },
   },
 })
@@ -47,57 +41,26 @@ export default defineComponent({
 
 <style scoped>
 .card {
-  overflow: hidden;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: var(--paper);
-  box-shadow: 0 16px 48px rgb(36 51 44 / 7%);
-}
-
-.image-wrap {
-  aspect-ratio: 4 / 3;
-  overflow: hidden;
-  background: var(--blue-light);
-}
-
-img {
-  width: 100%;
+  display: flex;
+  flex-direction: column;
   height: 100%;
-  object-fit: cover;
-  transition: transform 250ms ease;
+  background: var(--paper);
 }
 
-.card:hover img {
-  transform: scale(1.025);
+.card-photo {
+  aspect-ratio: 16 / 9;
 }
 
-.content {
-  padding: 1.4rem;
+.card-copy {
+  display: grid;
+  align-content: start;
+  gap: var(--space-2);
+  padding: var(--space-5);
+  overflow-wrap: anywhere;
 }
 
-.eyebrow {
-  margin: 0 0 0.65rem;
-  color: var(--blue-darker);
-  font: 700 0.72rem/1.2 system-ui, sans-serif;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-
-h3 {
+h2,
+.summary {
   margin: 0;
-  font-size: clamp(1.35rem, 2vw, 1.75rem);
-}
-
-.content>p:not(.eyebrow) {
-  color: var(--muted);
-  line-height: 1.65;
-}
-
-a {
-  color: var(--blue-darker);
-  font-family: system-ui, sans-serif;
-  font-size: 0.9rem;
-  font-weight: 700;
-  text-decoration: none;
 }
 </style>

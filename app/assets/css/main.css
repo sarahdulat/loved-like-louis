@@ -8,7 +8,7 @@
 @font-face {
   font-family: 'Fraunces';
   src: url('../fonts/fraunces.woff2') format('woff2');
-  font-weight: 600;
+  font-weight: 500 600;
   font-display: swap;
 }
 
@@ -22,24 +22,29 @@
 :root {
   color-scheme: light;
   --ink: #2C3942;
-  --muted: color-mix(in srgb, var(--ink) 20%, --cream);
+  --muted: color-mix(in srgb, var(--ink) 86%, var(--cream));
   --cream: #FFF9F0;
   --paper: #fff;
   --sun: #FFBF1E;
-  --sun-hover: color-mix(in srgb, var(--sun) 75%, var(--ink));;
+  --sun-hover: color-mix(in srgb, var(--sun) 84%, var(--cream));
   --blue: #A9CCD7;
   --blue-border: color-mix(in srgb, var(--blue) 60%, var(--ink));
-  --blue-light: color-mix(in srgb, var(--blue) 50%, var(--paper));
+  --blue-light: #cbeaf6;
   --blue-darker: color-mix(in srgb, var(--blue) 25%, var(--ink));
   --line: color-mix(in srgb, var(--blue), var(--blue-border));
   --coral: #F26F61;
-  --coral-light: color-mix(in srgb, var(--coral) 75%, var(--cream));
+  --link-underline: color-mix(in srgb, var(--coral) 79%, var(--ink));
+  --link-underline-hover: color-mix(in srgb, var(--coral) 80%, var(--ink));
   --success: #396753;
   --sans: 'DM Sans', system-ui, sans-serif;
-  --text-mission: clamp(1.375rem, 2.5vw, 2.125rem);
-  --text-featured: clamp(2rem, 4.2vw, 3.25rem);
+  --serif: 'Fraunces', Georgia, serif;
+  --weight-heading: 525;
+  --weight-label: 600;
+  --weight-action: 650;
+  --text-mission: clamp(1.875rem, 4vw, 2.65rem);
+  --text-featured: clamp(2.625rem, 6.6vw, 5.5rem);
+  --text-page-title: clamp(2.125rem, 5vw, 3.75rem);
   --text-label: 0.75rem;
-  --text-action: 0.875rem;
   --text-title: clamp(1.875rem, 3.5vw, 2.5rem);
   --text-heading: clamp(1.375rem, 2.2vw, 1.75rem);
   --text-subheading: clamp(1.25rem, 2vw, 1.5rem);
@@ -61,11 +66,34 @@
 }
 
 * { box-sizing: border-box; }
-body { margin: 0; font-size: 1rem; line-height: 1.5; }
+body { margin: 0; font-size: 1rem; line-height: 1.6; }
+
+#__nuxt > :has(> main + footer) {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+#__nuxt > :has(> main + footer) > main { flex: 1; }
 a { color: inherit; }
+:where(a, .editorial-link) {
+  text-decoration: underline var(--link-underline);
+  text-decoration-thickness: 0.15em;
+  text-underline-offset: 0.35em;
+}
+
+:where(a, .editorial-link):is(:hover, :focus-visible) {
+  text-decoration-color: var(--link-underline-hover);
+  text-decoration-thickness: 0.19em;
+}
 button, input, textarea { font: inherit; }
 :focus-visible { outline: 2px solid var(--blue-darker); outline-offset: 4px; }
-h1, h2, h3 { font-family: 'Fraunces', Georgia, serif; font-weight: 600; line-height: 1.15; }
+h1, h2, h3 {
+  font-family: var(--serif);
+  font-weight: var(--weight-heading);
+  line-height: 1.16;
+}
 h1 { font-size: var(--text-title); }
 h2 { font-size: var(--text-heading); }
 h3 { font-size: var(--text-subheading); }
@@ -74,3 +102,74 @@ h3 { font-size: var(--text-subheading); }
   width: min(60rem, calc(100% - 2 * var(--gutter)));
   margin-inline: auto;
 }
+
+.editorial-heading {
+  margin: 0;
+  font-size: var(--text-mission);
+  line-height: 1.13;
+  text-wrap: balance;
+}
+
+.editorial-label {
+  margin: 0;
+  font: var(--weight-label) var(--text-label)/1.45 var(--sans);
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.sun-dot::before {
+  content: '';
+  display: inline-block;
+  width: 0.7em;
+  height: 0.7em;
+  margin-inline-end: 0.6em;
+  border-radius: 50%;
+  background: var(--sun);
+}
+
+.editorial-link {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  min-height: 2.75rem;
+  gap: var(--space-2);
+  font-weight: var(--weight-action);
+}
+
+.primary-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 2.75rem;
+  padding: var(--space-2) var(--space-4);
+  border: 0;
+  background: var(--sun);
+  color: var(--ink);
+  font: var(--weight-action) 1rem/1.4 var(--sans);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 160ms ease-out;
+}
+
+.primary-action:not(:disabled):is(:hover, :focus-visible) {
+  background-color: var(--sun-hover);
+}
+
+.primary-action:disabled {
+  opacity: 0.65;
+  cursor: default;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .primary-action { transition: none; }
+}
+
+.editorial-band { padding-block: var(--section-space); }
+.editorial-band--ink {
+  --muted: color-mix(in srgb, var(--cream) 84%, var(--ink));
+  --article-accent: var(--cream);
+  background: var(--ink);
+  color: var(--cream);
+}
+.editorial-band--ink :focus-visible { outline-color: var(--cream); }

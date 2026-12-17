@@ -49,9 +49,10 @@ Set `featured: true` to prioritize a cause in the homepage spotlight. If several
 | `fundraisingFocus` | A short description of what the initiative is raising funds for |
 | `donationUrl` | The initiative’s full donation link |
 | `volunteerUrl` | The full link to an active volunteer opportunity or sign-up page |
-| `volunteerDetails` | A short description of the volunteer opportunity |
+| `volunteerRoles` | A list of opportunities, each with a `title` and `description` |
+| `volunteerCommitment` | A shared label for the roles, such as Remote |
 
-Adding either volunteer field creates a Volunteer section on the cause page. The homepage’s Volunteer button jumps to that section.
+Adding at least one role or a volunteer URL creates a Volunteer section on the cause page. The homepage’s Volunteer button jumps to that section.
 
 ## Add an update
 
