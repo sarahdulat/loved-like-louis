@@ -19,7 +19,7 @@
       <div class="site-width">
         <div class="overview-layout">
           <div>
-            <p v-if="!detail" class="editorial-label">Cause in focus</p>
+            <p class="editorial-label">Cause in focus</p>
             <p class="cause-summary">{{ cause.description }}</p>
           </div>
           <div>
@@ -92,21 +92,27 @@ export default defineComponent({
   grid-template-rows: auto 1fr;
   row-gap: var(--space-3);
 }
+.cause-hero:has(.grounds) {
+  --grounds-offset: min(0px, 23cqh - 13.725cqw);
+  min-height: max(29vw, var(--cause-hero-height, clamp(17rem, 40.5vw, 32rem)));
+}
+
 .cause-hero.has-image::after {
   position: absolute;
   z-index: -1;
   inset: 0;
   content: '';
-  background: linear-gradient(
+  background: var(--ink);
+  mask-image: linear-gradient(
     90deg,
-    rgb(0 18 24 / 78%),
-    rgb(0 18 24 / 75%) 28%,
-    rgb(0 18 24 / 70%) 42%,
-    rgb(0 18 24 / 61%) 52%,
-    rgb(0 18 24 / 46%) 61%,
-    rgb(0 18 24 / 26%) 70%,
-    rgb(0 18 24 / 10%) 79%,
-    rgb(0 18 24 / 2%) 90%,
+    rgb(0 0 0 / 68%),
+    rgb(0 0 0 / 75%) 28%,
+    rgb(0 0 0 / 70%) 42%,
+    rgb(0 0 0 / 61%) 52%,
+    rgb(0 0 0 / 46%) 61%,
+    rgb(0 0 0 / 26%) 70%,
+    rgb(0 0 0 / 10%) 79%,
+    rgb(0 0 0 / 2%) 90%,
     transparent
   );
 }
@@ -128,7 +134,7 @@ export default defineComponent({
   overflow-wrap: anywhere;
 }
 .cause-title.has-headline {
-  max-width: min(55vw, 22ch);
+  max-width: min(55vw, 17ch);
   font-size: clamp(2.25rem, 5vw, 4.25rem);
   text-wrap: balance;
 }
@@ -139,7 +145,7 @@ export default defineComponent({
 }
 .overview-layout { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6); }
 .editorial-label + .cause-summary { margin-top: var(--space-2); }
-.cause-summary { margin: 0; max-width: 32ch; font-size: var(--cause-summary-size, clamp(1.15rem, 2.4vw, 1.8rem)); line-height: 1.42; }
+.cause-summary { margin: 0; max-width: 32ch; font-size: clamp(1.125rem, 2vw, 1.375rem); line-height: 1.42; }
 .fundraising {
   margin: var(--space-2) 0 0;
   font: var(--weight-heading) var(--text-heading)/1.24 var(--serif);
@@ -160,9 +166,10 @@ export default defineComponent({
 .action { background: transparent; }
 .donate img { width: 1.125rem; height: auto; }
 @media (max-width: 650px) {
+  .cause-summary { font-size: 1.15rem; }
   .cause-title.has-headline { max-width: 22ch; }
   .overview-layout { grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
-  .cause-hero.has-image::after { background: rgb(0 18 24 / 68%); }
+  .cause-hero.has-image::after { mask-image: none; opacity: 0.68; }
   .cause-hero-copy .editorial-label { max-width: none; }
   .cause-hero:has(.grounds) .editorial-label { max-width: 64vw; }
   .cause-hero:has(.grounds) .location { display: block; font-size: 0; height: 0; }

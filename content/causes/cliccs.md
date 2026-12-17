@@ -2,12 +2,21 @@
 title: Curtin Child Learning Centre
 headline: School meals and fees for children in rural Uganda
 initiativeName: CLICCS
-description: School meals are Curtin’s most urgent need. To mark its tenth anniversary in January 2027, the school also hopes to cover fees for 100 girls.
+description: Within three years of opening, Curtin welcomed more than 500 children to its nursery and primary classes. In January 2027, the school turns ten.
 date: 2026-12-16
 featured: true
 risingSun: true
 image: /images/causes/cliccs/grounds-1440.jpg
 imageAlt: Orange and green classrooms overlooking the grassy courtyard at Curtin Child Learning Centre.
+atAGlance:
+  - value: "2017"
+    label: The year Curtin opened its doors
+  - value: "500+"
+    label: Children enrolled within the first three years
+  - value: "Around 300"
+    label: Pupils reached through computer lessons
+  - value: "10 years"
+    label: Curtin’s anniversary in January 2027
 galleryCredit: Curtin Child Learning Centre (CLICCS)
 gallery:
   - src: /images/causes/cliccs/grounds-1440.jpg
@@ -28,6 +37,7 @@ gallery:
     caption: Inside a classroom
 location: Sembabule, Uganda
 fundraisingFocus: Staple foods for daily school meals and school fees.
+supportUrl: https://www.globalgiving.org/donate/103607/curtin-child-learning-center-cliccs/
 donationUrl: https://www.globalgiving.org/projects/give-a-meal-to-a-curtin-child/
 volunteerCommitment: Remote
 volunteerRoles:
@@ -44,9 +54,15 @@ linkedinUrl: https://www.linkedin.com/company/curtin-child-learning-center-clicc
 
 Curtin Child Learning Centre (CLICCS) opened its doors in January 2017 in Uganda’s rural Sembabule District. In less than three years, more than 500 children were attending its nursery and primary classes.
 
-Some families can contribute towards school fees. For others, the cost can mean a child has to leave school.
+**First steps in the computer room**
+
+Some pupils at Curtin had never used a computer before. In regular lessons, they learned to type, create documents and find learning materials online safely.
+
+In [its July 2026 report](https://www.globalgiving.org/projects/close-the-digital-divide-for-500pupils-sembabule/reports/?subid=323368), Curtin says the programme reached around 300 pupils and 15 staff members. Teachers noticed pupils taking part more often in lessons and showing more interest in maths, science and technology.
 
 **Ten years, 100 girls**
+
+Some families can contribute towards school fees. For others, the cost can mean a child has to leave school.
 
 In January 2027, Curtin will celebrate ten years of teaching children in Sembabule. To mark the anniversary, the school hopes to cover fees for 100 girls through the [Gwen-Curtin Girls Project](https://www.globalgiving.org/projects/the-gwen-curtin-girls-project/).
 

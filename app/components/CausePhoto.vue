@@ -31,8 +31,9 @@ defineProps<{ src: string; alt: string; sun?: boolean; lazy?: boolean }>()
 .grounds { container-type: size; }
 .grounds .landscape, .grounds .sky {
   position: absolute;
-  inset: 0 auto auto 78%;
-  width: max(133.333cqh, min(100cqw, 218cqh));
+  /* The roof meets the sun at 18.3% of the 4:3 image height. */
+  inset: var(--grounds-offset, 0) auto auto 78%;
+  width: max(133.333cqh, 100cqw);
   max-width: none;
   height: auto;
   aspect-ratio: 4 / 3;
@@ -42,17 +43,10 @@ defineProps<{ src: string; alt: string; sun?: boolean; lazy?: boolean }>()
   clip-path: polygon(0 0, 100% 0, 100% 30%, 81% 16.8%, 71.4% 19%, 58% 31%, 0 31%);
 }
 .grounds .sun {
-  width: 14%;
+  width: min(14%, 30cqh);
   left: 75%;
   top: 18.3%;
   translate: -50% -60%;
-}
-@container (aspect-ratio > 218 / 100) {
-  .grounds .landscape, .grounds .sky {
-    left: 100%;
-    transform: translateX(-100%);
-  }
-  .grounds .landscape { mask-image: linear-gradient(to right, transparent, black 35%); }
 }
 @media (max-width: 650px) {
   .landscape { object-position: 62% center; }

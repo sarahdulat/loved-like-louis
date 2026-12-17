@@ -18,12 +18,17 @@ export default defineContentConfig({
           caption: z.string().optional(),
           credit: z.string().optional(),
         })).optional(),
+        atAGlance: z.array(z.object({
+          value: z.string().trim().min(1),
+          label: z.string().trim().min(1),
+        })).optional(),
         galleryCredit: z.string().optional(),
         location: z.string().optional(),
         headline: z.string().trim().min(1).optional(),
         initiativeName: z.string().optional(),
         fundraisingFocus: z.string().optional(),
         donationUrl: z.string().url().regex(/^https?:\/\//i).optional(),
+        supportUrl: z.string().url().regex(/^https?:\/\//i).optional(),
         volunteerUrl: z.string().url().regex(/^https?:\/\//i).optional(),
         volunteerRoles: z.array(z.object({
           title: z.string().trim().min(1),

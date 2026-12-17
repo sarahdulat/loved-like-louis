@@ -117,6 +117,31 @@ export default defineNuxtComponent({
   font-size: var(--text-lead);
 }
 
+.home-spotlight :deep(.cause-overview) {
+  background: var(--ink);
+  color: var(--cream);
+  --link-underline: #ffb3a5;
+  --link-underline-hover: #ffd1c8;
+}
+
+.home-spotlight :deep(.cause-overview .editorial-label) {
+  color: var(--blue-light);
+}
+
+.home-spotlight :deep(.share-trigger),
+.home-spotlight :deep(.share-menu) {
+  color: var(--ink);
+}
+
+.home-spotlight :deep(.cause-overview :focus-visible) {
+  outline-color: var(--cream);
+}
+
+.home-spotlight :deep(.share-menu :focus-visible) {
+  outline-color: var(--ink);
+  outline-offset: -3px;
+}
+
 .more-causes {
   margin-bottom: 0;
 }
@@ -169,7 +194,6 @@ export default defineNuxtComponent({
     --cause-hero-padding: var(--space-5);
     --cause-title-width: 14ch;
     --cause-overview-padding: var(--space-5);
-    --cause-summary-size: clamp(1.125rem, 2vw, 1.375rem);
   }
 }
 
