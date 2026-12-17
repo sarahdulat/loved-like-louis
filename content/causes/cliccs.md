@@ -16,7 +16,7 @@ volunteerRoles:
   - title: Social media
     description: Help Curtin manage its Instagram and Threads accounts. Work with the school to create templates, plan what to post and how often to share news from the classroom.
   - title: Fundraising
-    description: Help the team raise money for it's various initiatives like funding school meals and fees for 100 girls. If you know the basics of fundraising, you can help plan appeals and reach new supporters.
+    description: Help the team raise money for its various initiatives like funding school meals and fees for 100 girls. If you know the basics of fundraising, you can help plan appeals and reach new supporters.
 encodedContactEmail: Y3VydGluY2hpbGRAZ21haWwuY29t
 facebookUrl: https://www.facebook.com/curtinchildlearningcentre/
 instagramUrl: https://www.instagram.com/curtinchildlearningcenter/

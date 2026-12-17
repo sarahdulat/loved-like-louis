@@ -28,8 +28,14 @@ export default defineNuxtComponent({
   async asyncData() {
     return { updates: await queryListedUpdates() }
   },
-  head() {
-    return { title: 'Updates | Loved Like Louis' }
+  created() {
+    useHead(() => ({
+      title: 'Updates | Loved Like Louis',
+      meta: [
+        { name: 'description', content: 'Follow up with the people behind featured causes. Read what’s changed for the children and families they support and what they’re working on next.' },
+        ...(this.updates.length ? [] : [{ name: 'robots', content: 'noindex' }]),
+      ],
+    }))
   },
   data() {
     return { updates: [] as UpdateSummary[] }

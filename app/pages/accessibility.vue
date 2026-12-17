@@ -27,7 +27,10 @@
 export default defineNuxtComponent({
   name: 'AccessibilityPage',
   head() {
-    return { title: 'Accessibility | Loved Like Louis' }
+    return {
+      title: 'Accessibility | Loved Like Louis',
+      meta: [{ name: 'description', content: 'Learn how Loved Like Louis supports keyboard navigation, smaller screens and image descriptions, and what our accessibility statement covers.' }],
+    }
   },
 })
 </script>

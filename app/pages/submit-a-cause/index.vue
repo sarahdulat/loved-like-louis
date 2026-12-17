@@ -115,7 +115,10 @@
 export default defineNuxtComponent({
   name: 'SubmitCausePage',
   head() {
-    return { title: 'Submit a cause | Loved Like Louis' }
+    return {
+      title: 'Submit a cause | Loved Like Louis',
+      meta: [{ name: 'description', content: 'Know someone helping children and families? Submit their cause or your own to Loved Like Louis. No website or formal nonprofit status is required.' }],
+    }
   },
   data() {
     const config = useRuntimeConfig()

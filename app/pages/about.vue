@@ -22,27 +22,13 @@
 
       <section class="editorial-band editorial-band--ink" aria-labelledby="process-title">
         <div class="site-width">
-          <h2 id="process-title" class="editorial-heading">What we do</h2>
-          <dl class="process">
-            <div>
-              <dt class="sun-dot">One cause at a time</dt>
-              <dd>We introduce you to grassroots causes helping children and families, one at a time.</dd>
-            </div>
-            <div>
-              <dt class="sun-dot">A page of their own</dt>
-              <dd>Every featured cause gets a free page with information about its work, contact details, and links to
-                donate or volunteer. If a cause doesn’t have a website, it can share this page while it looks for a
-                volunteer to build one.</dd>
-            </div>
-            <div>
-              <dt class="sun-dot">Direct support</dt>
-              <dd>You can donate directly to the cause, share its work, or offer your skills.</dd>
-            </div>
-            <div v-if="hasPublishedUpdates">
-              <dt class="sun-dot">Updates</dt>
-              <dd>When a team sends news, we add it to their page so you can follow along.</dd>
-            </div>
-          </dl>
+          <header class="process-intro">
+            <p class="editorial-label">What we do</p>
+            <h2 id="process-title" class="editorial-heading">Share meaningful work. Make it easier to help.</h2>
+            <p class="process-lead">Loved Like Louis finds people caring for children and families, shares their causes with care,
+              and connects visitors to direct ways of supporting them.</p>
+          </header>
+          <SpotlightSteps :steps="steps" />
         </div>
       </section>
 
@@ -67,8 +53,36 @@ export default defineNuxtComponent({
     const causes = await queryCollection('causes').order('featured', 'DESC').order('date', 'DESC').select('path', 'title').all()
     return { spotlight: causes[0] ?? null }
   },
+  computed: {
+    steps() {
+      const steps = [
+        {
+          title: 'One cause at a time',
+          description: 'We introduce you to the people behind each cause, the families they support and what they need most right now.',
+        },
+        {
+          title: 'A page of their own',
+          description: 'Each cause gets a free page with its story, links and contact details. Teams without a website can use it as one.',
+        },
+        {
+          title: 'Direct support',
+          description: 'You can donate directly to the cause, volunteer your skills or share the page with someone who might like to help.',
+        },
+      ]
+      if (this.hasPublishedUpdates) {
+        steps.push({
+          title: 'Updates',
+          description: 'When a team sends news, we add it to their page so you can follow along.',
+        })
+      }
+      return steps
+    },
+  },
   head() {
-    return { title: 'About | Loved Like Louis' }
+    return {
+      title: 'About | Loved Like Louis',
+      meta: [{ name: 'description', content: 'Read how a mother’s wish for every child to feel as loved as her son Louis inspired her to share the work of people caring for children and families.' }],
+    }
   },
   data() {
     return {
@@ -106,28 +120,19 @@ export default defineNuxtComponent({
   font-size: var(--text-lead);
 }
 
-.process {
-  margin: var(--space-4) 0 0;
-}
-
-.process div {
+.process-intro {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-3) var(--space-5);
-  padding: var(--space-4) 0;
+  justify-items: center;
+  gap: var(--space-3);
+  text-align: center;
+  margin-bottom: var(--space-6);
 }
 
-.process div+div {
-  border-top: 1px solid var(--cream);
-}
-
-.process dt {
-  font: var(--weight-heading) var(--text-heading)/1.25 var(--serif);
-}
-
-.process dd {
+.process-lead {
+  max-width: 62ch;
   margin: 0;
   font-size: var(--text-lead);
+  text-wrap: balance;
 }
 
 .meet {
@@ -144,8 +149,7 @@ export default defineNuxtComponent({
 
 @media (max-width: 650px) {
 
-  .origin,
-  .process div {
+  .origin {
     grid-template-columns: minmax(0, 1fr);
   }
 

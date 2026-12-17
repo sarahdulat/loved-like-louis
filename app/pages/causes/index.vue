@@ -38,13 +38,16 @@ export default defineNuxtComponent({
   async asyncData() {
     const causes = await queryCollection('causes')
       .order('date', 'DESC').order('path', 'ASC')
-      .select('path', 'title', 'description', 'location', 'image', 'imageAlt', 'risingSun')
+      .select('path', 'title', 'headline', 'description', 'location', 'image', 'imageAlt', 'risingSun')
       .all()
 
     return { causes }
   },
   head() {
-    return { title: 'All causes | Loved Like Louis' }
+    return {
+      title: 'All causes | Loved Like Louis',
+      meta: [{ name: 'description', content: 'Explore the causes featured on Loved Like Louis. Find out what each team needs most and how to get in touch, donate or volunteer.' }],
+    }
   },
   data() {
     return {

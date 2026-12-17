@@ -7,7 +7,7 @@
       </div>
       <div class="site-width cause-hero-copy">
         <p class="editorial-label sun-dot">
-          {{ detail ? (cause.headline ? cause.title : cause.initiativeName || cause.title) : 'Cause in focus' }}
+          {{ cause.headline ? cause.title : cause.initiativeName || cause.title }}
           <template v-if="cause.location"> <span class="location">/</span> {{ cause.location }}</template>
         </p>
         <component :is="detail ? 'h1' : 'h2'" :id="headingId" class="cause-title" :class="{ 'has-headline': cause.headline }">{{ cause.headline || cause.title }}</component>
@@ -18,7 +18,10 @@
     <div class="editorial-band cause-overview">
       <div class="site-width">
         <div class="overview-layout">
-          <p class="cause-summary">{{ cause.description }}</p>
+          <div>
+            <p v-if="!detail" class="editorial-label">Cause in focus</p>
+            <p class="cause-summary">{{ cause.description }}</p>
+          </div>
           <div>
             <template v-if="cause.fundraisingFocus">
               <p class="editorial-label">What donations help provide</p>
@@ -135,6 +138,7 @@ export default defineComponent({
   background: var(--cream);
 }
 .overview-layout { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6); }
+.editorial-label + .cause-summary { margin-top: var(--space-2); }
 .cause-summary { margin: 0; max-width: 32ch; font-size: var(--cause-summary-size, clamp(1.15rem, 2.4vw, 1.8rem)); line-height: 1.42; }
 .fundraising {
   margin: var(--space-2) 0 0;

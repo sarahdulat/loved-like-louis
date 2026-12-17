@@ -2,8 +2,12 @@
   <article class="card">
     <CausePhoto v-if="imageURL" class="card-photo" :src="imageURL" :alt="cause.imageAlt || ''" :sun="cause.risingSun" lazy />
     <div class="card-copy">
-      <p v-if="cause.location" class="editorial-label">{{ cause.location }}</p>
-      <h2>{{ cause.title }}</h2>
+      <p v-if="cause.headline || cause.location" class="editorial-label">
+        <template v-if="cause.headline">{{ cause.title }}</template>
+        <template v-if="cause.headline && cause.location"> / </template>
+        {{ cause.location }}
+      </p>
+      <h2>{{ cause.headline || cause.title }}</h2>
       <p v-if="cause.description" class="summary">{{ cause.description }}</p>
       <NuxtLink class="editorial-link" :to="cause.path" :aria-label="'Read about the cause: ' + cause.title">
         <span>View cause&nbsp;<span aria-hidden="true">→</span></span>
@@ -16,7 +20,7 @@
 import type { Collections } from '@nuxt/content'
 import type { PropType } from 'vue'
 
-export type CauseSummary = Pick<Collections['causes'], 'path' | 'title' | 'description' | 'image' | 'imageAlt' | 'risingSun' | 'location'>
+export type CauseSummary = Pick<Collections['causes'], 'path' | 'title' | 'headline' | 'description' | 'image' | 'imageAlt' | 'risingSun' | 'location'>
 
 export default defineComponent({
   name: 'CauseCard',

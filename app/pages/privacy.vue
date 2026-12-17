@@ -59,7 +59,10 @@
 export default defineNuxtComponent({
   name: 'PrivacyPage',
   head() {
-    return { title: 'Privacy | Loved Like Louis' }
+    return {
+      title: 'Privacy | Loved Like Louis',
+      meta: [{ name: 'description', content: 'Find out how Loved Like Louis handles your information when you visit the site, submit a cause through Formspree or contact a featured team.' }],
+    }
   },
 })
 </script>

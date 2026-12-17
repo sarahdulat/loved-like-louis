@@ -23,8 +23,9 @@
             <ContentRenderer class="body" :value="cause" />
           </div>
           <aside v-if="hasContacts" class="contacts" aria-labelledby="contacts-title">
-            <h3 id="contacts-title">{{ cause.initiativeName ? 'Connect with ' + cause.initiativeName : 'Connect with the
-              initiative' }}</h3>
+            <h3 id="contacts-title">
+              {{ cause.initiativeName ? 'Connect with ' + cause.initiativeName : 'Connect with the initiative' }}
+            </h3>
             <a v-for="link in socialLinks" :key="link.name" class="editorial-link" :href="link.url" target="_blank"
               rel="noopener noreferrer">
               <img :src="baseURL + 'images/share/' + link.name.toLowerCase() + '.svg'" alt="" width="32" height="32">
@@ -77,7 +78,8 @@
             <a v-if="cause.volunteerUrl" class="editorial-link" :href="cause.volunteerUrl" target="_blank"
               rel="noopener noreferrer">View the volunteer opportunity ↗</a>
             <div v-else-if="cause.encodedContactEmail" class="email-control" @keydown.esc="clearContactStatus">
-              <button class="contact-copy editorial-link" type="button" @click="copyContactEmail('volunteer')">Copy
+              To apply: <button class="contact-copy editorial-link" type="button"
+                @click="copyContactEmail('volunteer')">Copy
                 email
                 ⧉</button>
               <div class="email-status" role="status">
@@ -147,7 +149,7 @@ export default defineNuxtComponent({
       if (!cause) return {}
 
       const siteURL = this.siteOrigin ? new URL(this.baseURL, this.siteOrigin) : undefined
-      const pageURL = siteURL ? new URL(cause.path.slice(1), siteURL).href : undefined
+      const pageURL = siteURL ? new URL(cause.path.slice(1) + '/', siteURL).href : undefined
       const image = this.imageURL
       const shareImage = image && URL.canParse(image, siteURL) ? new URL(image, siteURL).href : undefined
 

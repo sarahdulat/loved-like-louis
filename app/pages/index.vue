@@ -55,7 +55,10 @@ import type { UpdateSummary } from '~/utils/updates'
 export default defineNuxtComponent({
   name: 'HomePage',
   head() {
-    return { title: 'Loved Like Louis | Grassroots Causes for Children and Families' }
+    return {
+      title: 'Loved Like Louis | Grassroots Causes for Children and Families',
+      meta: [{ name: 'description', content: 'Discover grassroots causes helping children and families around the world. Donate directly, volunteer your skills or share their work.' }],
+    }
   },
   async asyncData() {
     const [causes, updates] = await Promise.all([
