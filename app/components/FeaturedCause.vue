@@ -164,5 +164,7 @@ export default defineComponent({
   .overview-layout { grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
   .cause-hero.has-image::after { background: rgb(0 18 24 / 68%); }
   .cause-hero-copy .editorial-label { max-width: none; }
+  .cause-hero:has(.grounds) .editorial-label { max-width: 64vw; }
+  .cause-hero:has(.grounds) .location { display: block; font-size: 0; height: 0; }
 }
 </style>

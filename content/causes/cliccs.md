@@ -6,8 +6,26 @@ description: School meals are Curtin’s most urgent need. To mark its tenth ann
 date: 2026-12-16
 featured: true
 risingSun: true
-image: /images/v2/curtin-hillside.jpg
-imageAlt: Illustrative photo of a red dirt road leading towards hillside homes beneath a cloudy sky.
+image: /images/causes/cliccs/grounds-1440.jpg
+imageAlt: Orange and green classrooms overlooking the grassy courtyard at Curtin Child Learning Centre.
+galleryCredit: Curtin Child Learning Centre (CLICCS)
+gallery:
+  - src: /images/causes/cliccs/grounds-1440.jpg
+    thumbnail: /images/causes/cliccs/grounds-640.jpg
+    alt: Trees and a grassy courtyard in front of Curtin’s orange and green classrooms.
+    caption: The school grounds
+  - src: /images/causes/cliccs/computers-1440.jpg
+    thumbnail: /images/causes/cliccs/computers-640.jpg
+    alt: Six pupils seen from behind at a row of desktop computers.
+    caption: Inside the computer room
+  - src: /images/causes/cliccs/nursery-1440.jpg
+    thumbnail: /images/causes/cliccs/nursery-640.jpg
+    alt: Curtin’s nursery building framed by leafy branches, with a solar panel on the roof.
+    caption: The nursery
+  - src: /images/causes/cliccs/classroom-1440.jpg
+    thumbnail: /images/causes/cliccs/classroom-640.jpg
+    alt: Exercise books on wooden desks beneath colourful wall charts in an empty classroom.
+    caption: Inside a classroom
 location: Sembabule, Uganda
 fundraisingFocus: Staple foods for daily school meals and school fees.
 donationUrl: https://www.globalgiving.org/projects/give-a-meal-to-a-curtin-child/

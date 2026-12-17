@@ -45,6 +45,7 @@
             </div>
           </aside>
         </div>
+        <CauseGallery v-if="cause.gallery?.length" :photos="cause.gallery" :credit="cause.galleryCredit" />
       </section>
 
       <section v-if="updates.length" id="updates" class="editorial-band editorial-band--ink"

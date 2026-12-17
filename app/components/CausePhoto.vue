@@ -1,5 +1,5 @@
 <template>
-  <div class="photo" :class="{ hillside: src.endsWith('/curtin-hillside.jpg') }">
+  <div class="photo" :class="{ grounds: src.endsWith('/cliccs/grounds-1440.jpg') }">
     <img class="landscape" :src="src" :alt="alt" :loading="lazy ? 'lazy' : 'eager'"
       :fetchpriority="lazy ? 'auto' : 'high'">
     <div v-if="sun" class="sky">
@@ -27,27 +27,32 @@ defineProps<{ src: string; alt: string; sun?: boolean; lazy?: boolean }>()
   top: 43%;
   translate: -50% -65%;
 }
-/* Keep the photo and sun aligned to the hillside at every crop. */
-.hillside {
-  container-type: size;
-  --focus-x: 35%;
-  --focus-y: 77%;
-}
-.photo.hillside .landscape { object-position: var(--focus-x) var(--focus-y); }
-.hillside .sky {
-  width: max(100cqw, 133.333cqh);
+/* Size the sun and the photo together so the mask follows the roof at every crop. */
+.grounds { container-type: size; }
+.grounds .landscape, .grounds .sky {
+  position: absolute;
+  inset: 0 auto auto 78%;
+  width: max(133.333cqh, min(100cqw, 218cqh));
+  max-width: none;
+  height: auto;
   aspect-ratio: 4 / 3;
-  inset: var(--focus-y) auto auto var(--focus-x);
-  transform: translate(calc(-1 * var(--focus-x)), calc(-1 * var(--focus-y)));
-  clip-path: polygon(0 0, 100% 0, 100% 74%, 68% 74%, 65% 74.4%, 62.5% 73.8%,
-    61% 73.1%, 60.2% 71.8%, 59% 72.5%, 58% 71.6%, 56.7% 71.2%, 55% 70.1%,
-    53% 70%, 51% 69.2%, 49% 67.6%, 0 65%);
+  transform: translateX(-78%);
 }
-.hillside .sun {
-  width: min(15%, 55cqh);
-  left: 61%;
-  top: 72%;
-  translate: -50% -58%;
+.grounds .sky {
+  clip-path: polygon(0 0, 100% 0, 100% 30%, 81% 16.8%, 71.4% 19%, 58% 31%, 0 31%);
+}
+.grounds .sun {
+  width: 14%;
+  left: 75%;
+  top: 18.3%;
+  translate: -50% -60%;
+}
+@container (aspect-ratio > 218 / 100) {
+  .grounds .landscape, .grounds .sky {
+    left: 100%;
+    transform: translateX(-100%);
+  }
+  .grounds .landscape { mask-image: linear-gradient(to right, transparent, black 35%); }
 }
 @media (max-width: 650px) {
   .landscape { object-position: 62% center; }

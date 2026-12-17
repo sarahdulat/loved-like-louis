@@ -54,11 +54,32 @@ import type { UpdateSummary } from '~/utils/updates'
 
 export default defineNuxtComponent({
   name: 'HomePage',
-  head() {
-    return {
-      title: 'Loved Like Louis | Grassroots Causes for Children and Families',
-      meta: [{ name: 'description', content: 'Discover grassroots causes helping children and families around the world. Donate directly, volunteer your skills or share their work.' }],
-    }
+  setup() {
+    const config = useRuntimeConfig()
+    const home = new URL(config.app.baseURL, config.public.siteOrigin)
+    const image = new URL('images/share/homepage.png', home).href
+    const imageAlt = 'A woman holds a child by the sea. Every child deserves to be loved like Louis. We spotlight grassroots causes helping children and families. lovedlikelouis.org'
+    const title = 'Loved Like Louis | Grassroots Causes for Children and Families'
+    const description = 'Discover grassroots causes helping children and families around the world. Donate directly, volunteer your skills or share their work.'
+    useSeoMeta({
+      title,
+      description,
+      ogType: 'website',
+      ogSiteName: 'Loved Like Louis',
+      ogUrl: home.href,
+      ogTitle: title,
+      ogDescription: description,
+      ogImage: image,
+      ogImageType: 'image/png',
+      ogImageWidth: 1200,
+      ogImageHeight: 630,
+      ogImageAlt: imageAlt,
+      twitterCard: 'summary_large_image',
+      twitterTitle: title,
+      twitterDescription: description,
+      twitterImage: image,
+      twitterImageAlt: imageAlt,
+    })
   },
   async asyncData() {
     const [causes, updates] = await Promise.all([
