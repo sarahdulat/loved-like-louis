@@ -30,7 +30,7 @@ export default defineComponent({
 <style scoped>
 .card { padding: var(--space-5); background: var(--paper); border: 0.1875rem solid var(--blue); border-top-width: var(--space-3); border-radius: var(--radius); }
 img { display: block; width: var(--space-7); height: auto; border-radius: 50%; }
-h3 { margin: var(--space-3) 0 var(--space-4); }
+h3 { font-size: var(--text-heading); margin: var(--space-3) 0 var(--space-4); }
 ul { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--space-3); }
 li { display: grid; grid-template-columns: var(--space-5) 1fr; gap: var(--space-3); align-items: start; }
 li .check { width: var(--space-5); }

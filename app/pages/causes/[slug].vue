@@ -88,16 +88,16 @@
               terms. Loved Like Louis shares these opportunities but doesn’t arrange placements or negotiate agreements.
             </p>
           </div>
-          <div class="volunteer-opportunities">
+          <div v-if="cause.volunteerRoles?.length" class="volunteer-opportunities">
             <div v-for="role in cause.volunteerRoles" :key="role.title" class="volunteer-role">
               <p v-if="cause.volunteerCommitment" class="editorial-label">{{ cause.volunteerCommitment }}</p>
               <h3>{{ role.title }}</h3>
               <p>{{ role.description }}</p>
             </div>
-            <a v-if="cause.volunteerUrl" class="editorial-link" :href="cause.volunteerUrl" target="_blank"
-              rel="noopener noreferrer">View the volunteer opportunity ↗</a>
           </div>
-          <div v-if="!cause.volunteerUrl && cause.encodedContactEmail" class="email-control" @keydown.esc="clearContactStatus">
+          <a v-if="cause.volunteerUrl" class="editorial-link" :href="cause.volunteerUrl" target="_blank"
+            rel="noopener noreferrer">View the volunteer opportunity ↗</a>
+          <div v-else-if="cause.encodedContactEmail" class="email-control" @keydown.esc="clearContactStatus">
             <button class="contact-copy editorial-link" type="button" @click="copyContactEmail('volunteer')">
               Copy email to apply
               <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -316,7 +316,6 @@ export default defineNuxtComponent({
 .contacts .editorial-link {
   display: flex;
   gap: var(--space-3);
-  font-size: var(--text-small);
 }
 
 .contacts img {
@@ -388,25 +387,22 @@ export default defineNuxtComponent({
 
 .volunteer-layout {
   display: grid;
-  grid-template-columns: 0.85fr 1.15fr;
-  gap: var(--space-4);
+  gap: var(--space-5);
 }
 
-.volunteer-role+.volunteer-role {
-  margin-top: var(--space-4);
+.volunteer-opportunities {
+  display: grid;
+  gap: var(--space-5) var(--space-6);
+}
+
+.volunteer-role {
   border-top: 1px solid var(--blue-border);
-  padding-top: var(--space-3);
+  padding-top: var(--space-4);
 }
 
-@media (min-width: 651px) {
-  .volunteer-layout:has(> .email-control) {
-    grid-template-rows: auto 1fr;
-    row-gap: var(--space-3);
-    align-items: start;
-  }
-
-  .volunteer-layout:has(> .email-control) .volunteer-opportunities {
-    grid-area: 1 / 2 / 3 / 3;
+@media (min-width: 48rem) {
+  .volunteer-opportunities {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
@@ -420,7 +416,7 @@ export default defineNuxtComponent({
 }
 
 .volunteer-layout .volunteer-note {
-  max-width: 42ch;
+  max-width: 80ch;
   font-size: var(--text-small);
 }
 
@@ -436,8 +432,7 @@ export default defineNuxtComponent({
 
 @media (max-width: 650px) {
 
-  .about-layout.with-sidebar,
-  .volunteer-layout {
+  .about-layout.with-sidebar {
     grid-template-columns: minmax(0, 1fr);
   }
 

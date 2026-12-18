@@ -2,9 +2,9 @@
   <div>
     <SiteHeader />
     <main id="main-content" tabindex="-1" v-if="update" class="article-shell">
-      <NuxtLink class="back" to="/updates">← All updates</NuxtLink>
+      <NuxtLink class="back editorial-link" to="/updates">← All updates</NuxtLink>
       <article>
-        <p class="eyebrow">{{ update.category }} · {{ formattedDate }}</p>
+        <p class="eyebrow editorial-label">{{ update.category }} · {{ formattedDate }}</p>
         <h1>{{ update.title }}</h1>
         <p class="description">{{ update.description }}</p>
         <ContentRenderer class="body" :value="update" />

@@ -114,13 +114,11 @@ export default defineNuxtComponent({
 
 .origin h1 {
   margin: var(--space-4) 0;
-  font-size: var(--text-page-title);
   line-height: 1.13;
 }
 
 .origin p:not(.editorial-label) {
   margin: var(--space-4) 0 0;
-  font-size: var(--text-lead);
 }
 
 .process-intro {

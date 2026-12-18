@@ -1,34 +1,34 @@
 ---
-title: Curtin Child Learning Centre
+title: Curtin Child Learning Centre (CLICCS)
 headline: A daily meal and an education for children in rural Uganda
 initiativeName: CLICCS
-description: Within three years of opening, Curtin welcomed more than 500 children to its nursery and primary classes. In January 2027, the school turns ten.
+description: Within three years of opening, Curtin Child Learning Centre (CLICCS) welcomed more than 500 children to its nursery and primary classes. In January 2027, the school turns ten.
 date: 2026-12-16
 featured: true
 risingSun: true
 image: /images/causes/cliccs/grounds-1440.jpg
-imageAlt: Orange and green classrooms overlooking the grassy courtyard at Curtin Child Learning Centre.
+imageAlt: Orange and green classrooms overlooking the grassy courtyard at CLICCS.
 atAGlance:
   - value: "2017"
-    label: The year Curtin opened its doors
+    label: The year CLICCS opened its doors
   - value: "500+"
     label: Children enrolled within the first three years
   - value: "Around 300"
     label: Pupils reached through computer lessons
   - value: "10 years"
-    label: Curtin’s anniversary in January 2027
+    label: The school’s anniversary in January 2027
 personalNote:
-  title: Why I chose Curtin
+  title: Why I chose CLICCS
   text: >-
     I believe every child deserves an education, no matter where they live.
-    What stayed with me was hearing how many children came to school each day when Curtin could offer a free meal.
+    What stayed with me was hearing how many children came to school each day when CLICCS could offer a free meal.
     That’s why I wanted to share their work with you.
   signature: Sarah
 galleryCredit: Curtin Child Learning Centre (CLICCS)
 gallery:
   - src: /images/causes/cliccs/grounds-1440.jpg
     thumbnail: /images/causes/cliccs/grounds-640.jpg
-    alt: Trees and a grassy courtyard in front of Curtin’s orange and green classrooms.
+    alt: Trees and a grassy courtyard in front of the orange and green classrooms at CLICCS.
     caption: The school grounds
   - src: /images/causes/cliccs/computers-1440.jpg
     thumbnail: /images/causes/cliccs/computers-640.jpg
@@ -36,7 +36,7 @@ gallery:
     caption: Inside the computer room
   - src: /images/causes/cliccs/nursery-1440.jpg
     thumbnail: /images/causes/cliccs/nursery-640.jpg
-    alt: Curtin’s nursery building framed by leafy branches, with a solar panel on the roof.
+    alt: The nursery building at CLICCS framed by leafy branches, with a solar panel on the roof.
     caption: The nursery
   - src: /images/causes/cliccs/classroom-1440.jpg
     thumbnail: /images/causes/cliccs/classroom-640.jpg
@@ -49,9 +49,11 @@ donationUrl: https://www.globalgiving.org/projects/give-a-meal-to-a-curtin-child
 volunteerCommitment: Remote
 volunteerRoles:
   - title: Social media
-    description: Help Curtin manage its Instagram and Threads accounts. Work with the school to create templates, plan what to post and how often to share news from the classroom.
+    description: Help CLICCS manage its Instagram and Threads accounts. Work with the school to create templates, plan what to post and how often to share news from the classroom.
   - title: Fundraising
     description: Help the team raise money for its various initiatives like funding school meals and fees for 100 girls. If you know the basics of fundraising, you can help plan appeals and reach new supporters.
+  - title: Web design
+    description: Help CLICCS move its website from Wix to SITE123 to keep costs down. Work with the school to design pages that tell its story and show the team how to keep them up to date.
 encodedContactEmail: Y3VydGluY2hpbGRAZ21haWwuY29t
 facebookUrl: https://www.facebook.com/curtinchildlearningcentre/
 instagramUrl: https://www.instagram.com/curtinchildlearningcenter/
@@ -65,21 +67,21 @@ Curtin Child Learning Centre (CLICCS) opened its doors in January 2017 in Uganda
 
 Food is the school’s most urgent need. A long drought has made staple foods harder to find and more expensive.
 
-Curtin shared that **daily attendance was 99%** for the two weeks the school served free meals. Pupils took an active part in class, too. When the school could no longer afford to keep serving meals, **attendance fell to around 75–80%**.
+CLICCS shared that **daily attendance was 99%** for the two weeks the school served free meals. Pupils took an active part in class, too. When the school could no longer afford to keep serving meals, **attendance fell to around 75–80%**.
 
 The [school meals appeal](https://www.globalgiving.org/projects/give-a-meal-to-a-curtin-child/) helps the school buy enough food for children to count on a meal each day they’re in class.
 
 **First steps in the computer room**
 
-Some pupils at Curtin had never used a computer before. In regular lessons, they learned to type, create documents and find learning materials online safely.
+Some pupils at CLICCS had never used a computer before. In regular lessons, they learned to type, create documents and find learning materials online safely.
 
-In [its July 2026 report](https://www.globalgiving.org/projects/close-the-digital-divide-for-500pupils-sembabule/reports/?subid=323368), Curtin says the programme reached around 300 pupils and 15 staff members. Teachers noticed pupils taking part more often in lessons and showing more interest in maths, science and technology.
+In [its July 2026 report](https://www.globalgiving.org/projects/close-the-digital-divide-for-500pupils-sembabule/reports/?subid=323368), CLICCS says the programme reached around 300 pupils and 15 staff members. Teachers noticed pupils taking part more often in lessons and showing more interest in maths, science and technology.
 
 **Ten years, 100 girls**
 
 Some families can contribute towards school fees. For others, the cost can mean a child has to leave school.
 
-In January 2027, Curtin will celebrate ten years of teaching children in Sembabule. To mark the anniversary, the school hopes to cover fees for 100 girls through the [Gwen-Curtin Girls Project](https://www.globalgiving.org/projects/the-gwen-curtin-girls-project/).
+In January 2027, CLICCS will celebrate ten years of teaching children in Sembabule. To mark the anniversary, the school hopes to cover fees for 100 girls through the [Gwen-Curtin Girls Project](https://www.globalgiving.org/projects/the-gwen-curtin-girls-project/).
 
 For girls whose education has been interrupted, that support would mean a chance to return to class and develop their talents in music, sport or their studies.
 

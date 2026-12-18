@@ -177,9 +177,9 @@ export default defineNuxtComponent({
   gap: var(--space-4) var(--space-6);
 }
 .submit-intro { align-items: center; }
-.submit-intro h1 { margin: 0; font-size: var(--text-page-title); line-height: 1.13; }
-.submit-intro p { margin: var(--space-3) 0 0; font-size: var(--text-lead); }
-.submit-intro .lead { font-size: clamp(1.2rem, 2.5vw, 1.7rem); line-height: 1.38; }
+.submit-intro h1 { margin: 0; line-height: 1.13; }
+.submit-intro p { margin: var(--space-3) 0 0; }
+.submit-intro .lead { font-size: var(--text-lead); }
 .submit-photo { position: relative; }
 .submit-photo > img:first-child { display: block; width: 100%; height: auto; }
 .submit-sun-layer {
@@ -193,7 +193,7 @@ export default defineNuxtComponent({
 .scope-columns { margin-top: var(--space-4); }
 .scope-columns h3 { margin: 0; font-size: var(--text-heading); }
 .scope-columns p { margin: var(--space-2) 0 0; max-width: 36ch; }
-.scope-note { margin: var(--space-5) 0 0; border-top: 1px solid var(--cream); padding-top: var(--space-3); }
+.scope-note { font-size: var(--text-small); margin: var(--space-5) 0 0; border-top: 1px solid var(--cream); padding-top: var(--space-3); }
 .form-section { background: var(--paper); scroll-margin-top: var(--space-4); }
 .form-heading { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: var(--space-2); margin-bottom: var(--space-4); }
 .form-heading p, .field-hint, .accuracy-reminder, #cause-submission-privacy { margin: 0; font-size: var(--text-small); }

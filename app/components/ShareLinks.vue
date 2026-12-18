@@ -134,7 +134,7 @@ export default defineComponent({
   border: 0;
   background: transparent;
   color: inherit;
-  font-size: var(--share-trigger-size, 1rem);
+  font-size: var(--share-trigger-size, var(--text-body));
   font-weight: var(--share-trigger-weight, var(--weight-action));
   line-height: 1.4;
   text-align: start;

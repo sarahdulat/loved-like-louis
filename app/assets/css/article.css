@@ -7,18 +7,12 @@
 
 .back {
   color: var(--blue-darker);
-  font-size: var(--text-small);
-  font-weight: var(--weight-action);
 }
 
 article { margin-top: var(--space-5); }
 .eyebrow {
   margin: 0 0 var(--space-2);
   color: var(--blue-darker);
-  font-size: var(--text-small);
-  font-weight: var(--weight-label);
-  letter-spacing: 0.045em;
-  text-transform: uppercase;
 }
 
 h1 { margin: 0; }

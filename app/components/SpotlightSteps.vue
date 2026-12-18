@@ -58,7 +58,7 @@ export default defineComponent({
 }
 .step-number img { width: 100%; height: auto; }
 .step-number span { position: absolute; inset: 0; display: grid; place-items: center; }
-.steps h3 { margin: 0; text-wrap: balance; }
+.steps h3 { margin: 0; font-size: var(--text-heading); text-wrap: balance; }
 .steps p { margin: var(--space-2) 0 0; }
 
 @media (max-width: 760px) {

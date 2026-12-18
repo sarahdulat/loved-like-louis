@@ -33,7 +33,7 @@
           <OriginPhoto class="origin-thumbnail" />
           <div>
             <p class="editorial-label">Why Loved Like Louis exists</p>
-            <h2 id="origin-title">A mother’s wish for every child</h2>
+            <h2 id="origin-title" class="editorial-heading">A mother’s wish for every child</h2>
             <p>When I held my newborn son Louis, I wished every child could feel as loved and cared for as he did. I
               couldn’t reach every child myself, but I could help more people find those who are already caring for
               children in their communities. Loved Like Louis shares their causes and makes it easier to support their
@@ -150,7 +150,6 @@ export default defineNuxtComponent({
 
 .origin h2 {
   margin: var(--space-3) 0 0;
-  font-size: var(--text-title);
 }
 
 .origin p:not(.editorial-label) {
