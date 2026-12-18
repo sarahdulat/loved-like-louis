@@ -26,15 +26,20 @@
   --cream: #FFF9F0;
   --paper: #fff;
   --sun: #FFBF1E;
-  --sun-hover: color-mix(in srgb, var(--sun) 84%, var(--cream));
-  --blue: #A9CCD7;
-  --blue-border: color-mix(in srgb, var(--blue) 60%, var(--ink));
-  --blue-light: #cbeaf6;
-  --blue-darker: color-mix(in srgb, var(--blue) 25%, var(--ink));
-  --line: color-mix(in srgb, var(--blue), var(--blue-border));
-  --coral: #F26F61;
-  --link-underline: color-mix(in srgb, var(--coral) 79%, var(--ink));
-  --link-underline-hover: color-mix(in srgb, var(--coral) 80%, var(--ink));
+  --sun-hover: color-mix(in srgb, var(--sun) 58%, var(--cream));
+  --button-rise-duration: 320ms;
+  --rise-ease: cubic-bezier(0.25, 0.65, 0.35, 1);
+  /* Both accents contrast at least 3:1 with ink, cream, paper and light blue. */
+  --blue: #638797;
+  --blue-border: var(--blue);
+  --blue-light: #CBEAF6;
+  --blue-darker: #4B5E67;
+  --line: #90AFB9;
+  --coral: #C8645A;
+  --link-underline: var(--coral);
+  --action-stroke: 2px;
+  --link-underline-hover: var(--blue);
+  --filled-action-text: #101519;
   --success: #396753;
   --sans: 'DM Sans', system-ui, sans-serif;
   --serif: 'Fraunces', Georgia, serif;
@@ -79,13 +84,16 @@ body { margin: 0; font-size: 1rem; line-height: 1.6; }
 a { color: inherit; }
 :where(a, .editorial-link) {
   text-decoration: underline var(--link-underline);
-  text-decoration-thickness: 0.15em;
+  text-decoration-thickness: var(--action-stroke);
   text-underline-offset: 0.35em;
 }
 
 :where(a, .editorial-link):is(:hover, :focus-visible) {
   text-decoration-color: var(--link-underline-hover);
-  text-decoration-thickness: 0.19em;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :where(a, .editorial-link) { transition: text-decoration-color 180ms ease-out; }
 }
 button, input, textarea { font: inherit; }
 :focus-visible { outline: 2px solid var(--blue-darker); outline-offset: 4px; }
@@ -108,6 +116,33 @@ h3 { font-size: var(--text-subheading); }
   font-size: var(--text-mission);
   line-height: 1.13;
   text-wrap: balance;
+}
+
+.cause-title {
+  margin: var(--space-3) 0 0;
+  font-size: var(--text-featured);
+  line-height: 1.06;
+  overflow-wrap: anywhere;
+}
+.cause-title.has-headline {
+  font-size: clamp(2.25rem, 5vw, 4.25rem);
+  text-wrap: balance;
+}
+.cause-summary {
+  margin: var(--space-2) 0 0;
+  max-width: 32ch;
+  font: 400 clamp(1.125rem, 2vw, 1.375rem)/1.42 var(--sans);
+}
+.cause-fundraising {
+  margin: var(--space-2) 0 0;
+  font: var(--weight-heading) var(--text-heading)/1.24 var(--serif);
+}
+@media (max-width: 650px) {
+  .cause-summary { font-size: 1.15rem; }
+}
+
+.handwritten-signature {
+  font: 400 1.75rem/1.2 'Betania Patmos', cursive;
 }
 
 .editorial-label {
@@ -149,11 +184,27 @@ h3 { font-size: var(--text-subheading); }
   font: var(--weight-action) 1rem/1.4 var(--sans);
   text-decoration: none;
   cursor: pointer;
-  transition: background-color 160ms ease-out;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
 }
 
-.primary-action:not(:disabled):is(:hover, :focus-visible) {
-  background-color: var(--sun-hover);
+/* A warm half-disc rises inside the button without shifting the label. */
+.primary-action::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  top: 100%;
+  left: 50%;
+  height: 160%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--sun-hover);
+  transform: translate(-50%, 0);
+  pointer-events: none;
+}
+.primary-action:not(:disabled):is(:hover, :focus-visible)::before {
+  transform: translate(-50%, -48%);
 }
 
 .primary-action:disabled {
@@ -161,8 +212,8 @@ h3 { font-size: var(--text-subheading); }
   cursor: default;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .primary-action { transition: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .primary-action::before { transition: transform var(--button-rise-duration) var(--rise-ease); }
 }
 
 .editorial-band { padding-block: var(--section-space); }

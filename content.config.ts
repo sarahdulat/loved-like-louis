@@ -18,6 +18,11 @@ export default defineContentConfig({
           caption: z.string().optional(),
           credit: z.string().optional(),
         })).optional(),
+        personalNote: z.object({
+          title: z.string().trim().min(1),
+          text: z.string().trim().min(1),
+          signature: z.string().trim().min(1),
+        }).optional(),
         atAGlance: z.array(z.object({
           value: z.string().trim().min(1),
           label: z.string().trim().min(1),

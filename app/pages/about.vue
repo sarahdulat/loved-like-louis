@@ -16,7 +16,10 @@
 
           <p>Loved Like Louis was created to give that work room to be seen. We spotlight one cause at a time and
             connect visitors to direct ways to learn more, give, share or contribute their time.</p>
-          <p><strong>Sarah, founder</strong></p>
+          <p>
+            <span class="handwritten-signature">Sarah</span><br>
+            <span class="editorial-label">Founder</span>
+          </p>
         </div>
       </section>
 

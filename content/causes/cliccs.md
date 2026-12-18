@@ -1,6 +1,6 @@
 ---
 title: Curtin Child Learning Centre
-headline: School meals and fees for children in rural Uganda
+headline: A daily meal and an education for children in rural Uganda
 initiativeName: CLICCS
 description: Within three years of opening, Curtin welcomed more than 500 children to its nursery and primary classes. In January 2027, the school turns ten.
 date: 2026-12-16
@@ -17,6 +17,13 @@ atAGlance:
     label: Pupils reached through computer lessons
   - value: "10 years"
     label: Curtin’s anniversary in January 2027
+personalNote:
+  title: Why I chose Curtin
+  text: >-
+    I believe every child deserves an education, no matter where they live.
+    What stayed with me was hearing how many children came to school each day when Curtin could offer a free meal.
+    That’s why I wanted to share their work with you.
+  signature: Sarah
 galleryCredit: Curtin Child Learning Centre (CLICCS)
 gallery:
   - src: /images/causes/cliccs/grounds-1440.jpg
@@ -54,6 +61,14 @@ linkedinUrl: https://www.linkedin.com/company/curtin-child-learning-center-clicc
 
 Curtin Child Learning Centre (CLICCS) opened its doors in January 2017 in Uganda’s rural Sembabule District. In less than three years, more than 500 children were attending its nursery and primary classes.
 
+**A meal each school day**
+
+Food is the school’s most urgent need. A long drought has made staple foods harder to find and more expensive.
+
+Curtin shared that **daily attendance was 99%** for the two weeks the school served free meals. Pupils took an active part in class, too. When the school could no longer afford to keep serving meals, **attendance fell to around 75–80%**.
+
+The [school meals appeal](https://www.globalgiving.org/projects/give-a-meal-to-a-curtin-child/) helps the school buy enough food for children to count on a meal each day they’re in class.
+
 **First steps in the computer room**
 
 Some pupils at Curtin had never used a computer before. In regular lessons, they learned to type, create documents and find learning materials online safely.
@@ -67,9 +82,5 @@ Some families can contribute towards school fees. For others, the cost can mean 
 In January 2027, Curtin will celebrate ten years of teaching children in Sembabule. To mark the anniversary, the school hopes to cover fees for 100 girls through the [Gwen-Curtin Girls Project](https://www.globalgiving.org/projects/the-gwen-curtin-girls-project/).
 
 For girls whose education has been interrupted, that support would mean a chance to return to class and develop their talents in music, sport or their studies.
-
-**A meal each school day**
-
-Food is the school’s most urgent need. A long drought has made staple foods harder to find and more expensive. The [school meals appeal](https://www.globalgiving.org/projects/give-a-meal-to-a-curtin-child/) helps the school buy enough food for children to count on a meal each day they’re in class.
 
 See all CLICCS projects on [GlobalGiving](https://www.globalgiving.org/donate/103607/curtin-child-learning-center-cliccs/).
