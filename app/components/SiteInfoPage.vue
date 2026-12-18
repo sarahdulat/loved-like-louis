@@ -69,7 +69,6 @@ export default defineComponent({
 .info-intro h1 {
   max-width: 22ch;
   margin: 0;
-  font-size: var(--text-page-title);
   line-height: 1.13;
   text-wrap: balance;
 }

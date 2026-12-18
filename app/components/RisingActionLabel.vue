@@ -19,7 +19,7 @@
   user-select: none;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .fill { transition: clip-path var(--button-rise-duration) var(--rise-ease); }
+  .fill { transition: clip-path calc(var(--button-rise-duration) * 1.25) var(--rise-ease); }
 }
 @media (forced-colors: active) {
   .fill { display: none; }
