@@ -6,9 +6,20 @@
     <section>
       <h2>Visiting this site</h2>
       <p>
-        You can browse without creating an account. Loved Like Louis does not use advertising
-        trackers or visitor analytics, and the site does not process donations.
+        You can browse without creating an account. Loved Like Louis does not process donations.
       </p>
+    </section>
+
+    <section id="analytics">
+      <h2>Optional analytics</h2>
+      <p>
+        If you allow analytics, we use Google Analytics through Google Tag Manager to understand
+        which pages people visit and how they interact with links and forms. Google may set cookies
+        on your device and receive information about your browser and visits.
+        <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">Learn how Google uses this information</a>.
+      </p>
+      <p>We save your choice in this browser. You can change it here at any time.</p>
+      <AnalyticsConsent settings />
     </section>
 
     <section>
