@@ -10,13 +10,13 @@
         </div>
       </section>
 
-      <FeaturedCause v-if="featured" class="home-spotlight" :cause="featured" heading-id="cause-heading">
+      <HomeCause v-if="featured" :cause="featured">
         <ul v-if="moreCauses.length" class="more-causes">
           <li v-for="item in moreCauses" :key="item.path">
             <NuxtLink :to="item.path">{{ item.title }}</NuxtLink>
           </li>
         </ul>
-      </FeaturedCause>
+      </HomeCause>
 
       <section v-if="updates.length" class="editorial-band editorial-band--ink" aria-labelledby="updates-heading">
         <div class="site-width">
@@ -48,12 +48,14 @@
 </template>
 
 <script lang="ts">
+import HomeCause from '~/components/HomeCause.vue'
 import type { FeaturedCauseData } from '~/components/FeaturedCause.vue'
 import { queryListedUpdates } from '~/utils/updates'
 import type { UpdateSummary } from '~/utils/updates'
 
 export default defineNuxtComponent({
   name: 'HomePage',
+  components: { HomeCause },
   setup() {
     const config = useRuntimeConfig()
     const home = new URL(config.app.baseURL, config.public.siteOrigin)
@@ -117,31 +119,6 @@ export default defineNuxtComponent({
   font-size: var(--text-lead);
 }
 
-.home-spotlight :deep(.cause-overview) {
-  background: var(--ink);
-  color: var(--cream);
-  --link-underline: #ffb3a5;
-  --link-underline-hover: #ffd1c8;
-}
-
-.home-spotlight :deep(.cause-overview .editorial-label) {
-  color: var(--blue-light);
-}
-
-.home-spotlight :deep(.share-trigger),
-.home-spotlight :deep(.share-menu) {
-  color: var(--ink);
-}
-
-.home-spotlight :deep(.cause-overview :focus-visible) {
-  outline-color: var(--cream);
-}
-
-.home-spotlight :deep(.share-menu :focus-visible) {
-  outline-color: var(--ink);
-  outline-offset: -3px;
-}
-
 .more-causes {
   margin-bottom: 0;
 }
@@ -187,13 +164,6 @@ export default defineNuxtComponent({
 
   .mission p {
     line-height: 1.45;
-  }
-
-  .home-spotlight {
-    --cause-hero-height: clamp(18rem, 43svh, 28rem);
-    --cause-hero-padding: var(--space-5);
-    --cause-title-width: 14ch;
-    --cause-overview-padding: var(--space-5);
   }
 }
 

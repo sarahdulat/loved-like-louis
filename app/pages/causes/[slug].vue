@@ -56,6 +56,11 @@
               <a v-if="cause.supportUrl || cause.donationUrl" class="editorial-link" :href="cause.supportUrl || cause.donationUrl"
                 target="_blank" rel="noopener noreferrer">Support this cause ↗</a>
             </section>
+            <section v-if="cause.personalNote" class="personal-note" aria-labelledby="note-title">
+              <h3 id="note-title" class="editorial-label">{{ cause.personalNote.title }}</h3>
+              <p>{{ cause.personalNote.text }}</p>
+              <p><span class="handwritten-signature">{{ cause.personalNote.signature }}</span></p>
+            </section>
           </aside>
         </div>
         <CauseGallery v-if="cause.gallery?.length" :photos="cause.gallery" :credit="cause.galleryCredit" />
@@ -204,7 +209,7 @@ export default defineNuxtComponent({
       ].filter(link => link.url)
     },
     hasSidebar(): boolean {
-      return this.hasContacts || !!this.cause?.atAGlance?.length
+      return this.hasContacts || !!this.cause?.atAGlance?.length || !!this.cause?.personalNote
     },
     hasContacts(): boolean {
       return this.socialLinks.length > 0 || !!this.cause?.encodedContactEmail
@@ -269,7 +274,16 @@ export default defineNuxtComponent({
   padding-inline-start: var(--space-5);
 }
 
-.contacts + .glance { margin-top: var(--space-6); }
+.cause-sidebar > section + section { margin-top: var(--space-6); }
+.personal-note {
+  border-top: 1px solid var(--line);
+  padding-top: var(--space-4);
+}
+.personal-note h3 { margin: 0; }
+.personal-note p {
+  margin: var(--space-3) 0 0;
+  font: 500 var(--text-lead)/1.55 var(--serif);
+}
 .glance h3 { margin: 0; }
 .glance ul {
   list-style: none;

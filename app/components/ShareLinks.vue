@@ -4,11 +4,10 @@
       @keydown.esc="closeMenuAndRestoreFocus" @focusout="closeOnFocusOut">
       <button v-if="interactive" ref="trigger" class="share-trigger editorial-link" type="button"
         :aria-expanded="Boolean(shareURL)" :aria-controls="shareURL ? menuId : undefined" @click="toggleMenu">
-        {{ label }}
-        <img v-if="showIcon" :src="shareIcon" alt="">
+        <slot>{{ label }}</slot>
       </button>
       <a v-else :href="emailHref" class="share-trigger editorial-link" :aria-label="label + ' by email'">
-        {{ label }}
+        <slot>{{ label }}</slot>
       </a>
       <div v-if="shareURL" :id="menuId" class="share-menu">
         <button type="button" @click="copyLink">
@@ -39,13 +38,11 @@ export default defineComponent({
     title: { type: String, required: true },
     label: { type: String, default: 'Share' },
     opensUp: Boolean,
-    showIcon: Boolean,
   },
   setup() {
     const config = useRuntimeConfig()
     return {
       menuId: useId(),
-      shareIcon: config.app.baseURL + 'images/featured-cause/share.svg',
       optionIconBase: config.app.baseURL + 'images/share/',
       siteOrigin: config.public.siteOrigin || useRequestURL().origin,
     }
@@ -144,18 +141,6 @@ export default defineComponent({
   cursor: pointer;
 }
 .share-trigger:not(:hover, :focus-visible) { text-decoration-color: transparent; }
-.share-trigger:has(img) {
-  padding-inline: var(--space-3);
-  background: var(--blue-light);
-  text-decoration: none;
-}
-.share-trigger:has(img):is(:hover, :focus-visible, [aria-expanded="true"]) {
-  background: color-mix(in srgb, var(--blue-light) 65%, var(--paper));
-}
-@media (prefers-reduced-motion: no-preference) {
-  .share-trigger:has(img) { transition: background-color 160ms ease-out; }
-}
-.share-trigger img { width: 1.125rem; height: auto; }
 .share-menu {
   position: absolute;
   z-index: 2;
@@ -167,6 +152,7 @@ export default defineComponent({
   max-width: min(14rem, 68vw);
   border: 1px solid var(--blue-border);
   background: var(--paper);
+  color: var(--ink);
 }
 .share-control--up .share-menu {
   inset-block: auto calc(100% + var(--space-1));
@@ -186,6 +172,7 @@ export default defineComponent({
   text-decoration: none;
   cursor: pointer;
 }
+.share-menu > :focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; }
 .share-menu img { display: block; flex: none; }
 .share-menu > :is(:hover, :focus-visible) { background: var(--blue-light); }
 .share-message, .share-field { margin-block: var(--space-2) 0; font-size: var(--text-small); }

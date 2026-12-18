@@ -110,18 +110,21 @@ nav a {
   text-decoration: none;
 }
 
-nav a:is(:hover, :focus-visible, [aria-current])::after {
+nav a::after {
   content: '';
   position: absolute;
   inset-inline: 0;
   bottom: 0;
-  height: 0.16em;
-  background: var(--link-underline-hover);
+  height: var(--action-stroke);
+  background: var(--link-underline);
+  transform: scaleX(0);
   pointer-events: none;
 }
-
-nav a[aria-current]:not(:hover, :focus-visible)::after {
-  background: var(--link-underline);
+nav a:is(:hover, :focus-visible, [aria-current])::after {
+  transform: scaleX(1);
+}
+@media (prefers-reduced-motion: no-preference) {
+  nav a::after { transition: transform 200ms var(--rise-ease); }
 }
 
 @media (min-width: 761px) {
